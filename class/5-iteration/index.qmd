@@ -9,6 +9,7 @@ format:
   lexis-revealjs:
     code-block-height: "800px"
     link-external-newwindow: true
+    css: ../p4a.css
 mouse-wheel: true
 progress: false
 execute:
@@ -231,7 +232,7 @@ countdown(
 )
 ```
 
-::: {.col .font80}
+::: {.col .font80 width="50%"}
 What will this function print?
 
 ```{r}
@@ -276,7 +277,7 @@ countdown(
 )
 ```
 
-::: {.col .font80}
+::: {.col .font80 width="50%"}
 What will this function print?
 
 ```{r}
@@ -361,7 +362,7 @@ Force a loop to stop with `break`
 
 . . .
 
-::: {.col .font80}
+::: {.col .font80 width="50%"}
 **Note**: `break` doesn't require `()`
 
 ```{r}
@@ -398,7 +399,7 @@ countdown(
 )
 ```
 
-::: {.col .font80}
+::: {.col .font80 width="50%"}
 What will this code print?
 
 ```{r}
@@ -437,7 +438,7 @@ Skip to the next iteration in a loop with `next`
 
 . . .
 
-::: {.col .font80}
+::: {.col .font80 width="50%"}
 **Note**: `next` doesn't require `()`
 
 ```{r}
@@ -476,7 +477,7 @@ countdown(
 )
 ```
 
-::: {.col .font80}
+::: {.col .font80 width="50%"}
 What will this code print?
 
 ```{r}

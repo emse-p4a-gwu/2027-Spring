@@ -1,0 +1,20 @@
+/* P4A slides were written for xaringan, whose theme wrapped long code and
+   output lines (white-space: pre-wrap) instead of scrolling them sideways.
+   Keep that behavior here so nothing hides past the right edge of a box. */
+.reveal pre code,
+.reveal .cell-output pre code,
+.reveal .cell-output-stdout pre code,
+.reveal pre.text-output code {
+  white-space: pre-wrap !important;
+  word-wrap: break-word;
+}
+
+/* Wrapped source lines get a hanging indent, so a continuation lines up
+   with the code instead of running under the line-number gutter. */
+.reveal pre.numberSource code > span {
+  display: inline-block;
+  box-sizing: border-box;
+  width: 100%;
+  padding-left: 5em;
+  text-indent: -5em;
+}
