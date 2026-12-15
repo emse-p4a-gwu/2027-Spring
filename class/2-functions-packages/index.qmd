@@ -522,36 +522,6 @@ countdown(
 
 ---
 
-{{< center >}}
-{{< middle >}}
-{{< inverse >}}
-
-# [[[Tip of the week]{.orange}]{.fancy}<br><br>What's with that .RData file?]{.font150}
-
----
-
-{{< center >}}
-
-## Don't save the `.RData` file on exit
-
-. . .
-
-::: {.col width="30%"}
-<center>
-<img src="images/save.png" width=100%>
-</center>
-:::
-
-::: {.col .fragment width="70%"}
-**Tools -> Global Options**
-
-<center>
-<img src="images/RData.png" width=880>
-</center>
-:::
-
----
-
 ```{r}
 #| echo: false
 #| results: asis
