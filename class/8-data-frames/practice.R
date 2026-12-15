@@ -7,7 +7,6 @@ library(dplyr)
 library(stringr)
 library(ggplot2)
 library(readr)
-library(here)
 
 # Beatles data:
 beatles <- tibble(
