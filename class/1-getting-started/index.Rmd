@@ -1,7 +1,7 @@
 ---
 title: "Getting Started"
 subtitle: "EMSE 4571 / 6571: Intro to Programming for Analytics"
-date: January 15, 2026
+date: January 14, 2027
 week: 1
 class: "1-getting-started"
 author: "John Paul Helveston"
@@ -101,7 +101,7 @@ Associate Professor, Engineering Management & Systems Engineering
 
 ## `r fa('globe')` Everything you need will be on the course website:
 
-### https://p4a.seas.gwu.edu/2026-Spring/
+### https://p4a.seas.gwu.edu/2027-Spring/
 
 ---
 
@@ -230,7 +230,7 @@ Final Exam         | 40%
 
 <br>
 
-(Yes, I'm serious...see rules [here](https://p4a.seas.gwu.edu/2026-Spring/syllabus.html#typing-bonus-challenge))
+(Yes, I'm serious...see rules [here](https://p4a.seas.gwu.edu/2027-Spring/syllabus.html#typing-bonus-challenge))
 
 ---
 
@@ -259,7 +259,7 @@ Final Exam         | 40%
 
 class: center
 
-# [AI Policy](https://p4a.seas.gwu.edu/2026-Spring/syllabus.html#use-of-chatgpt-and-other-ai-tools)
+# [AI Policy](https://p4a.seas.gwu.edu/2027-Spring/syllabus.html#use-of-chatgpt-and-other-ai-tools)
 
 ### ([Demo](https://chat.openai.com/))
 
@@ -305,7 +305,7 @@ class: center
 
 --
 
-## `r fa('slack')` Use [Slack](https://emse-p4a-s26.slack.com/) to ask questions.
+## `r fa('slack')` Use [Slack](https://emse-p4a-s27.slack.com/) to ask questions.
 
 --
 
@@ -321,13 +321,13 @@ class: center
 
 ---
 
-# `r fa('hard-drive')` [Course Software](https://p4a.seas.gwu.edu/2026-Spring/software.html)
+# `r fa('hard-drive')` [Course Software](https://p4a.seas.gwu.edu/2027-Spring/software.html)
 
 <br>
 
 --
 
-## `r fa('slack')` [Slack](https://emse-p4a-s26.slack.com/): Install app & **turn notifications on**!
+## `r fa('slack')` [Slack](https://emse-p4a-s27.slack.com/): Install app & **turn notifications on**!
 
 --
 
@@ -343,7 +343,7 @@ class: inverse, center
 
 # .fancy[Intermission]
 
-## `r fa('hard-drive')` Install [course software](https://p4a.seas.gwu.edu/2026-Spring/software.html) if you haven't
+## `r fa('hard-drive')` Install [course software](https://p4a.seas.gwu.edu/2027-Spring/software.html) if you haven't
 
 ```{r, echo=FALSE}
 countdown(
@@ -1570,6 +1570,6 @@ countdown(
 
 class: center, middle
 
-# Go to the [schedule](https://p4a.seas.gwu.edu/2026-Spring/schedule.html)
+# Go to the [schedule](https://p4a.seas.gwu.edu/2027-Spring/schedule.html)
 
 # ...and read carefully!

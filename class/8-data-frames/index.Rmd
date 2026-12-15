@@ -1,7 +1,7 @@
 ---
 title: "Data Frames"
 subtitle: "EMSE 4571 / 6571: Intro to Programming for Analytics"
-date: March 19, 2026
+date: March 18, 2027
 week: 10
 class: "8-data-frames"
 author: "John Paul Helveston"
@@ -530,7 +530,7 @@ beatles
 Compute and add the age of the bandmembers:
 
 ```{r}
-beatles$age <- 2026 - beatles$yearOfBirth
+beatles$age <- 2027 - beatles$yearOfBirth
 beatles
 ```
 
@@ -1067,7 +1067,7 @@ ggplot(msleep, aes(x=brainwt, y=bodywt)) +
 
 ---
 
-# A note about [HW 8](https://p4a.seas.gwu.edu/2026-Spring/hw/8-data-frames.html)
+# A note about [HW 8](https://p4a.seas.gwu.edu/2027-Spring/hw/8-data-frames.html)
 
 - You have what you need to start now.
 - It will be _much_ easier if you use the **dplyr** functions (i.e. read ahead). Feel free to try using them on this assignment.

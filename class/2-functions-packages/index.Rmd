@@ -1,7 +1,7 @@
 ---
 title: "Functions & Packages"
 subtitle: "EMSE 4571 / 6571: Intro to Programming for Analytics"
-date: January 22, 2026
+date: January 21, 2027
 week: 2
 class: "2-functions-packages"
 author: "John Paul Helveston"
@@ -983,4 +983,4 @@ Kevin is deciding between purchasing a Toyota Prius, which sells for $27,600, an
 
 ---
 
-# Preview of [HW2](https://p4a.seas.gwu.edu/2026-Spring/hw/2-functions-packages.html)
+# Preview of [HW2](https://p4a.seas.gwu.edu/2027-Spring/hw/2-functions-packages.html)

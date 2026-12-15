@@ -1,7 +1,7 @@
 ---
 title: "Data Wrangling"
 subtitle: "EMSE 4571 / 6571: Intro to Programming for Analytics"
-date: March 26, 2026
+date: March 25, 2027
 week: 9
 class: "9-data-wrangling"
 author: "John Paul Helveston"
@@ -627,7 +627,7 @@ Example: Use the `yearOfBirth` variable to compute the age of each band member
 **Base R**:
 
 ```{r, eval=FALSE}
-spicegirls$age <- 2026 - spicegirls$yearOfBirth
+spicegirls$age <- 2027 - spicegirls$yearOfBirth
 ```
 
 --
@@ -636,7 +636,7 @@ spicegirls$age <- 2026 - spicegirls$yearOfBirth
 
 ```{r}
 spicegirls %>%
-    mutate(age = 2026 - yearOfBirth)
+    mutate(age = 2027 - yearOfBirth)
 ```
 
 ---
@@ -646,7 +646,7 @@ spicegirls %>%
 ```{r}
 spicegirls %>%
     mutate(
-        age = 2026 - yearOfBirth,
+        age = 2027 - yearOfBirth,
         meanAge  = mean(age)) # Immediately using the "age" variable #<<
 ```
 
@@ -731,7 +731,7 @@ Compute the mean band member age across the whole dataset
 ```{r}
 bands %>%
     mutate(
-        age = 2026 - yearOfBirth,
+        age = 2027 - yearOfBirth,
         mean_age = mean(age) # This is the mean across both bands #<<
     )
 ```
@@ -744,7 +744,7 @@ Compute the mean band member age **for each band**
 
 ```{r}
 bands %>%
-    mutate(age = 2026 - yearOfBirth) %>%
+    mutate(age = 2027 - yearOfBirth) %>%
     group_by(band) %>% # Everything after this will be done each band #<<
     mutate(mean_age = mean(age))
 ```
@@ -768,7 +768,7 @@ Compute the mean band member age across the whole dataset
 
 ```{r}
 bands %>%
-    mutate(age = 2026 - yearOfBirth) %>%
+    mutate(age = 2027 - yearOfBirth) %>%
     summarise(mean_age = mean(age))
 ```
 
@@ -780,7 +780,7 @@ Compute the mean band member age for **each band**
 
 ```{r}
 bands %>%
-    mutate(age = 2026 - yearOfBirth) %>%
+    mutate(age = 2027 - yearOfBirth) %>%
     group_by(band) %>% #<<
     summarise(mean_age = mean(age))
 ```
@@ -793,7 +793,7 @@ Compute the mean, min, and max band member age for **each band**
 
 ```{r}
 bands %>%
-    mutate(age = 2026 - yearOfBirth) %>%
+    mutate(age = 2027 - yearOfBirth) %>%
     group_by(band) %>%
     summarise(
         mean_age = mean(age),
@@ -884,7 +884,7 @@ Then use `write_csv()` to save it as the file "height_summary.csv" in your "data
 
 ---
 
-# [HW 9](https://p4a.seas.gwu.edu/2026-Spring/hw/9-data-wrangling.html)
+# [HW 9](https://p4a.seas.gwu.edu/2027-Spring/hw/9-data-wrangling.html)
 
 --
 

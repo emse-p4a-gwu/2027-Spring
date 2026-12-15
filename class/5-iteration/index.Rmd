@@ -1,7 +1,7 @@
 ---
 title: "Iteration"
 subtitle: "EMSE 4571 / 6571: Intro to Programming for Analytics"
-date: February 12, 2026
+date: February 11, 2027
 week: 5
 class: "5-iteration"
 author: "John Paul Helveston"
@@ -768,7 +768,7 @@ countdown(
 
 ---
 
-# [HW 5](https://p4a.seas.gwu.edu/2026-Spring/hw/5-iteration.html)
+# [HW 5](https://p4a.seas.gwu.edu/2027-Spring/hw/5-iteration.html)
 
 - ## Trickier turtles
 

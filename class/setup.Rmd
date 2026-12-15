@@ -41,10 +41,10 @@ meta() %>%
     description = rmarkdown::metadata$subtitle,
     generator = "xaringan and remark.js"
   ) %>%
-  meta_name("github-repo" = "emse-p4a-gwu/2026-Spring") %>%
+  meta_name("github-repo" = "emse-p4a-gwu/2027-Spring") %>%
   meta_social(
     title = rmarkdown::metadata$title,
-    url = "https://p4a.seas.gwu.edu/2026-Spring/",
+    url = "https://p4a.seas.gwu.edu/2027-Spring/",
     og_type = "website",
     og_author = "John Paul Helveston",
     twitter_card_type = "summary_large_image",
@@ -53,7 +53,7 @@ meta() %>%
 
 # Setup class-specific paths
 class <- rmarkdown::metadata$class
-root <- paste0("https://p4a.seas.gwu.edu/2026-Spring/class/", class, "/")
+root <- paste0("https://p4a.seas.gwu.edu/2027-Spring/class/", class, "/")
 path_slides <- file.path("class", class, "index.html")
 path_pdf <- paste0(root, class, ".pdf")
 path_notes <- paste0(root, class, ".zip")

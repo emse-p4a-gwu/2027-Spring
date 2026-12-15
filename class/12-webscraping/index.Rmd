@@ -1,7 +1,7 @@
 ---
 title: "Webscraping"
 subtitle: "EMSE 4571 / 6571: Intro to Programming for Analytics"
-date: April 16, 2026
+date: April 15, 2027
 week: 12
 class: "12-webscraping"
 author: "John Paul Helveston"
@@ -1081,4 +1081,4 @@ countdown(
 
 ---
 
-# [HW12](https://p4a.seas.gwu.edu/2026-Spring/hw/12-webscraping.html)
+# [HW12](https://p4a.seas.gwu.edu/2027-Spring/hw/12-webscraping.html)

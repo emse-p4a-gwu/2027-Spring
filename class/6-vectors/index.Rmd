@@ -1,7 +1,7 @@
 ---
 title: "Vectors"
 subtitle: "EMSE 4571 / 6571: Intro to Programming for Analytics"
-date: February 19, 2026
+date: February 18, 2027
 week: 6
 class: "6-vectors"
 author: "John Paul Helveston"
@@ -1267,4 +1267,4 @@ x$numbers
 
 ---
 
-# [HW 6](https://p4a.seas.gwu.edu/2026-Spring/hw/6-vectors.html)
+# [HW 6](https://p4a.seas.gwu.edu/2027-Spring/hw/6-vectors.html)

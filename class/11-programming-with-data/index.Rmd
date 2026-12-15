@@ -1,7 +1,7 @@
 ---
 title: "Programming with Data"
 subtitle: "EMSE 4571 / 6571: Intro to Programming for Analytics"
-date: April 09, 2026
+date: April 08, 2027
 week: 11
 class: "11-programming-with-data"
 author: "John Paul Helveston"
@@ -1481,4 +1481,4 @@ for (i in 1:nrow(covid_dc)) {
 
 ---
 
-## Preview [HW 11](https://p4a.seas.gwu.edu/2026-Spring/hw/11-programming-with-data.html)
+## Preview [HW 11](https://p4a.seas.gwu.edu/2027-Spring/hw/11-programming-with-data.html)
