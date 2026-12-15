@@ -12,7 +12,7 @@ room_address: 725 23rd St NW
 room_url: "https://it.gwu.edu/classroom-search/tompkins-hall-201"
 slack: "https://emse-p4a-s27.slack.com"
 repo: "https://github.com/emse-p4a-gwu/2027-Spring"
+gitorg: "https://github.com/p4a-s27/"
 site_url: "https://p4a.seas.gwu.edu/2027-Spring/"
 root_url: "https://p4a.seas.gwu.edu/"
 bluesky: "https://bsky.app/profile/jhelvy.bsky.social"
-hw_submit: "[Create a zip file](https://p4a.seas.gwu.edu/2027-Spring/faq.html#how-do-i-make-a-zip-file-for-my-homework) of all the files in your R project folder for this assignment, then submit your zip file on the corresponding assignment submission on Blackboard."

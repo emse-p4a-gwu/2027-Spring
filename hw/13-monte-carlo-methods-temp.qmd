@@ -32,7 +32,7 @@ htmltools::HTML(readings_current)
 
 ### 1) Staying organized [SOLO, 5%]
 
-Download and use [this template](templates/hw13.zip) for your assignment. Inside the "hw13" folder, open and edit the R script called `hw13.R` and fill out your name, GW netID, and the names of anyone you worked with on this assignment.
+{{< include ../fragments/hw-get-organized.qmd >}}
 Coming soon!
 
 ### 2) Monte Carlo Dice [SOLO, 15%]
@@ -75,4 +75,4 @@ This is not for credit, but _please_, _please_, _please_ fill out the course eva
 
 ### Submit
 
-{{< var hw_submit >}}
+{{< include ../fragments/hw-submit.qmd >}}

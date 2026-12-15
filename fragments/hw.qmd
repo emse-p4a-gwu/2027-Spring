@@ -23,9 +23,9 @@ readings_next <- schedule %>%
     filter(n_assign == (params$number + 1)) %>% 
     pull(readings)
 
-url_template <- paste0(
-  'https://p4a.seas.gwu.edu/2023-Spring/templates/hw',
-  params$number, '.zip')
+hw_dir <- paste0('hw', params$number)
+
+hw_file <- paste0('hw', params$number, '.R')
 ```
 
 > **Due**: `r due`

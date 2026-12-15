@@ -31,7 +31,7 @@ htmltools::HTML(readings_current)
 
 ### 1) Staying organized [SOLO, 5%]
 
-Download and use [this template](templates/hw8.zip) for your assignment. Inside the "hw8" folder, open and edit the R script called `hw8.R` and fill out your name, GW netID, and the names of anyone you worked with on this assignment.
+{{< include ../fragments/hw-get-organized.qmd >}}
 
 > ### **Using good style**
 >
@@ -79,4 +79,4 @@ For each of the following questions, write code to find your answer and leave a 
 
 ### Submit
 
-{{< var hw_submit >}}
+{{< include ../fragments/hw-submit.qmd >}}

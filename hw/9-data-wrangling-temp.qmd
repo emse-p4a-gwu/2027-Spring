@@ -38,7 +38,7 @@ htmltools::HTML(readings_current)
 
 ### 1) Staying organized [SOLO, 5%]
 
-Download and use [this template](templates/hw9.zip) for your assignment. Inside the "hw9" folder, open and edit the R script called `hw9.R` and fill out your name, GW netID, and the names of anyone you worked with on this assignment.
+{{< include ../fragments/hw-get-organized.qmd >}}
 
 ### 2) Load the data [SOLO, 5%]
 
@@ -151,7 +151,7 @@ Using the `dailyDelaySummary` data frame that you created in part i), answer the
 
 ### Submit
 
-{{< var hw_submit >}}
+{{< include ../fragments/hw-submit.qmd >}}
 
 ---
 

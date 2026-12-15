@@ -37,7 +37,9 @@ htmltools::HTML(readings_current)
 
 ### 1) Staying organized [SOLO, 10%]
 
-Just like we did in HW1, we're going to use an R project to keep everything in this assignment tidy. Create a new R project called "hw2" and save a new R script in it called "hw2.R". Copy the following code to the top of this script and fill out your name, GW netID, and the names of anyone you worked with on this assignment:
+{{< include ../fragments/hw-get-organized.qmd >}}
+
+The top of the file looks like this:
 
 ```{r eval=FALSE}
 # Name:  Last, First
@@ -151,4 +153,4 @@ d) Using what you've learned about how to manipulate your turtle, write **two di
 
 ### Submit
 
-{{< var hw_submit >}}
+{{< include ../fragments/hw-submit.qmd >}}

@@ -32,7 +32,7 @@ htmltools::HTML(readings_current)
 
 ### 1) Staying organized [SOLO, 5%]
 
-Download and use [this template](templates/hw4.zip) for your assignment. Inside the "hw4" folder, open and edit the R script called "hw4.R" and fill out your name, Net ID, and the names of anyone you worked with on this assignment.
+{{< include ../fragments/hw-get-organized.qmd >}}
 
 > ### **Writing test functions**
 >
@@ -42,7 +42,7 @@ Download and use [this template](templates/hw4.zip) for your assignment. Inside 
 >
 > - You can check your solutions to problems 2 - 6 by logging into the [autograder](../autograder.html) and uploading your `hw4.R` file.
 > - **The file must be named `hw4.R` or it won't work.**
-> - Your user name is your netID, and your password is inside the `readme.txt` file in the Box folder I shared with you.
+> - Your user name is your netID, and your password is inside the `readme.md` file at the top of your course repo (`p4a-s27/netID`).
 
 ### 2) `isPositiveMultipleOf4Or7(n)` [SOLO, 10%]
 
@@ -71,4 +71,4 @@ Write a function that returns `TRUE` if the value `n` is "numeric looking", mean
 
 ### Submit
 
-{{< var hw_submit >}}
+{{< include ../fragments/hw-submit.qmd >}}

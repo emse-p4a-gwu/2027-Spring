@@ -34,7 +34,7 @@ htmltools::HTML(readings_current)
 
 ### 1) Staying organized [5%]
 
-Download and use [this template](templates/hw10.zip) for your assignment. Inside the "hw10" folder, open and edit the R script called `hw10.R` and fill out your name, GW netID, and the names of anyone you worked with on this assignment.
+{{< include ../fragments/hw-get-organized.qmd >}}
 
 ### 2) Choose and load some data [5%]
 
@@ -106,4 +106,4 @@ Afterwards, in a comment (`#`) in your .R file, write a short reflection on what
 
 ### Submit
 
-{{< var hw_submit >}}
+{{< include ../fragments/hw-submit.qmd >}}

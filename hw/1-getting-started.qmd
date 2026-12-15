@@ -11,8 +11,8 @@ params:
     >
     > **Skills & Knowledge**: After completing these exercises, you should:
     >
-    > - Be familiar with the main course tools: Slack, R, and RStudio.
-    > - Be familiar how to use R projects to stay organized.
+    > - Be familiar with the main course tools: Slack, R, Positron, and GitHub.
+    > - Know how to clone your course repo and submit work with GitHub Desktop.
     > - Be able to use R to create and store values as objects with meaningful names.
     > - Know how to compare values in R.
     > - Know how to use arithmetic, relational, and logical operators in R.

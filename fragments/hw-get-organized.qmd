@@ -1,0 +1,5 @@
+Everything for this assignment lives in the ``r hw_dir`` folder of your course repo (`p4a-s27/netID`). If you haven't cloned your course repo yet, follow the steps in [HW1](1-getting-started.html#clone-your-course-repo) first.
+
+1. In GitHub Desktop, click **Fetch origin** (then **Pull origin** if it appears) so you have the latest files.
+2. In Positron, use **File › Open Folder** and open the ``r hw_dir`` folder itself - not your whole repo, and not just the file. That way file paths like `file.path('data', ...)` work.
+3. Open the ``r hw_file`` file and fill out your name, GW netID, and the names of anyone you worked with on this assignment. Write your responses to all questions in this file.

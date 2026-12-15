@@ -11,8 +11,8 @@ params:
     >
     > **Skills & Knowledge**: After completing these exercises, you should:
     >
-    > - Be familiar with the main course tools: Slack, R, and RStudio.
-    > - Be familiar how to use R projects to stay organized.
+    > - Be familiar with the main course tools: Slack, R, Positron, and GitHub.
+    > - Know how to clone your course repo and submit work with GitHub Desktop.
     > - Be able to use R to create and store values as objects with meaningful names.
     > - Know how to compare values in R.
     > - Know how to use arithmetic, relational, and logical operators in R.
@@ -44,13 +44,29 @@ For this class, you'll need to install some software and register for some tools
 
 Once you have joined the [class slack]({{< var slack >}}), make a post to the `#welcome` channel introducing yourself - provide your name, year / program, and something interesting about yourself.
 
+<!-- TODO: link the Google Sheet where students enter their GitHub username -->
+
+Finally, add your **GitHub username** (not your GW netID) in [this sheet](#) next to your name. I use it to give you access to your course repo.
+
 ### 2) Getting familiar with the course [SOLO, 10%]
 
 Follow [Snoop's advice](https://www.youtube.com/watch?v=Tnlaokj1opA) and read the entire [Course Syllabus](../syllabus.html) (actually read the whole thing). Then review the [schedule](../schedule.html) and make sure to note important upcoming deadlines.
 
-### 3) Staying organized [SOLO, 10%]
+### 3) Clone your course repo [SOLO, 10%] {#clone-your-course-repo}
 
-Open RStudio and create a new R project called "hw1" (see the [reading](https://p4a.jhelvy.com/getting-started.html#rstudio-projects){target="_blank"} for details on how to do this). Within your project, create a new R _script_ (a ".R" file) and save it as "hw1.R". When you save it, it should show up in the R project folder you just created. Finally, copy the following code to the top of this script and fill out your name, netID, and the names of anyone you worked with on this assignment (your netID is the part of your email address before `"@gwu.edu"`):
+Everything you submit this semester goes in a single **private** repo that I have already created for you in the course's [GitHub organization]({{< var gitorg >}}). It is named with your GW netID (for example, `p4a-s27/jph`) and comes with a folder for each assignment, so you never have to make one yourself.
+
+1. Check your email for an invitation to join the `p4a-s27` organization on GitHub and **accept it**. Check your spam folder if you don't see it. You can't reach your repo until you've accepted, so do this first. If you can't find it, message Prof. Helveston on Slack.
+2. In GitHub Desktop, go to **File › Clone Repository** and click the **GitHub.com** tab. Your repo will be in the list as `p4a-s27/netID`, where `netID` is your GW netID (not your GitHub user name). Select it and click **Clone**.
+3. Choose a sensible place to put it on your computer. You'll be opening this folder all semester, so don't bury it somewhere you'll never find again.
+4. Click "Show in Finder" (or "Show in Explorer" on Windows) and look around. You should see a folder for each assignment, including `hw1`.
+5. In Positron, use **File › Open Folder** and open the `hw1` folder itself (not the whole repo). Then open the `hw1.R` file inside it.
+
+::: {.callout-note}
+If you don't see your repo, check that you've accepted the `p4a-s27` invitation and that your GitHub username is in the sheet from question 1.
+:::
+
+At the top of `hw1.R`, fill out your name, netID, and the names of anyone you worked with on this assignment (your netID is the part of your email address before `"@gwu.edu"`):
 
 ```{r eval=FALSE}
 # Name:  Last, First
@@ -61,7 +77,7 @@ Open RStudio and create a new R project called "hw1" (see the [reading](https://
 # 2) Name: Last, First
 ```
 
-Write your responses to all other questions in this assignment in your R file.
+Write your responses to all other questions in this assignment in your `hw1.R` file.
 
 ### 4) Objects & Operators: Converting Time [COLLABORATIVE, 20%]
 
@@ -125,4 +141,4 @@ b) Write a statement with both _relational_ & _logical_ operators that compares 
 
 ### Submit
 
-[Create a zip file](https://p4a.seas.gwu.edu/2027-Spring/faq.html#how-do-i-make-a-zip-file-for-my-homework) of all the files in your R project folder for this assignment, then submit your zip file on the corresponding assignment submission on Blackboard.
+{{< include ../fragments/hw-submit.qmd >}}

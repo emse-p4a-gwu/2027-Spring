@@ -25,7 +25,7 @@ The readings from the last week will serve as a helpful reference as you complet
 
 ### 1) Staying organized [SOLO, 5%]
 
-Download and use [this template](templates/hw11.zip) for your assignment. Inside the "hw11" folder, open and edit the R script called `hw11.R` and fill out your name, GW netID, and the names of anyone you worked with on this assignment.
+{{< include ../fragments/hw-get-organized.qmd >}}
 
 ## Data Frame Functions
 
@@ -121,4 +121,4 @@ Afterwards, in a comment (`#`) in your .R file, write a short reflection on what
 
 ### Submit
 
-{{< var hw_submit >}}
+{{< include ../fragments/hw-submit.qmd >}}
