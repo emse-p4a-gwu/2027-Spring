@@ -7,7 +7,6 @@ library(dplyr)
 library(stringr)
 library(ggplot2)
 library(readr)
-library(here)
 
 # Beatles data:
 beatles <- tibble(
@@ -91,7 +90,7 @@ beatles$fullName <- paste(beatles$firstName, beatles$lastName, sep = " ")
 # Practice 3 ------------------------------
 
 # Read in the data
-pathToData <- here('data', 'data.csv')
+pathToData <- file.path('data', 'data.csv')
 df <- read_csv(pathToData)
 
 # How many rows and columns are in the data frame?

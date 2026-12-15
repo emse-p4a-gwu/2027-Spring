@@ -1,0 +1,87 @@
+```{r}
+#| label: setup
+#| include: false
+
+library(knitr)
+library(tidyverse)
+library(fontawesome)
+library(kableExtra)
+library(countdown)
+
+options(
+  htmltools.dir.version = FALSE,
+  knitr.table.format = "html",
+  knitr.kable.NA = '',
+  dplyr.width = Inf,
+  width = 250
+)
+
+knitr::opts_chunk$set(
+  cache = FALSE,
+  warning = FALSE,
+  message = FALSE,
+  fig.path = "figs/",
+  fig.width = 7.252,
+  fig.height = 4,
+  comment = "#>",
+  fig.retina = 3
+)
+
+sp <- function(gap = 2, unit = "em") {
+  sprintf('<div style="height: %s%s;"></div>', gap, unit)
+}
+
+# Agenda slide. `agenda_items` is set in each deck; "BREAK" entries print
+# unnumbered, and `highlight` counts only the numbered items.
+agenda <- function(
+  highlight = NULL,
+  week = paste("Week", rmarkdown::metadata$week),
+  title = rmarkdown::metadata$title
+) {
+  lines <- c(
+    "{{< inverse >}}",
+    "{{< middle >}}",
+    sprintf("# %s: [%s]{.fancy}", week, title),
+    sp(1.5)
+  )
+  n <- 0
+  for (item in agenda_items) {
+    if (item == "BREAK") {
+      lines <- c(lines, sp(0.5), "### BREAK", sp(0.5))
+      next
+    }
+    n <- n + 1
+    if (!is.null(highlight) && n == highlight) {
+      item <- sprintf("[%s]{.orange}", item)
+    }
+    lines <- c(lines, sprintf("### %d. %s", n, item))
+  }
+  cat(lines, sep = "\n\n")
+}
+```
+
+<!-- Title slide -->
+
+::: {.col width="30%"}
+
+<center>
+<img src="https://github.com/emse-p4a-gwu/emse-p4a-gwu.github.io/blob/master/images/logo.png?raw=true" width=100%>
+</center>
+
+:::
+
+::: {.col width="70%" valign="middle"}
+
+{{< inverse >}}
+{{< middle >}}
+{{< no-slide-number >}}
+
+# Week {{< meta week >}}: [{{< meta title >}}]{.fancy}
+
+### {{< fa building-columns >}} {{< meta subtitle >}}
+
+### {{< fa user >}} {{< meta author >}}
+
+### {{< fa calendar-alt >}} {{< meta displaydate >}}
+
+:::

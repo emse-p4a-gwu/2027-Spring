@@ -2,7 +2,6 @@
 # install.packages('here')
 
 library(tidyverse)
-library(here)
 
 # Spice girls data:
 spicegirls <- tibble(

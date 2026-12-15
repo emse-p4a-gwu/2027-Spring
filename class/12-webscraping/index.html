@@ -1,1243 +1,2601 @@
 <!DOCTYPE html>
-<html lang="" xml:lang="">
-  <head>
-    <title>Webscraping</title>
-    <meta charset="utf-8" />
-    <meta name="author" content="John Paul Helveston" />
-    <meta name="date" content="2026-04-16" />
-    <script src="libs/header-attrs/header-attrs.js"></script>
-    <link href="libs/remark-css/default.css" rel="stylesheet" />
-    <link href="libs/tile-view/tile-view.css" rel="stylesheet" />
-    <script src="libs/tile-view/tile-view.js"></script>
-    <link href="libs/panelset/panelset.css" rel="stylesheet" />
-    <script src="libs/panelset/panelset.js"></script>
-    <script src="libs/clipboard/clipboard.min.js"></script>
-    <link href="libs/shareon/shareon.min.css" rel="stylesheet" />
-    <script src="libs/shareon/shareon.min.js"></script>
-    <link href="libs/xaringanExtra-shareagain/shareagain.css" rel="stylesheet" />
-    <script src="libs/xaringanExtra-shareagain/shareagain.js"></script>
-    <link href="libs/xaringanExtra-extra-styles/xaringanExtra-extra-styles.css" rel="stylesheet" />
-    <meta name="description" content="EMSE 4571 / 6571: Intro to Programming for Analytics"/>
-    <meta name="generator" content="xaringan and remark.js"/>
-    <meta name="github-repo" content="emse-p4a-gwu/2026-Spring"/>
-    <meta name="twitter:title" content="Webscraping"/>
-    <meta name="twitter:description" content="EMSE 4571 / 6571: Intro to Programming for Analytics"/>
-    <meta name="twitter:url" content="https://p4a.seas.gwu.edu/2026-Spring/"/>
-    <meta name="twitter:card" content="summary_large_image"/>
-    <meta name="twitter:creator" content="@johnhelveston"/>
-    <meta name="twitter:site" content="@johnhelveston"/>
-    <meta property="og:title" content="Webscraping"/>
-    <meta property="og:description" content="EMSE 4571 / 6571: Intro to Programming for Analytics"/>
-    <meta property="og:url" content="https://p4a.seas.gwu.edu/2026-Spring/"/>
-    <meta property="og:type" content="website"/>
-    <meta property="og:locale" content="en_US"/>
-    <meta property="article:author" content="John Paul Helveston"/>
-    <link href="libs/countdown/countdown.css" rel="stylesheet" />
-    <script src="libs/countdown/countdown.js"></script>
-    <link rel="stylesheet" href="css/lexis.css" type="text/css" />
-    <link rel="stylesheet" href="css/lexis-fonts.css" type="text/css" />
-  </head>
-  <body>
-    <textarea id="source">
+<html lang="en"><head>
+<script src="index_files/libs/clipboard/clipboard.min.js"></script>
+<script src="index_files/libs/quarto-html/tabby.min.js"></script>
+<script src="index_files/libs/quarto-html/popper.min.js"></script>
+<script src="index_files/libs/quarto-html/tippy.umd.min.js"></script>
+<link href="index_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-de63f62b328812d8e578a4d74e282472.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="index_files/libs/quarto-contrib/iconify-3.0.0/iconify-icon.min.js"></script>
+<link href="index_files/libs/quarto-contrib/fontawesome6-0.1.0/all.css" rel="stylesheet">
+<link href="index_files/libs/quarto-contrib/fontawesome6-0.1.0/latex-fontsize.css" rel="stylesheet"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.9.38">
 
+  <meta name="author" content="John Paul Helveston">
+  <title>Webscraping</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+      }
+    pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+    div.sourceCode
+      { color: #24292e;  }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #24292e; } /* Normal */
+    code span.al { color: #ff5555; font-weight: bold; } /* Alert */
+    code span.an { color: #6a737d; } /* Annotation */
+    code span.at { color: #d73a49; } /* Attribute */
+    code span.bn { color: #005cc5; } /* BaseN */
+    code span.bu { color: #d73a49; } /* BuiltIn */
+    code span.cf { color: #d73a49; } /* ControlFlow */
+    code span.ch { color: #032f62; } /* Char */
+    code span.cn { color: #005cc5; } /* Constant */
+    code span.co { color: #6a737d; } /* Comment */
+    code span.cv { color: #6a737d; } /* CommentVar */
+    code span.do { color: #6a737d; } /* Documentation */
+    code span.dt { color: #d73a49; } /* DataType */
+    code span.dv { color: #005cc5; } /* DecVal */
+    code span.er { color: #ff5555; text-decoration: underline; } /* Error */
+    code span.ex { color: #d73a49; font-weight: bold; } /* Extension */
+    code span.fl { color: #005cc5; } /* Float */
+    code span.fu { color: #6f42c1; } /* Function */
+    code span.im { color: #032f62; } /* Import */
+    code span.in { color: #6a737d; } /* Information */
+    code span.kw { color: #d73a49; } /* Keyword */
+    code span.op { color: #24292e; } /* Operator */
+    code span.ot { color: #6f42c1; } /* Other */
+    code span.pp { color: #d73a49; } /* Preprocessor */
+    code span.re { color: #6a737d; } /* RegionMarker */
+    code span.sc { color: #005cc5; } /* SpecialChar */
+    code span.ss { color: #032f62; } /* SpecialString */
+    code span.st { color: #032f62; } /* String */
+    code span.va { color: #e36209; } /* Variable */
+    code span.vs { color: #032f62; } /* VerbatimString */
+    code span.wa { color: #ff5555; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/theme/quarto-10beb70d95872382af0764590e0be934.css">
+  <link rel="stylesheet" href="../p4a.css">
+  <link href="index_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="index_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="index_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="index_files/libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+  <!--
+  lexis overview (`o`) — the JS half of the xaringan-style tile grid.
 
+  The layout itself is pure CSS (see the "Overview mode" block in lexis.scss):
+  `.slides` becomes a scrolling CSS grid and each <section> is shrunk to a
+  thumbnail with `zoom`. What's left is the handful of jobs CSS alone can't do,
+  which is all this script is for:
 
+    1. Pick the thumbnail scale. The grid's track width has to be an exact
+       multiple of the slide width (1600px * scale) or the tiles won't tile, and
+       CSS can't divide one length by another. So compute cols/scale here and
+       publish `--lexis-ov-scale`; every size in the CSS derives from it.
+    2. Load every slide, because a thumbnail grid shows slides reveal considers
+       far away and has therefore left empty.
+    3. Paint  /  tiles. Those backgrounds live in
+       reveal's separate `.backgrounds` layer, whose tiles reveal positions with
+       inline transforms for ITS row layout — meaningless in our grid, so the CSS
+       hides the layer. Copy each slide's background onto the <section> instead
+       while overview is open, and undo it on the way out.
+    4. Keep the wheel to itself, and scroll the current slide into view — with
+       50+ slides the deck is a long scrolling strip, so opening `o` has to land
+       you where you already are.
+    5. Drive the grid from the keyboard: up/down move a whole ROW (reveal only
+       knows about its one row of slides, so it reads them as prev/next), and
+       Enter opens whichever tile is selected.
+  -->
+  <script>
+  (function () {
+    "use strict";
 
+    // Keep in sync with --lexis-ov-gap / --lexis-ov-pad in lexis.scss.
+    var GAP = 26;       // px between tiles
+    var PAD = 30;       // px around the grid
+    var MIN_TILE = 320; // narrowest thumbnail worth rendering, in px (a laptop
+                        // lands on 4 columns; a wide monitor gets 5)
+    var MAX_COLS = 6;   // past this the slides are unreadable
 
-class: middle, inverse
+    function init(Reveal) {
+      var viewportEl = Reveal.getViewportElement();
+      var slidesEl = Reveal.getSlidesElement();
 
-.leftcol30[
+      // "12 / 55" under every tile, like the xaringan tile view. Set once,
+      // always; the CSS only reveals it (as a ::after) inside overview mode. The
+      // attribute goes on the GRID ITEM (the .stack wrapper when reveal built
+      // one, else the section itself), not the leaf slide: the label is drawn
+      // below the tile in the row gap, so it has to hang off an element with
+      // `overflow: visible` — the leaf keeps `overflow: hidden` to clip content.
+      var slides = Reveal.getSlides();
+      slides.forEach(function (slide, i) {
+        var tile = slide.parentElement && slide.parentElement.classList.contains("stack")
+          ? slide.parentElement
+          : slide;
+        tile.setAttribute("data-lexis-ov-num", (i + 1) + " / " + slides.length);
+      });
 
-&lt;center&gt;
-&lt;img src="https://github.com/emse-p4a-gwu/emse-p4a-gwu.github.io/blob/master/images/logo.png?raw=true" width=250&gt;
-&lt;/center&gt;
+      // ---- 1. thumbnail scale -------------------------------------------------
+      function fitGrid() {
+        if (!Reveal.isOverview()) return;
+        var avail = slidesEl.clientWidth - 2 * PAD; // clientWidth is scrollbar-aware
+        if (avail <= 0) return;
+        var cols = Math.floor((avail + GAP) / (MIN_TILE + GAP));
+        cols = Math.max(1, Math.min(MAX_COLS, cols));
+        var tile = (avail - GAP * (cols - 1)) / cols;
+        var scale = tile / Reveal.getComputedSlideSize().width;
+        viewportEl.style.setProperty("--lexis-ov-scale", String(scale));
+      }
 
-]
+      // ---- 2. make every tile show its real content ---------------------------
+      // reveal only keeps ~10 slides either side of the current one "loaded", and
+      // Quarto ships slide images as `data-src` — so in a 55-slide deck most of
+      // the grid would be picture frames with nothing in them. (The CSS forces
+      // the sections themselves visible; this is about their contents.) Asking
+      // reveal to load each slide is cheap and idempotent: `loadSlide` drops the
+      // `data-src` attributes as it promotes them, so a second call does nothing.
+      function loadEverySlide() {
+        if (typeof Reveal.loadSlide !== "function") return;
+        slides.forEach(function (slide) { Reveal.loadSlide(slide); });
+      }
 
-.rightcol70[
+      // ---- 3. background slides ----------------------------------------------
+      function paintBackgrounds() {
+        slides.forEach(function (slide) {
+          var color = slide.getAttribute("data-background-color");
+          var image = slide.getAttribute("data-background-image");
+          if (!color && !image) return;
+          if (color) slide.style.backgroundColor = color;
+          if (image) {
+            // Bare paths need url(); gradients and existing url()s go through.
+            slide.style.backgroundImage = /^\s*(url|[a-z-]+-gradient)\s*\(/i.test(image)
+              ? image
+              : 'url("' + image + '")';
+            slide.style.backgroundSize = slide.getAttribute("data-background-size") || "cover";
+            slide.style.backgroundPosition = slide.getAttribute("data-background-position") || "center";
+            slide.style.backgroundRepeat = slide.getAttribute("data-background-repeat") || "no-repeat";
+          }
+          slide.setAttribute("data-lexis-ov-painted", "");
+        });
+      }
 
-# Week 12: .fancy[Webscraping]
+      function clearBackgrounds() {
+        slides.forEach(function (slide) {
+          if (!slide.hasAttribute("data-lexis-ov-painted")) return;
+          slide.style.backgroundColor = "";
+          slide.style.backgroundImage = "";
+          slide.style.backgroundSize = "";
+          slide.style.backgroundPosition = "";
+          slide.style.backgroundRepeat = "";
+          slide.removeAttribute("data-lexis-ov-painted");
+        });
+      }
 
-### <svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:white;overflow:visible;position:relative;"><path d="M243.4 2.6l-224 96c-14 6-21.8 21-18.7 35.8S16.8 160 32 160v8c0 13.3 10.7 24 24 24H456c13.3 0 24-10.7 24-24v-8c15.2 0 28.3-10.7 31.3-25.6s-4.8-29.9-18.7-35.8l-224-96c-8-3.4-17.2-3.4-25.2 0zM128 224H64V420.3c-.6 .3-1.2 .7-1.8 1.1l-48 32c-11.7 7.8-17 22.4-12.9 35.9S17.9 512 32 512H480c14.1 0 26.5-9.2 30.6-22.7s-1.1-28.1-12.9-35.9l-48-32c-.6-.4-1.2-.7-1.8-1.1V224H384V416H344V224H280V416H232V224H168V416H128V224zM256 64a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></svg> EMSE 4571 / 6571: Intro to Programming for Analytics
-### <svg aria-hidden="true" role="img" viewBox="0 0 448 512" style="height:1em;width:0.88em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:white;overflow:visible;position:relative;"><path d="M304 128a80 80 0 1 0 -160 0 80 80 0 1 0 160 0zM96 128a128 128 0 1 1 256 0A128 128 0 1 1 96 128zM49.3 464H398.7c-8.9-63.3-63.3-112-129-112H178.3c-65.7 0-120.1 48.7-129 112zM0 482.3C0 383.8 79.8 304 178.3 304h91.4C368.2 304 448 383.8 448 482.3c0 16.4-13.3 29.7-29.7 29.7H29.7C13.3 512 0 498.7 0 482.3z"/></svg> John Paul Helveston
-### <svg aria-hidden="true" role="img" viewBox="0 0 448 512" style="height:1em;width:0.88em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:white;overflow:visible;position:relative;"><path d="M152 24c0-13.3-10.7-24-24-24s-24 10.7-24 24V64H64C28.7 64 0 92.7 0 128v16 48V448c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V192 144 128c0-35.3-28.7-64-64-64H344V24c0-13.3-10.7-24-24-24s-24 10.7-24 24V64H152V24zM48 192H400V448c0 8.8-7.2 16-16 16H64c-8.8 0-16-7.2-16-16V192z"/></svg> April 16, 2026
+      // ---- 4. let the grid have the wheel ------------------------------------
+      // `mouse-wheel: true` decks navigate from a wheel handler on `document`
+      // (lexis-nav.html, standing in for reveal's throttled one) — so a flick
+      // through the tiles would also move the deck. Swallow those events before
+      // they leave the grid (capture phase, so this runs ahead of the document
+      // listener). Not preventDefault: the scroll itself must go on
+      // happening. Same story for a touch swipe, which reveal treats as a
+      // navigation gesture on the wrapper.
+      ["wheel", "touchstart", "touchmove"].forEach(function (type) {
+        slidesEl.addEventListener(type, function (event) {
+          if (Reveal.isOverview()) event.stopPropagation();
+        }, true);
+      });
 
-]
+      // ---- 5. keyboard ---------------------------------------------------------
+      // reveal's arrow keys walk its own one-dimensional row of slides, so left
+      // and right already read as "previous/next tile" in the grid — but up and
+      // down land on the neighbouring slide too, when what the grid asks for is
+      // the tile a whole ROW away. And there is no key for "open the tile I'm on"
+      // at all; you have to remember that `o` toggles back out onto it.
+      //
+      // Handled on `document` in the CAPTURE phase and swallowed, so reveal's own
+      // keydown listener never sees these three keys while the grid is open.
+      // Deliberately NOT Reveal.addKeyBinding(): that replaces a key's default
+      // action deck-wide, which would mean re-implementing normal up/down
+      // navigation for the other 99% of the time. This way nothing outside
+      // overview mode changes at all.
 
----
+      // The REAL column count, straight from the laid-out grid — `auto-fill` gets
+      // the last word (a scrollbar can cost a column), so don't trust fitGrid's.
+      function gridColumns() {
+        var tracks = getComputedStyle(slidesEl).gridTemplateColumns;
+        if (!tracks || tracks === "none") return 1;
+        return Math.max(1, tracks.split(" ").length);
+      }
 
-class: inverse
+      // One row up or down, in tiles. The grid item is the top-level <section>,
+      // which is what `h` indexes — so a row is exactly `cols` steps of `h`.
+      function rowStep(direction) {
+        var cols = gridColumns();
+        var last = Reveal.getHorizontalSlides().length - 1;
+        var from = Reveal.getIndices().h;
+        var to = from + direction * cols;
+        if (to < 0 || to > last) {
+          // No tile a full row away. Falling off the bottom of a ragged last row
+          // still means "go down", so finish at the end of the deck; falling off
+          // the top means there is nothing above and we stay put.
+          var rowOf = function (i) { return Math.floor(i / cols); };
+          to = direction > 0 && rowOf(last) > rowOf(from) ? last : from;
+        }
+        if (to !== from) Reveal.slide(to, 0);
+      }
 
-# Quiz 10
+      document.addEventListener("keydown", function (event) {
+        if (!Reveal.isOverview()) return;
+        if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        if (event.key === "ArrowDown") rowStep(1);
+        else if (event.key === "ArrowUp") rowStep(-1);
+        else if (event.key === "Enter") Reveal.toggleOverview(false); // lands on the selected tile
+        else return;
+        event.preventDefault();
+        event.stopPropagation();
+      }, true);
 
-<div class="countdown" id="timer_4063c3f8" data-warn-when="30" data-update-every="1" tabindex="0" style="top:0;right:0;font-size:3em;">
-<div class="countdown-controls"><button class="countdown-bump-down">&minus;</button><button class="countdown-bump-up">&plus;</button></div>
-<code class="countdown-time"><span class="countdown-digits minutes">10</span><span class="countdown-digits colon">:</span><span class="countdown-digits seconds">00</span></code>
+      // ---- 6. keep the current slide in view ----------------------------------
+      function scrollCurrentIntoView(smooth) {
+        if (!Reveal.isOverview()) return;
+        var current = Reveal.getCurrentSlide();
+        if (!current) return;
+        // The grid item is the top-level <section> — for a slide carrying a lexis
+        // shortcode that's the .stack wrapper reveal built around it.
+        var tile = current.parentElement && current.parentElement.classList.contains("stack")
+          ? current.parentElement
+          : current;
+        // Measured, not offsetTop: the tiles sit inside a `zoom`ed subtree, and
+        // getBoundingClientRect is the one measurement that reports real px.
+        var box = tile.getBoundingClientRect();
+        var frame = slidesEl.getBoundingClientRect();
+        var delta = (box.top - frame.top) - (frame.height - box.height) / 2;
+        if (Math.abs(delta) < 1) return;
+        slidesEl.scrollTo({
+          top: slidesEl.scrollTop + delta,
+          behavior: smooth ? "smooth" : "auto"
+        });
+      }
+
+      Reveal.on("overviewshown", function () {
+        loadEverySlide();
+        paintBackgrounds();
+        fitGrid();
+        // Two frames: the first lays the grid out (which may add a scrollbar and
+        // so change the width fitGrid just measured), the second measures for the
+        // scroll — by then the tiles are where they will stay.
+        requestAnimationFrame(function () {
+          fitGrid();
+          requestAnimationFrame(function () { scrollCurrentIntoView(false); });
+        });
+      });
+
+      Reveal.on("overviewhidden", function () {
+        clearBackgrounds();
+        slidesEl.scrollTop = 0;
+      });
+
+      // Arrow keys still move the selection while the grid is open; follow it.
+      Reveal.on("slidechanged", function () { scrollCurrentIntoView(true); });
+
+      window.addEventListener("resize", function () {
+        fitGrid();
+        requestAnimationFrame(function () { scrollCurrentIntoView(false); });
+      });
+    }
+
+    // This runs from <head>, so wait for Reveal to exist and finish booting.
+    function whenReady(callback) {
+      if (window.Reveal && window.Reveal.isReady && window.Reveal.isReady()) {
+        callback(window.Reveal);
+        return;
+      }
+      var tries = 0;
+      var timer = setInterval(function () {
+        if (window.Reveal && window.Reveal.isReady && window.Reveal.isReady()) {
+          clearInterval(timer);
+          callback(window.Reveal);
+        } else if (++tries > 600) { // ~30s, then give up quietly
+          clearInterval(timer);
+        }
+      }, 50);
+    }
+
+    whenReady(init);
+  })();
+  </script>
+  <!--
+  lexis navigation — one click of the wheel, one step of the deck.
+
+  reveal's own wheel handler (js/controllers/pointer.js) is throttled to ONE step
+  per second, with a hard-coded 1000ms:
+
+      if( Date.now() - this.lastMouseWheelStep > 1000 ) { ... }
+
+  and every wheel event inside that second is thrown away rather than queued. So
+  scrolling at any normal speed silently drops steps — most obviously on a slide
+  of incremental bullets, where the reveals just refuse to keep up with the hand.
+
+  There's no config for the throttle, so this replaces the handler outright. The
+  whole problem is then telling a wheel click apart from a trackpad, because a
+  trackpad has no clicks: a two-finger swipe fires dozens of events, plus a
+  momentum tail that keeps arriving after your fingers have left, and stepping on
+  each of those would tear through ten slides.
+
+  Magnitude can't make that call. macOS applies scroll acceleration, so ONE click
+  of the same wheel in the same browser reports 4px when you turn it slowly and
+  50px when you spin it — measured, in Brave:
+
+      deltaY=4.000244140625  gap=394ms     deltaY=52.7276611328125  gap=119ms
+      deltaY=4.000244140625  gap=384ms     deltaY=42.8515625        gap=100ms
+
+  Cadence does. Every click above is one isolated event with idle time around it
+  (100-480ms), whereas a trackpad streams events every ~8-16ms without a break.
+  So: an event that arrives after a quiet moment is a deliberate click and steps
+  on arrival; a dense stream of them is a continuous surface and gets accumulated
+  to a threshold and paced instead. Turn `?wheelDebug=1` on (see below) to watch
+  which side of that line a given device falls on.
+  -->
+  <script>
+  (function () {
+    "use strict";
+
+    // Tunable per deck: set window.lexisMouseWheel = { ...these... } from a
+    // <script> before reveal boots.
+    var opts = window.lexisMouseWheel || {};
+    var GAP = num(opts.gap, 45);                 // ms of quiet that marks a discrete click
+    // MIN_DELTA is what keeps a slow trackpad drag from reading as clicks when
+    // the main thread stalls long enough to stretch a gap past GAP. macOS's
+    // smallest unaccelerated wheel event is 4.0002px, and a drag or a momentum
+    // tail sits below that — hence 3. Lower it for a device whose clicks report
+    // less (the readout will say), at the cost of that separation.
+    var MIN_DELTA = num(opts.minDelta, 3);       // px of delta that counts as intent
+    var FINE = num(opts.fineThreshold, 24);      // px of streamed delta per step
+    var FINE_FLOOR = num(opts.fineInterval, 90); // ms between streamed steps
+
+    function num(value, fallback) {
+      return typeof value === "number" && value >= 0 ? value : fallback;
+    }
+
+    // Wheel events come in three flavours of unit; normalize everything to px.
+    function deltaOf(event) {
+      var d = event.deltaY;
+      if (typeof d !== "number" || d === 0) return 0;
+      if (event.deltaMode === 1) return d * 16;                    // lines
+      if (event.deltaMode === 2) return d * window.innerHeight;    // pages
+      return d;
+    }
+
+    // Which side of the line a device falls on is a property of the mouse, the OS
+    // and the browser, so the constants above can only be tuned by watching what
+    // one actually reports. Add `?wheelDebug=1` to the deck's URL (before the
+    // `#`) for that readout on screen, no devtools needed — handy given that
+    // Chromium blocks pasting into the console until you type "allow pasting".
+    // Returns null when it's switched off.
+    function makeReadout() {
+      var on = /[?&]wheel-?[Dd]ebug=(1|true)/.test(window.location.search) ||
+               (window.lexisMouseWheel && window.lexisMouseWheel.debug);
+      if (!on) return null;
+
+      var box = document.createElement("div");
+      box.style.cssText = "position:fixed;left:8px;bottom:8px;z-index:99999;" +
+        "font:12px/1.45 ui-monospace,Menlo,monospace;color:#fff;" +
+        "background:rgba(0,0,0,.82);padding:8px 10px;border-radius:6px;" +
+        "pointer-events:none;white-space:pre;max-height:60vh;overflow:hidden";
+      box.textContent = "wheel debug: scroll to measure";
+      (document.body || document.documentElement).appendChild(box);
+
+      var lines = [];
+      return function (text) {
+        lines.unshift(text);
+        if (lines.length > 16) lines.pop();
+        box.textContent = lines.join("\n");
+      };
+    }
+
+    // ---- scroll view (`r`): one page per SLIDE, increments and all ----------
+    // reveal builds scroll view with one scroll trigger PER FRAGMENT, so a deck
+    // of incremental bullets becomes a very long page you crawl through a bullet
+    // at a time — and every slide starts out with its increments hidden. But
+    // scroll view is for reading the deck back, the same job the `o` grid does,
+    // where a slide is one tile with all of its content on it.
+    //
+    // So once scroll view has built itself, take the fragments out of the DOM it
+    // built. With no `.fragment` left to find, createFragmentTriggersForPage
+    // makes no triggers, every page collapses to exactly one viewport height, and
+    // one wheel click (see below) advances exactly one slide. Safe to mutate:
+    // scrollview.js stashes the slides' innerHTML on the way in and restores it
+    // on the way out, so presenting gets its fragments back untouched.
+    function flattenScrollView(Reveal) {
+      var viewport = Reveal.getViewportElement();
+      var slides = Reveal.getSlidesElement();
+
+      function flatten() {
+        // Quarto's line-highlight plugin implements stepped code highlighting by
+        // CLONING the whole code block once per step, each copy marked
+        // `.fragment` (plugins/line-highlight/line-highlight.js) — and it does
+        // that at runtime, so it's invisible in the rendered .html. Stripping the
+        // class off those would stack every copy of the block on top of the
+        // others, so the clones are removed instead; the original stays, carrying
+        // the first step's highlight.
+        var clones = slides.querySelectorAll("pre code.fragment");
+        var i;
+        for (i = 0; i < clones.length; i++) clones[i].parentNode.removeChild(clones[i]);
+
+        // Queried after the clones are gone, so this is everything else.
+        var fragments = slides.querySelectorAll(".fragment");
+        for (i = 0; i < fragments.length; i++) {
+          fragments[i].classList.remove("fragment", "visible", "current-fragment");
+        }
+
+        return !!(clones.length || fragments.length);
+      }
+
+      function sync() {
+        // Returning false when there's nothing left to flatten is what keeps this
+        // from recursing: Reveal.layout() can itself toggle scroll view (the
+        // responsive activation), which trips the observer again.
+        if (Reveal.isScrollView() && flatten()) Reveal.layout();
+      }
+
+      // scrollview.js dispatches no events of its own, so watch the class it puts
+      // on the viewport. That also covers `view: scroll` at load and the
+      // responsive auto-activation, neither of which goes through a keypress.
+      new MutationObserver(function () {
+        if (viewport.classList.contains("reveal-scroll")) requestAnimationFrame(sync);
+      }).observe(viewport, { attributes: true, attributeFilter: ["class"] });
+
+      if (viewport.classList.contains("reveal-scroll")) requestAnimationFrame(sync);
+    }
+
+    function init(Reveal) {
+      flattenScrollView(Reveal); // independent of mouse-wheel: `r` is a keypress
+
+      if (!Reveal.getConfig().mouseWheel) return; // author didn't ask for wheel nav
+
+      // Hand the wheel over from reveal to us. pointer.js binds and unbinds its
+      // document listener from configure(), so flipping the flag off is what
+      // removes it — after this the handler below is the only one navigating.
+      Reveal.configure({ mouseWheel: false });
+
+      var banked = 0;       // streamed delta counted toward the next step
+      var lastStep = 0;
+      var lastEvent = 0;
+      var readout = makeReadout();
+
+      function step(direction, why) {
+        lastStep = Date.now();
+        banked = 0;
+        if (readout) readout("  → STEP " + (direction > 0 ? "next" : "prev") + "   (" + why + ")");
+        if (direction > 0) Reveal.next(); else Reveal.prev();
+      }
+
+      document.addEventListener("wheel", function (event) {
+        var now = Date.now();
+        var gap = lastEvent ? now - lastEvent : GAP;  // first event of the page counts as discrete
+        lastEvent = now;
+
+        // A quiet moment ends a stream, so whatever it had banked is spent: it
+        // belonged to a gesture that's over. Carrying it forward would let the
+        // dregs of one swipe fire a step at the start of the next.
+        if (gap >= GAP) banked = 0;
+
+        // The overview grid scrolls itself, so the wheel there means "scroll the
+        // tiles", never "next slide". (lexis-overview.html also stops these
+        // events inside the grid, which is what used to keep reveal's handler
+        // out; this guard covers the letterboxed margins too.)
+        if (Reveal.isOverview()) {
+          banked = 0;
+          return;
+        }
+
+        var scrolling = !!(Reveal.isScrollView && Reveal.isScrollView());
+        var delta = deltaOf(event);
+        if (delta === 0) return;
+        var direction = delta > 0 ? 1 : -1;
+        var discrete = gap >= GAP && Math.abs(delta) >= MIN_DELTA;
+
+        if (readout) {
+          readout(
+            "deltaY=" + event.deltaY + " mode=" + event.deltaMode + " gap=" + gap + "ms  " +
+            (discrete ? "CLICK" : "stream, banked " + Math.round(banked + delta) + "/" + FINE) +
+            (scrolling ? "  [scroll view]" : "")
+          );
+        }
+
+        // A click of the wheel, so: one step, right now. No threshold to reach
+        // and nothing to wait out — the quiet gap IS the rate limit.
+        if (discrete) {
+          // Scroll view (`r`) is a scrolling page, so the browser would scroll it
+          // too, on top of our step. Cancel that and let the step be the only
+          // movement: Reveal.next() routes to scrollView.next(), which advances
+          // exactly one scroll trigger — and flattenScrollView above has left one
+          // trigger per slide, so that's one whole slide. Taking the
+          // scroll is also what cures the hang-up there, which is NOT reveal's
+          // throttle but `scrollSnap: 'mandatory'`: each wheel scroll starts a
+          // snap animation, and input arriving mid-animation is swallowed. We
+          // land on trigger boundaries, which are exactly the snap points, so
+          // there is never an animation to fight.
+          if (scrolling) event.preventDefault();
+          step(direction, "gap " + gap + "ms");
+          return;
+        }
+
+        // In scroll view a stream is a trackpad swipe, and gliding through the
+        // deck is the entire point of that mode — leave it to native scrolling.
+        if (scrolling) {
+          banked = 0;
+          return;
+        }
+
+        // A trackpad, a Magic Mouse, or a wheel spun faster than GAP: count the
+        // stream up to a step's worth instead, and pace the steps.
+        if (banked !== 0 && direction !== (banked > 0 ? 1 : -1)) banked = 0; // reversed
+        banked += delta;
+        if (Math.abs(banked) < FINE) return;
+
+        if (now - lastStep < FINE_FLOOR) {
+          // Hold at one step's worth until the floor lifts. Nothing is lost by
+          // waiting for the next event rather than queueing a timer: a stream by
+          // definition has one along within ~16ms. Clamping is what stops a
+          // momentum tail banking hundreds of px and cashing them in at once.
+          banked = banked > 0 ? FINE : -FINE;
+          return;
+        }
+        step(direction, "streamed " + FINE + "px");
+        // `passive: false` because Chromium makes document-level wheel listeners
+        // passive by default, which silently no-ops the preventDefault above.
+      }, { passive: false });
+    }
+
+    // This runs from <head>, so wait for Reveal to exist and finish booting.
+    function whenReady(callback) {
+      if (window.Reveal && window.Reveal.isReady && window.Reveal.isReady()) {
+        callback(window.Reveal);
+        return;
+      }
+      var tries = 0;
+      var timer = setInterval(function () {
+        if (window.Reveal && window.Reveal.isReady && window.Reveal.isReady()) {
+          clearInterval(timer);
+          callback(window.Reveal);
+        } else if (++tries > 600) { // ~30s, then give up quietly
+          clearInterval(timer);
+        }
+      }, 50);
+    }
+
+    whenReady(init);
+  })();
+  </script>
+  <script>
+  // ---- Offline Quarto mark ---------------------------------------------------
+  // `` comes from the mcanouil/iconify extension, which renders an
+  // <iconify-icon> web component. That component has NO icon data of its own: it
+  // fetches `simple-icons:quarto` from api.iconify.design at runtime. On a phone
+  // with no signal, on a plane, on a locked-down conference network, or from a
+  // `file://` copy of the deck, the request fails and the icon-extension's
+  // fallback swaps in a text glyph — which is why the Quarto logo goes missing
+  // while the Font Awesome icons (a local webfont, no network) keep working.
+  //
+  // Fix the one icon lexis decks actually lean on by handing iconify its data
+  // locally, so nothing has to be fetched. `addIcon` lives on the custom element
+  // class (iconify-icon copies its module exports onto it), and
+  // `customElements.whenDefined` means this does not care whether the iconify
+  // script tag lands before or after this one in <head>. If the iconify extension
+  // is not installed at all the element is never defined, the promise never
+  // settles, and this is a no-op — lexis does not depend on that extension.
+  //
+  // Icon body is simple-icons' `quarto` (24x24, CC0), inlined verbatim. Registered
+  // under both the prefixed and bare names because iconify resolves the two
+  // separately.
+  (function () {
+    if (!window.customElements || !customElements.whenDefined) return;
+
+    var QUARTO = {
+      body: '<path fill="currentColor" d="M12.65 12.854V24c6.042-.325 10.923-5.105 11.33-11.125H12.65Zm-1.504 0H.02c.427 5.94 5.166 10.699 11.105 11.105V12.854Zm1.505-1.505H24C23.675 5.247 18.753.325 12.65 0Zm-1.505 0V0C5.106.427.326 5.308 0 11.35Z"/>',
+      width: 24,
+      height: 24
+    };
+
+    customElements.whenDefined('iconify-icon').then(function () {
+      var el = customElements.get('iconify-icon');
+      if (!el || typeof el.addIcon !== 'function') return;
+      try {
+        el.addIcon('simple-icons:quarto', QUARTO);
+        el.addIcon('quarto', QUARTO);
+      } catch (e) { /* a future iconify may rename this; the CDN still works */ }
+    });
+  })();
+  </script>
+  <!--
+    Force MathJax 2 to use its own TeX web fonts.
+
+    Quarto's reveal template hardcodes MathJax 2.7 with the HTML-CSS output
+    (`config: 'TeX-AMS_HTML-full'`), and there is no YAML option to change it.
+    HTML-CSS prefers fonts installed locally (STIX) over its own web fonts, and
+    on macOS the local STIX fonts mis-place accents: \hat and \tilde land beside
+    the letter instead of over it (e.g. \hat{\alpha} renders as "α^").
+
+    MathJax 2 reads a `window.MathJax` object defined before MathJax.js loads as
+    its initial config, so emptying `availableFonts` here makes it skip local
+    fonts and always load the TeX web fonts, which position accents correctly.
+  -->
+  <script>
+    window.MathJax = {
+      "HTML-CSS": { availableFonts: [], preferredFont: null, webFont: "TeX" }
+    };
+  </script>
+  <link href="index_files/libs/countdown/countdown.css" rel="stylesheet">
+  <script src="index_files/libs/countdown/countdown.js"></script>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<!--
+Intentionally empty. Quarto's reveal template calls this partial
+unconditionally whenever `title:` is set in the YAML — there's no metadata
+switch to skip it. Lexis decks author their own title slide as plain content
+(see the top of demo.qmd), so this override exists only to suppress Quarto's
+built-in one.
+-->
+<section class="slide level0">
+
+<section class="lexis-slide-title inverse middle" data-state="no-slide-number">
+<h1 class="lexis-slide-title"></h1>
+<!-- Title slide -->
+<div class="cols-row" style="align-items:center;">
+<div class="col" style="flex:0 1 30%;width:30%">
+<center>
+<img src="https://github.com/emse-p4a-gwu/emse-p4a-gwu.github.io/blob/master/images/logo.png?raw=true" width="100%">
+</center>
 </div>
-
-.leftcol[
-
-## Write your name on the quiz!
-
-## Rules:
-
-- Work alone; no outside help of any kind is allowed.
-- No calculators, no notes, no books, no computers, no phones.
-
-]
-
----
-
-
-
-class: inverse, middle
-
-# Week 12: .fancy[Webscraping]
-
-### 1. Scraping static pages
-### 2. Scraping multiple pages
-
-### BREAK
-
-### 3. Using APIs
-
----
-
-#### Some disclaimers ([here](https://r4ds.hadley.nz/webscraping.html#scraping-ethics-and-legalities) for more details)
-
-You're probably okay if the data is:
-
-- Public
-- Non-personal
-- Factual
-
-Otherwise, consult a lawyer and / or maybe don't scrape it.
-
-#### Terms of service
-
-Generally are not upheld, unless you **need an account to access the data**.
-
-#### Copyright
-
-Data is not copyright protected (in the US). But works are. Be careful.
-
----
-
-
-
-class: inverse, middle
-
-# Week 12: .fancy[Webscraping]
-
-### 1. HTML basics
-### 1. Scraping static pages
-### 2. Scraping multiple pages
-
-### BREAK
-
-### 3. Using APIs
-
----
-
-## **H**yper**T**ext **M**arkup **L**anguage 
-
-
-``` html
-&lt;html&gt;
-&lt;head&gt;
-  &lt;title&gt;Page title&lt;/title&gt;
-&lt;/head&gt;
-&lt;body&gt;
-  &lt;h1 id='first'&gt;A heading&lt;/h1&gt;
-  &lt;p&gt;Some text &amp;amp; &lt;b&gt;some bold text.&lt;/b&gt;&lt;/p&gt;
-  &lt;img src='myimg.png' width='100' height='100'&gt;
-&lt;/body&gt;
-```
-
-HTML has a hierarchical structure formed by:
-
-- Start and end **"tags"** (e.g. `&lt;tag&gt;` and `&lt;/tag&gt;`)
-- Optional attributes (e.g. `id='first'`)
-- Contents (everything in between the start and end tag).
-
----
-
-.leftcol[
-
-## Common tags
-
-- `&lt;h1&gt;` = Header level 1
-- `&lt;a&gt;` = [Url]() link
-- `&lt;b&gt;` = **Bold** text 
-- `&lt;i&gt;` = _Italic_ text
-- `&lt;p&gt;` = Paragraph
-- `&lt;li&gt;` = List item
-
-]
-
-.rightcol[
-
-## Attributes
-
-- `id`: Element identifier, e.g.&lt;br&gt;`&lt;h1 id='first'&gt;A heading&lt;/h1&gt;`
-- `class`: Styling class, e.g.&lt;br&gt;`&lt;h1 class='header'&gt;A heading&lt;/h1&gt;`
-
-]
-
----
-
-class: middle
-
-.leftcol40[
-
-# Quick example
-
-- Go [here](https://rvest.tidyverse.org/articles/starwars.html)
-- Right-click, select&lt;br&gt;"View Page Source"
-
-]
-
-.rightcol60[
-
-https://rvest.tidyverse.org/articles/starwars.html
-&lt;center&gt;
-&lt;img src="images/view-source.png" width=100%&gt;
-&lt;/center&gt;
-
-]
-
----
-
-## **Strategy**: Use tags and classes to parse html
-
-.leftcol[
-
-`source_code`
-
-
-``` html
-&lt;html&gt;
-&lt;head&gt;
-  &lt;title&gt;Page title&lt;/title&gt;
-&lt;/head&gt;
-&lt;body&gt;
-* &lt;h1 id='first'&gt;A heading&lt;/h1&gt;
-  &lt;p&gt;Some text &amp;amp; &lt;b&gt;some bold text.&lt;/b&gt;&lt;/p&gt;
-  &lt;img src='myimg.png' width='100' height='100'&gt;
-&lt;/body&gt;
-```
-
-]
-
---
-
-.rightcol[
-
-Use `{rvest}` package to parse html
-
-
-``` r
-library(rvest)
-
-html &lt;- read_html(source_code)
-
-html %&gt;% 
-* html_elements("h1")
-```
-
-
-```
-#&gt; {xml_nodeset (1)}
-#&gt; [1] &lt;h1 id="first"&gt;A heading&lt;/h1&gt;
-```
-
-]
-
----
-
-## **Strategy**: Use tags and classes to parse html
-
-.leftcol[
-
-`source_code`
-
-
-``` html
-&lt;html&gt;
-&lt;head&gt;
-  &lt;title&gt;Page title&lt;/title&gt;
-&lt;/head&gt;
-&lt;body&gt;
-  &lt;h1 id='first'&gt;A heading&lt;/h1&gt;
-* &lt;p&gt;Some text &amp;amp; &lt;b&gt;some bold text.&lt;/b&gt;&lt;/p&gt;
-  &lt;img src='myimg.png' width='100' height='100'&gt;
-&lt;/body&gt;
-```
-
-]
-
---
-
-.rightcol[
-
-Use `{rvest}` package to parse html
-
-
-``` r
-library(rvest)
-
-html &lt;- read_html(source_code)
-
-html %&gt;% 
-* html_elements("p")
-```
-
-
-```
-#&gt; {xml_nodeset (1)}
-#&gt; [1] &lt;p&gt;Some text &amp;amp; &lt;b&gt;some bold text.&lt;/b&gt;&lt;/p&gt;
-```
-
-]
-
----
-
-## Dealing with multiple nodes (bullet list example)
-
-.leftcol[
-
-`source_code`
-
-
-``` html
-&lt;ul&gt;
-  &lt;li&gt;&lt;b&gt;C-3PO&lt;/b&gt; is a &lt;i&gt;droid&lt;/i&gt; that weighs &lt;span class='weight'&gt;167 kg&lt;/span&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;b&gt;R4-P17&lt;/b&gt; is a &lt;i&gt;droid&lt;/i&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;b&gt;R2-D2&lt;/b&gt; is a &lt;i&gt;droid&lt;/i&gt; that weighs &lt;span class='weight'&gt;96 kg&lt;/span&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;b&gt;Yoda&lt;/b&gt; weighs &lt;span class='weight'&gt;66 kg&lt;/span&gt;&lt;/li&gt;
-&lt;/ul&gt;
-```
-
-]
-
-.rightcol[
-
-Rendered source code (in a browser)
-
+<div class="col" style="flex:0 1 70%;width:70%">
+<p> </p>
+<div id="week-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206d657461207765656b203e7d7d-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206d657461207469746c65203e7d7d" class="h1">
+Week 12: <span class="fancy">Webscraping</span>
+</div>
+<div id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206275696c64696e672d636f6c756d6e73203e7d7d-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206d657461207375627469746c65203e7d7d" class="h3">
+<i class="fa-solid fa-building-columns" aria-label="building-columns"></i> EMSE 4571 / 6571: Intro to Programming for Analytics
+</div>
+<div id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612075736572203e7d7d-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206d65746120617574686f72203e7d7d" class="h3">
+<i class="fa-solid fa-user" aria-label="user"></i> John Paul Helveston
+</div>
+<div id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612063616c656e6461722d616c74203e7d7d-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206d65746120646973706c617964617465203e7d7d" class="h3">
+<i class="fa-solid fa-calendar-alt" aria-label="calendar-alt"></i> April 15, 2027
+</div>
+</div>
+</div>
+</section>
+</section>
+<section class="slide level0">
+
+<section id="quiz-10" class="inverse">
+<h1>Quiz 10</h1>
+<div class="cell">
+<div class="cell-output-display">
+<countdown-timer class="countdown" id="timer_77a83f94" minutes="10" seconds="0" warn-when="30" update-every="1" tabindex="0" style="top:0;right:0;--countdown-font-size:3em;"></countdown-timer>
+</div>
+</div>
+<div class="col" style="flex:0 1 50%;width:50%">
+<div id="write-your-name-on-the-quiz" class="h2">
+Write your name on the quiz!
+</div>
+<div id="rules" class="h2">
+Rules:
+</div>
 <ul>
-  <li><b>C-3PO</b> is a <i>droid</i> that weighs <span class='weight'>167 kg</span></li>
-  <li><b>R4-P17</b> is a <i>droid</i></li>
-  <li><b>R2-D2</b> is a <i>droid</i> that weighs <span class='weight'>96 kg</span></li>
-  <li><b>Yoda</b> weighs <span class='weight'>66 kg</span></li>
+<li>Work alone; no outside help of any kind is allowed.</li>
+<li>No calculators, no notes, no books, no computers, no phones.</li>
 </ul>
+</div>
+</section>
+</section>
+<section class="slide level0">
 
-]
+<section id="week-12-webscraping" class="inverse middle">
+<h1>Week 12: <span class="fancy">Webscraping</span></h1>
+<div style="height: 1.5em;">
 
----
+</div>
+<h3 id="scraping-static-pages">1. Scraping static pages</h3>
+<h3 id="scraping-multiple-pages">2. Scraping multiple pages</h3>
+<div style="height: 0.5em;">
 
-## Dealing with multiple nodes (bullet list example)
+</div>
+<h3 id="break">BREAK</h3>
+<div style="height: 0.5em;">
 
-.leftcol[
+</div>
+<h3 id="using-apis">3. Using APIs</h3>
+</section>
+</section>
+<section class="slide level0">
 
-`source_code`
+<h4 id="some-disclaimers-here-for-more-details">Some disclaimers (<a href="https://r4ds.hadley.nz/webscraping.html#scraping-ethics-and-legalities">here</a> for more details)</h4>
+<p>You’re probably okay if the data is:</p>
+<ul>
+<li>Public</li>
+<li>Non-personal</li>
+<li>Factual</li>
+</ul>
+<p>Otherwise, consult a lawyer and / or maybe don’t scrape it.</p>
+<h4 id="terms-of-service">Terms of service</h4>
+<p>Generally are not upheld, unless you <strong>need an account to access the data</strong>.</p>
+<h4 id="copyright">Copyright</h4>
+<p>Data is not copyright protected (in the US). But works are. Be careful.</p>
+</section>
+<section class="slide level0">
 
+<section id="week-12-webscraping-1" class="inverse middle">
+<h1>Week 12: <span class="fancy">Webscraping</span></h1>
+<div style="height: 1.5em;">
 
-``` html
-&lt;ul&gt;
-  &lt;li&gt;&lt;b&gt;C-3PO&lt;/b&gt; is a &lt;i&gt;droid&lt;/i&gt; that weighs &lt;span class='weight'&gt;167 kg&lt;/span&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;b&gt;R4-P17&lt;/b&gt; is a &lt;i&gt;droid&lt;/i&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;b&gt;R2-D2&lt;/b&gt; is a &lt;i&gt;droid&lt;/i&gt; that weighs &lt;span class='weight'&gt;96 kg&lt;/span&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;b&gt;Yoda&lt;/b&gt; weighs &lt;span class='weight'&gt;66 kg&lt;/span&gt;&lt;/li&gt;
-&lt;/ul&gt;
-```
+</div>
+<h3 id="scraping-static-pages-1">1. <span class="orange">Scraping static pages</span></h3>
+<h3 id="scraping-multiple-pages-1">2. Scraping multiple pages</h3>
+<div style="height: 0.5em;">
 
+</div>
+<h3 id="break-1">BREAK</h3>
+<div style="height: 0.5em;">
 
+</div>
+<h3 id="using-apis-1">3. Using APIs</h3>
+</section>
+</section>
+<section class="slide level0">
 
+<h2><strong>H</strong>yper<strong>T</strong>ext <strong>M</strong>arkup <strong>L</strong>anguage</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource html number-lines code-with-copy"><code class="sourceCode html"><span id="cb1-1"><a href=""></a><span class="dt">&lt;</span><span class="kw">html</span><span class="dt">&gt;</span></span>
+<span id="cb1-2"><a href=""></a><span class="dt">&lt;</span><span class="kw">head</span><span class="dt">&gt;</span></span>
+<span id="cb1-3"><a href=""></a>  <span class="dt">&lt;</span><span class="kw">title</span><span class="dt">&gt;</span>Page title<span class="dt">&lt;/</span><span class="kw">title</span><span class="dt">&gt;</span></span>
+<span id="cb1-4"><a href=""></a><span class="dt">&lt;/</span><span class="kw">head</span><span class="dt">&gt;</span></span>
+<span id="cb1-5"><a href=""></a><span class="dt">&lt;</span><span class="kw">body</span><span class="dt">&gt;</span></span>
+<span id="cb1-6"><a href=""></a>  <span class="dt">&lt;</span><span class="kw">h1</span><span class="ot"> id</span><span class="op">=</span><span class="st">'first'</span><span class="dt">&gt;</span>A heading<span class="dt">&lt;/</span><span class="kw">h1</span><span class="dt">&gt;</span></span>
+<span id="cb1-7"><a href=""></a>  <span class="dt">&lt;</span><span class="kw">p</span><span class="dt">&gt;</span>Some text <span class="dv">&amp;amp;</span> <span class="dt">&lt;</span><span class="kw">b</span><span class="dt">&gt;</span>some bold text.<span class="dt">&lt;/</span><span class="kw">b</span><span class="dt">&gt;&lt;/</span><span class="kw">p</span><span class="dt">&gt;</span></span>
+<span id="cb1-8"><a href=""></a>  <span class="dt">&lt;</span><span class="kw">img</span><span class="ot"> src</span><span class="op">=</span><span class="st">'myimg.png'</span><span class="ot"> width</span><span class="op">=</span><span class="st">'180'</span><span class="ot"> height</span><span class="op">=</span><span class="st">'180'</span><span class="dt">&gt;</span></span>
+<span id="cb1-9"><a href=""></a><span class="dt">&lt;/</span><span class="kw">body</span><span class="dt">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>HTML has a hierarchical structure formed by:</p>
+<ul>
+<li>Start and end <strong>“tags”</strong> (e.g.&nbsp;<code>&lt;tag&gt;</code> and <code>&lt;/tag&gt;</code>)</li>
+<li>Optional attributes (e.g.&nbsp;<code>id='first'</code>)</li>
+<li>Contents (everything in between the start and end tag).</li>
+</ul>
+</section>
+<section class="slide level0">
 
-]
+<div class="cols-row">
+<div class="col">
+<div id="common-tags" class="h2">
+Common tags
+</div>
+<ul>
+<li><code>&lt;h1&gt;</code> = Header level 1</li>
+<li><code>&lt;a&gt;</code> = <a href="">Url</a> link</li>
+<li><code>&lt;b&gt;</code> = <strong>Bold</strong> text</li>
+<li><code>&lt;i&gt;</code> = <em>Italic</em> text</li>
+<li><code>&lt;p&gt;</code> = Paragraph</li>
+<li><code>&lt;li&gt;</code> = List item</li>
+</ul>
+</div>
+<div class="col">
+<div id="attributes" class="h2">
+Attributes
+</div>
+<ul>
+<li><code>id</code>: Element identifier, e.g.<br><code>&lt;h1 id='first'&gt;A heading&lt;/h1&gt;</code></li>
+<li><code>class</code>: Styling class, e.g.<br><code>&lt;h1 class='header'&gt;A heading&lt;/h1&gt;</code></li>
+</ul>
+</div>
+</div>
+</section>
+<section class="slide level0">
 
---
+<section class="lexis-slide-title middle">
+<h1 class="lexis-slide-title"></h1>
+<div class="cols-row">
+<div class="col" style="flex:0 1 40%;width:40%">
+<div id="quick-example" class="h1">
+Quick example
+</div>
+<ul>
+<li>Go <a href="https://rvest.tidyverse.org/articles/starwars.html">here</a></li>
+<li>Right-click, select<br>“View Page Source”</li>
+</ul>
+</div>
+<div class="col" style="flex:0 1 60%;width:60%">
+https://rvest.tidyverse.org/articles/starwars.html
+<center>
+<img src="images/view-source.png" width="100%">
+</center>
+</div>
+</div>
+</section>
+</section>
+<section class="slide level0">
 
-.rightcol[
+<h2><strong>Strategy</strong>: Use tags and classes to parse html</h2>
+<div class="cols-row">
+<div class="col">
+<p><code>source_code</code></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" data-code-line-numbers="6"><pre class="sourceCode numberSource html number-lines code-with-copy"><code class="sourceCode html"><span id="cb2-1"><a href=""></a><span class="dt">&lt;</span><span class="kw">html</span><span class="dt">&gt;</span></span>
+<span id="cb2-2"><a href=""></a><span class="dt">&lt;</span><span class="kw">head</span><span class="dt">&gt;</span></span>
+<span id="cb2-3"><a href=""></a>  <span class="dt">&lt;</span><span class="kw">title</span><span class="dt">&gt;</span>Page title<span class="dt">&lt;/</span><span class="kw">title</span><span class="dt">&gt;</span></span>
+<span id="cb2-4"><a href=""></a><span class="dt">&lt;/</span><span class="kw">head</span><span class="dt">&gt;</span></span>
+<span id="cb2-5"><a href=""></a><span class="dt">&lt;</span><span class="kw">body</span><span class="dt">&gt;</span></span>
+<span id="cb2-6"><a href=""></a>  <span class="dt">&lt;</span><span class="kw">h1</span><span class="ot"> id</span><span class="op">=</span><span class="st">'first'</span><span class="dt">&gt;</span>A heading<span class="dt">&lt;/</span><span class="kw">h1</span><span class="dt">&gt;</span></span>
+<span id="cb2-7"><a href=""></a>  <span class="dt">&lt;</span><span class="kw">p</span><span class="dt">&gt;</span>Some text <span class="dv">&amp;amp;</span> <span class="dt">&lt;</span><span class="kw">b</span><span class="dt">&gt;</span>some bold text.<span class="dt">&lt;/</span><span class="kw">b</span><span class="dt">&gt;&lt;/</span><span class="kw">p</span><span class="dt">&gt;</span></span>
+<span id="cb2-8"><a href=""></a>  <span class="dt">&lt;</span><span class="kw">img</span><span class="ot"> src</span><span class="op">=</span><span class="st">'myimg.png'</span><span class="ot"> width</span><span class="op">=</span><span class="st">'180'</span><span class="ot"> height</span><span class="op">=</span><span class="st">'180'</span><span class="dt">&gt;</span></span>
+<span id="cb2-9"><a href=""></a><span class="dt">&lt;/</span><span class="kw">body</span><span class="dt">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="col fragment">
+<p>Use <code>{rvest}</code> package to parse html</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3" data-code-line-numbers="6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href=""></a><span class="fu">library</span>(rvest)</span>
+<span id="cb3-2"><a href=""></a></span>
+<span id="cb3-3"><a href=""></a>html <span class="ot">&lt;-</span> <span class="fu">read_html</span>(source_code)</span>
+<span id="cb3-4"><a href=""></a></span>
+<span id="cb3-5"><a href=""></a>html <span class="sc">%&gt;%</span> </span>
+<span id="cb3-6"><a href=""></a>  <span class="fu">html_elements</span>(<span class="st">"h1"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; {xml_nodeset (1)}
+#&gt; [1] &lt;h1 id="first"&gt;A heading&lt;/h1&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level0">
 
-Use `{rvest}` package to parse html
+<h2><strong>Strategy</strong>: Use tags and classes to parse html</h2>
+<div class="cols-row">
+<div class="col">
+<p><code>source_code</code></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" data-code-line-numbers="7"><pre class="sourceCode numberSource html number-lines code-with-copy"><code class="sourceCode html"><span id="cb5-1"><a href=""></a><span class="dt">&lt;</span><span class="kw">html</span><span class="dt">&gt;</span></span>
+<span id="cb5-2"><a href=""></a><span class="dt">&lt;</span><span class="kw">head</span><span class="dt">&gt;</span></span>
+<span id="cb5-3"><a href=""></a>  <span class="dt">&lt;</span><span class="kw">title</span><span class="dt">&gt;</span>Page title<span class="dt">&lt;/</span><span class="kw">title</span><span class="dt">&gt;</span></span>
+<span id="cb5-4"><a href=""></a><span class="dt">&lt;/</span><span class="kw">head</span><span class="dt">&gt;</span></span>
+<span id="cb5-5"><a href=""></a><span class="dt">&lt;</span><span class="kw">body</span><span class="dt">&gt;</span></span>
+<span id="cb5-6"><a href=""></a>  <span class="dt">&lt;</span><span class="kw">h1</span><span class="ot"> id</span><span class="op">=</span><span class="st">'first'</span><span class="dt">&gt;</span>A heading<span class="dt">&lt;/</span><span class="kw">h1</span><span class="dt">&gt;</span></span>
+<span id="cb5-7"><a href=""></a>  <span class="dt">&lt;</span><span class="kw">p</span><span class="dt">&gt;</span>Some text <span class="dv">&amp;amp;</span> <span class="dt">&lt;</span><span class="kw">b</span><span class="dt">&gt;</span>some bold text.<span class="dt">&lt;/</span><span class="kw">b</span><span class="dt">&gt;&lt;/</span><span class="kw">p</span><span class="dt">&gt;</span></span>
+<span id="cb5-8"><a href=""></a>  <span class="dt">&lt;</span><span class="kw">img</span><span class="ot"> src</span><span class="op">=</span><span class="st">'myimg.png'</span><span class="ot"> width</span><span class="op">=</span><span class="st">'180'</span><span class="ot"> height</span><span class="op">=</span><span class="st">'180'</span><span class="dt">&gt;</span></span>
+<span id="cb5-9"><a href=""></a><span class="dt">&lt;/</span><span class="kw">body</span><span class="dt">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="col fragment">
+<p>Use <code>{rvest}</code> package to parse html</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6" data-code-line-numbers="6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href=""></a><span class="fu">library</span>(rvest)</span>
+<span id="cb6-2"><a href=""></a></span>
+<span id="cb6-3"><a href=""></a>html <span class="ot">&lt;-</span> <span class="fu">read_html</span>(source_code)</span>
+<span id="cb6-4"><a href=""></a></span>
+<span id="cb6-5"><a href=""></a>html <span class="sc">%&gt;%</span> </span>
+<span id="cb6-6"><a href=""></a>  <span class="fu">html_elements</span>(<span class="st">"p"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; {xml_nodeset (1)}
+#&gt; [1] &lt;p&gt;Some text &amp;amp; &lt;b&gt;some bold text.&lt;/b&gt;&lt;/p&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level0">
 
+<h2>Dealing with multiple nodes (bullet list example)</h2>
+<div class="cols-row">
+<div class="col">
+<p><code>source_code</code></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource html number-lines code-with-copy"><code class="sourceCode html"><span id="cb8-1"><a href=""></a><span class="dt">&lt;</span><span class="kw">ul</span><span class="dt">&gt;</span></span>
+<span id="cb8-2"><a href=""></a>  <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;&lt;</span><span class="kw">b</span><span class="dt">&gt;</span>C-3PO<span class="dt">&lt;/</span><span class="kw">b</span><span class="dt">&gt;</span> is a <span class="dt">&lt;</span><span class="kw">i</span><span class="dt">&gt;</span>droid<span class="dt">&lt;/</span><span class="kw">i</span><span class="dt">&gt;</span> that weighs <span class="dt">&lt;</span><span class="kw">span</span><span class="ot"> class</span><span class="op">=</span><span class="st">'weight'</span><span class="dt">&gt;</span>167 kg<span class="dt">&lt;/</span><span class="kw">span</span><span class="dt">&gt;&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span id="cb8-3"><a href=""></a>  <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;&lt;</span><span class="kw">b</span><span class="dt">&gt;</span>R4-P17<span class="dt">&lt;/</span><span class="kw">b</span><span class="dt">&gt;</span> is a <span class="dt">&lt;</span><span class="kw">i</span><span class="dt">&gt;</span>droid<span class="dt">&lt;/</span><span class="kw">i</span><span class="dt">&gt;&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span id="cb8-4"><a href=""></a>  <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;&lt;</span><span class="kw">b</span><span class="dt">&gt;</span>R2-D2<span class="dt">&lt;/</span><span class="kw">b</span><span class="dt">&gt;</span> is a <span class="dt">&lt;</span><span class="kw">i</span><span class="dt">&gt;</span>droid<span class="dt">&lt;/</span><span class="kw">i</span><span class="dt">&gt;</span> that weighs <span class="dt">&lt;</span><span class="kw">span</span><span class="ot"> class</span><span class="op">=</span><span class="st">'weight'</span><span class="dt">&gt;</span>96 kg<span class="dt">&lt;/</span><span class="kw">span</span><span class="dt">&gt;&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span id="cb8-5"><a href=""></a>  <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;&lt;</span><span class="kw">b</span><span class="dt">&gt;</span>Yoda<span class="dt">&lt;/</span><span class="kw">b</span><span class="dt">&gt;</span> weighs <span class="dt">&lt;</span><span class="kw">span</span><span class="ot"> class</span><span class="op">=</span><span class="st">'weight'</span><span class="dt">&gt;</span>66 kg<span class="dt">&lt;/</span><span class="kw">span</span><span class="dt">&gt;&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span id="cb8-6"><a href=""></a><span class="dt">&lt;/</span><span class="kw">ul</span><span class="dt">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="col">
+<p>Rendered source code (in a browser)</p>
+<div class="cell">
+<div class="cell-output-display">
+<ul>
+  <li><b>C-3PO</b> is a <i>droid</i> that weighs <span class="weight">167 kg</span></li>
+  <li><b>R4-P17</b> is a <i>droid</i></li>
+  <li><b>R2-D2</b> is a <i>droid</i> that weighs <span class="weight">96 kg</span></li>
+  <li><b>Yoda</b> weighs <span class="weight">66 kg</span></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level0">
 
-``` r
-library(rvest)
-
-html &lt;- read_html(source_code)
-
-html %&gt;% 
-* html_elements("li")
-```
-
-
-```
-#&gt; {xml_nodeset (4)}
+<h2>Dealing with multiple nodes (bullet list example)</h2>
+<div class="font90 autofit">
+<div class="cols-row">
+<div class="col">
+<p><code>source_code</code></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource html number-lines code-with-copy"><code class="sourceCode html"><span id="cb9-1"><a href=""></a><span class="dt">&lt;</span><span class="kw">ul</span><span class="dt">&gt;</span></span>
+<span id="cb9-2"><a href=""></a>  <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;&lt;</span><span class="kw">b</span><span class="dt">&gt;</span>C-3PO<span class="dt">&lt;/</span><span class="kw">b</span><span class="dt">&gt;</span> is a <span class="dt">&lt;</span><span class="kw">i</span><span class="dt">&gt;</span>droid<span class="dt">&lt;/</span><span class="kw">i</span><span class="dt">&gt;</span> that weighs <span class="dt">&lt;</span><span class="kw">span</span><span class="ot"> class</span><span class="op">=</span><span class="st">'weight'</span><span class="dt">&gt;</span>167 kg<span class="dt">&lt;/</span><span class="kw">span</span><span class="dt">&gt;&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span id="cb9-3"><a href=""></a>  <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;&lt;</span><span class="kw">b</span><span class="dt">&gt;</span>R4-P17<span class="dt">&lt;/</span><span class="kw">b</span><span class="dt">&gt;</span> is a <span class="dt">&lt;</span><span class="kw">i</span><span class="dt">&gt;</span>droid<span class="dt">&lt;/</span><span class="kw">i</span><span class="dt">&gt;&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span id="cb9-4"><a href=""></a>  <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;&lt;</span><span class="kw">b</span><span class="dt">&gt;</span>R2-D2<span class="dt">&lt;/</span><span class="kw">b</span><span class="dt">&gt;</span> is a <span class="dt">&lt;</span><span class="kw">i</span><span class="dt">&gt;</span>droid<span class="dt">&lt;/</span><span class="kw">i</span><span class="dt">&gt;</span> that weighs <span class="dt">&lt;</span><span class="kw">span</span><span class="ot"> class</span><span class="op">=</span><span class="st">'weight'</span><span class="dt">&gt;</span>96 kg<span class="dt">&lt;/</span><span class="kw">span</span><span class="dt">&gt;&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span id="cb9-5"><a href=""></a>  <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;&lt;</span><span class="kw">b</span><span class="dt">&gt;</span>Yoda<span class="dt">&lt;/</span><span class="kw">b</span><span class="dt">&gt;</span> weighs <span class="dt">&lt;</span><span class="kw">span</span><span class="ot"> class</span><span class="op">=</span><span class="st">'weight'</span><span class="dt">&gt;</span>66 kg<span class="dt">&lt;/</span><span class="kw">span</span><span class="dt">&gt;&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span id="cb9-6"><a href=""></a><span class="dt">&lt;/</span><span class="kw">ul</span><span class="dt">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="col fragment">
+<p>Use <code>{rvest}</code> package to parse html</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10" data-code-line-numbers="6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href=""></a><span class="fu">library</span>(rvest)</span>
+<span id="cb10-2"><a href=""></a></span>
+<span id="cb10-3"><a href=""></a>html <span class="ot">&lt;-</span> <span class="fu">read_html</span>(source_code)</span>
+<span id="cb10-4"><a href=""></a></span>
+<span id="cb10-5"><a href=""></a>html <span class="sc">%&gt;%</span> </span>
+<span id="cb10-6"><a href=""></a>  <span class="fu">html_elements</span>(<span class="st">"li"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; {xml_nodeset (4)}
 #&gt; [1] &lt;li&gt;\n&lt;b&gt;C-3PO&lt;/b&gt; is a &lt;i&gt;droid&lt;/i&gt; that weighs &lt;span class="weight"&gt;167 kg&lt;/span&gt;\n&lt;/li&gt;
 #&gt; [2] &lt;li&gt;\n&lt;b&gt;R4-P17&lt;/b&gt; is a &lt;i&gt;droid&lt;/i&gt;\n&lt;/li&gt;
 #&gt; [3] &lt;li&gt;\n&lt;b&gt;R2-D2&lt;/b&gt; is a &lt;i&gt;droid&lt;/i&gt; that weighs &lt;span class="weight"&gt;96 kg&lt;/span&gt;\n&lt;/li&gt;
-#&gt; [4] &lt;li&gt;\n&lt;b&gt;Yoda&lt;/b&gt; weighs &lt;span class="weight"&gt;66 kg&lt;/span&gt;\n&lt;/li&gt;
-```
+#&gt; [4] &lt;li&gt;\n&lt;b&gt;Yoda&lt;/b&gt; weighs &lt;span class="weight"&gt;66 kg&lt;/span&gt;\n&lt;/li&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level0">
 
-]
-
----
-
-## Extract the names with `"b"`
-
-.leftcol[
-
-`source_code`
-
-
-``` html
-&lt;ul&gt;
-  &lt;li&gt;&lt;b&gt;C-3PO&lt;/b&gt; is a &lt;i&gt;droid&lt;/i&gt; that weighs &lt;span class='weight'&gt;167 kg&lt;/span&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;b&gt;R4-P17&lt;/b&gt; is a &lt;i&gt;droid&lt;/i&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;b&gt;R2-D2&lt;/b&gt; is a &lt;i&gt;droid&lt;/i&gt; that weighs &lt;span class='weight'&gt;96 kg&lt;/span&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;b&gt;Yoda&lt;/b&gt; weighs &lt;span class='weight'&gt;66 kg&lt;/span&gt;&lt;/li&gt;
-&lt;/ul&gt;
-```
-
-]
-
-.rightcol[
-
-Use `{rvest}` package to parse html
-
-
-``` r
-library(rvest)
-
-html &lt;- read_html(source_code)
-
-html %&gt;% 
-  html_elements("li") %&gt;% 
-* html_element("b")
-```
-
-
-```
-#&gt; {xml_nodeset (4)}
+<h2>Extract the names with <code>"b"</code></h2>
+<div class="cols-row">
+<div class="col">
+<p><code>source_code</code></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource html number-lines code-with-copy"><code class="sourceCode html"><span id="cb12-1"><a href=""></a><span class="dt">&lt;</span><span class="kw">ul</span><span class="dt">&gt;</span></span>
+<span id="cb12-2"><a href=""></a>  <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;&lt;</span><span class="kw">b</span><span class="dt">&gt;</span>C-3PO<span class="dt">&lt;/</span><span class="kw">b</span><span class="dt">&gt;</span> is a <span class="dt">&lt;</span><span class="kw">i</span><span class="dt">&gt;</span>droid<span class="dt">&lt;/</span><span class="kw">i</span><span class="dt">&gt;</span> that weighs <span class="dt">&lt;</span><span class="kw">span</span><span class="ot"> class</span><span class="op">=</span><span class="st">'weight'</span><span class="dt">&gt;</span>167 kg<span class="dt">&lt;/</span><span class="kw">span</span><span class="dt">&gt;&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span id="cb12-3"><a href=""></a>  <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;&lt;</span><span class="kw">b</span><span class="dt">&gt;</span>R4-P17<span class="dt">&lt;/</span><span class="kw">b</span><span class="dt">&gt;</span> is a <span class="dt">&lt;</span><span class="kw">i</span><span class="dt">&gt;</span>droid<span class="dt">&lt;/</span><span class="kw">i</span><span class="dt">&gt;&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span id="cb12-4"><a href=""></a>  <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;&lt;</span><span class="kw">b</span><span class="dt">&gt;</span>R2-D2<span class="dt">&lt;/</span><span class="kw">b</span><span class="dt">&gt;</span> is a <span class="dt">&lt;</span><span class="kw">i</span><span class="dt">&gt;</span>droid<span class="dt">&lt;/</span><span class="kw">i</span><span class="dt">&gt;</span> that weighs <span class="dt">&lt;</span><span class="kw">span</span><span class="ot"> class</span><span class="op">=</span><span class="st">'weight'</span><span class="dt">&gt;</span>96 kg<span class="dt">&lt;/</span><span class="kw">span</span><span class="dt">&gt;&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span id="cb12-5"><a href=""></a>  <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;&lt;</span><span class="kw">b</span><span class="dt">&gt;</span>Yoda<span class="dt">&lt;/</span><span class="kw">b</span><span class="dt">&gt;</span> weighs <span class="dt">&lt;</span><span class="kw">span</span><span class="ot"> class</span><span class="op">=</span><span class="st">'weight'</span><span class="dt">&gt;</span>66 kg<span class="dt">&lt;/</span><span class="kw">span</span><span class="dt">&gt;&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span id="cb12-6"><a href=""></a><span class="dt">&lt;/</span><span class="kw">ul</span><span class="dt">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="col">
+<p>Use <code>{rvest}</code> package to parse html</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13" data-code-line-numbers="7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href=""></a><span class="fu">library</span>(rvest)</span>
+<span id="cb13-2"><a href=""></a></span>
+<span id="cb13-3"><a href=""></a>html <span class="ot">&lt;-</span> <span class="fu">read_html</span>(source_code)</span>
+<span id="cb13-4"><a href=""></a></span>
+<span id="cb13-5"><a href=""></a>html <span class="sc">%&gt;%</span> </span>
+<span id="cb13-6"><a href=""></a>  <span class="fu">html_elements</span>(<span class="st">"li"</span>) <span class="sc">%&gt;%</span> </span>
+<span id="cb13-7"><a href=""></a>  <span class="fu">html_element</span>(<span class="st">"b"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; {xml_nodeset (4)}
 #&gt; [1] &lt;b&gt;C-3PO&lt;/b&gt;
 #&gt; [2] &lt;b&gt;R4-P17&lt;/b&gt;
 #&gt; [3] &lt;b&gt;R2-D2&lt;/b&gt;
-#&gt; [4] &lt;b&gt;Yoda&lt;/b&gt;
-```
+#&gt; [4] &lt;b&gt;Yoda&lt;/b&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level0">
 
-]
+<h2>Extract the <em>text</em> with <code>html_text2()</code></h2>
+<div class="cols-row">
+<div class="col">
+<p><code>source_code</code></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode numberSource html number-lines code-with-copy"><code class="sourceCode html"><span id="cb15-1"><a href=""></a><span class="dt">&lt;</span><span class="kw">ul</span><span class="dt">&gt;</span></span>
+<span id="cb15-2"><a href=""></a>  <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;&lt;</span><span class="kw">b</span><span class="dt">&gt;</span>C-3PO<span class="dt">&lt;/</span><span class="kw">b</span><span class="dt">&gt;</span> is a <span class="dt">&lt;</span><span class="kw">i</span><span class="dt">&gt;</span>droid<span class="dt">&lt;/</span><span class="kw">i</span><span class="dt">&gt;</span> that weighs <span class="dt">&lt;</span><span class="kw">span</span><span class="ot"> class</span><span class="op">=</span><span class="st">'weight'</span><span class="dt">&gt;</span>167 kg<span class="dt">&lt;/</span><span class="kw">span</span><span class="dt">&gt;&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span id="cb15-3"><a href=""></a>  <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;&lt;</span><span class="kw">b</span><span class="dt">&gt;</span>R4-P17<span class="dt">&lt;/</span><span class="kw">b</span><span class="dt">&gt;</span> is a <span class="dt">&lt;</span><span class="kw">i</span><span class="dt">&gt;</span>droid<span class="dt">&lt;/</span><span class="kw">i</span><span class="dt">&gt;&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span id="cb15-4"><a href=""></a>  <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;&lt;</span><span class="kw">b</span><span class="dt">&gt;</span>R2-D2<span class="dt">&lt;/</span><span class="kw">b</span><span class="dt">&gt;</span> is a <span class="dt">&lt;</span><span class="kw">i</span><span class="dt">&gt;</span>droid<span class="dt">&lt;/</span><span class="kw">i</span><span class="dt">&gt;</span> that weighs <span class="dt">&lt;</span><span class="kw">span</span><span class="ot"> class</span><span class="op">=</span><span class="st">'weight'</span><span class="dt">&gt;</span>96 kg<span class="dt">&lt;/</span><span class="kw">span</span><span class="dt">&gt;&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span id="cb15-5"><a href=""></a>  <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;&lt;</span><span class="kw">b</span><span class="dt">&gt;</span>Yoda<span class="dt">&lt;/</span><span class="kw">b</span><span class="dt">&gt;</span> weighs <span class="dt">&lt;</span><span class="kw">span</span><span class="ot"> class</span><span class="op">=</span><span class="st">'weight'</span><span class="dt">&gt;</span>66 kg<span class="dt">&lt;/</span><span class="kw">span</span><span class="dt">&gt;&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span id="cb15-6"><a href=""></a><span class="dt">&lt;/</span><span class="kw">ul</span><span class="dt">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="col">
+<p>Use <code>{rvest}</code> package to parse html</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16" data-code-line-numbers="8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href=""></a><span class="fu">library</span>(rvest)</span>
+<span id="cb16-2"><a href=""></a></span>
+<span id="cb16-3"><a href=""></a>html <span class="ot">&lt;-</span> <span class="fu">read_html</span>(source_code)</span>
+<span id="cb16-4"><a href=""></a></span>
+<span id="cb16-5"><a href=""></a>html <span class="sc">%&gt;%</span> </span>
+<span id="cb16-6"><a href=""></a>  <span class="fu">html_elements</span>(<span class="st">"li"</span>) <span class="sc">%&gt;%</span> </span>
+<span id="cb16-7"><a href=""></a>  <span class="fu">html_element</span>(<span class="st">"b"</span>) <span class="sc">%&gt;%</span> </span>
+<span id="cb16-8"><a href=""></a>  <span class="fu">html_text2</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1] "C-3PO"  "R4-P17" "R2-D2"  "Yoda"</code></pre>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level0">
 
----
+<h2>Extract the weights using <code>".weight"</code> class</h2>
+<div class="cols-row">
+<div class="col">
+<p><code>source_code</code></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode numberSource html number-lines code-with-copy"><code class="sourceCode html"><span id="cb18-1"><a href=""></a><span class="dt">&lt;</span><span class="kw">ul</span><span class="dt">&gt;</span></span>
+<span id="cb18-2"><a href=""></a>  <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;&lt;</span><span class="kw">b</span><span class="dt">&gt;</span>C-3PO<span class="dt">&lt;/</span><span class="kw">b</span><span class="dt">&gt;</span> is a <span class="dt">&lt;</span><span class="kw">i</span><span class="dt">&gt;</span>droid<span class="dt">&lt;/</span><span class="kw">i</span><span class="dt">&gt;</span> that weighs <span class="dt">&lt;</span><span class="kw">span</span><span class="ot"> class</span><span class="op">=</span><span class="st">'weight'</span><span class="dt">&gt;</span>167 kg<span class="dt">&lt;/</span><span class="kw">span</span><span class="dt">&gt;&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span id="cb18-3"><a href=""></a>  <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;&lt;</span><span class="kw">b</span><span class="dt">&gt;</span>R4-P17<span class="dt">&lt;/</span><span class="kw">b</span><span class="dt">&gt;</span> is a <span class="dt">&lt;</span><span class="kw">i</span><span class="dt">&gt;</span>droid<span class="dt">&lt;/</span><span class="kw">i</span><span class="dt">&gt;&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span id="cb18-4"><a href=""></a>  <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;&lt;</span><span class="kw">b</span><span class="dt">&gt;</span>R2-D2<span class="dt">&lt;/</span><span class="kw">b</span><span class="dt">&gt;</span> is a <span class="dt">&lt;</span><span class="kw">i</span><span class="dt">&gt;</span>droid<span class="dt">&lt;/</span><span class="kw">i</span><span class="dt">&gt;</span> that weighs <span class="dt">&lt;</span><span class="kw">span</span><span class="ot"> class</span><span class="op">=</span><span class="st">'weight'</span><span class="dt">&gt;</span>96 kg<span class="dt">&lt;/</span><span class="kw">span</span><span class="dt">&gt;&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span id="cb18-5"><a href=""></a>  <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;&lt;</span><span class="kw">b</span><span class="dt">&gt;</span>Yoda<span class="dt">&lt;/</span><span class="kw">b</span><span class="dt">&gt;</span> weighs <span class="dt">&lt;</span><span class="kw">span</span><span class="ot"> class</span><span class="op">=</span><span class="st">'weight'</span><span class="dt">&gt;</span>66 kg<span class="dt">&lt;/</span><span class="kw">span</span><span class="dt">&gt;&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span id="cb18-6"><a href=""></a><span class="dt">&lt;/</span><span class="kw">ul</span><span class="dt">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="col">
+<p>Use <code>{rvest}</code> package to parse html</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19" data-code-line-numbers="7,8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href=""></a><span class="fu">library</span>(rvest)</span>
+<span id="cb19-2"><a href=""></a></span>
+<span id="cb19-3"><a href=""></a>html <span class="ot">&lt;-</span> <span class="fu">read_html</span>(source_code)</span>
+<span id="cb19-4"><a href=""></a></span>
+<span id="cb19-5"><a href=""></a>html <span class="sc">%&gt;%</span> </span>
+<span id="cb19-6"><a href=""></a>  <span class="fu">html_elements</span>(<span class="st">"li"</span>) <span class="sc">%&gt;%</span> </span>
+<span id="cb19-7"><a href=""></a>  <span class="fu">html_element</span>(<span class="st">".weight"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb19-8"><a href=""></a>  <span class="fu">html_text2</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1] "167 kg" NA       "96 kg"  "66 kg"</code></pre>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level0">
 
-## Extract the _text_ with `html_text2()`
-
-.leftcol[
-
-`source_code`
-
-
-``` html
-&lt;ul&gt;
-  &lt;li&gt;&lt;b&gt;C-3PO&lt;/b&gt; is a &lt;i&gt;droid&lt;/i&gt; that weighs &lt;span class='weight'&gt;167 kg&lt;/span&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;b&gt;R4-P17&lt;/b&gt; is a &lt;i&gt;droid&lt;/i&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;b&gt;R2-D2&lt;/b&gt; is a &lt;i&gt;droid&lt;/i&gt; that weighs &lt;span class='weight'&gt;96 kg&lt;/span&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;b&gt;Yoda&lt;/b&gt; weighs &lt;span class='weight'&gt;66 kg&lt;/span&gt;&lt;/li&gt;
-&lt;/ul&gt;
-```
-
-]
-
-.rightcol[
-
-Use `{rvest}` package to parse html
-
-
-``` r
-library(rvest)
-
-html &lt;- read_html(source_code)
-
-html %&gt;% 
-  html_elements("li") %&gt;% 
-  html_element("b") %&gt;% 
-* html_text2()
-```
-
-
-```
-#&gt; [1] "C-3PO"  "R4-P17" "R2-D2"  "Yoda"
-```
-
-]
-
----
-
-## Extract the weights using `".weight"` class
-
-.leftcol[
-
-`source_code`
-
-
-``` html
-&lt;ul&gt;
-  &lt;li&gt;&lt;b&gt;C-3PO&lt;/b&gt; is a &lt;i&gt;droid&lt;/i&gt; that weighs &lt;span class='weight'&gt;167 kg&lt;/span&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;b&gt;R4-P17&lt;/b&gt; is a &lt;i&gt;droid&lt;/i&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;b&gt;R2-D2&lt;/b&gt; is a &lt;i&gt;droid&lt;/i&gt; that weighs &lt;span class='weight'&gt;96 kg&lt;/span&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;b&gt;Yoda&lt;/b&gt; weighs &lt;span class='weight'&gt;66 kg&lt;/span&gt;&lt;/li&gt;
-&lt;/ul&gt;
-```
-
-]
-
-.rightcol[
-
-Use `{rvest}` package to parse html
-
-
-``` r
-library(rvest)
-
-html &lt;- read_html(source_code)
-
-html %&gt;% 
-  html_elements("li") %&gt;% 
-* html_element(".weight") %&gt;%
-* html_text2()
-```
-
-
-```
-#&gt; [1] "167 kg" NA       "96 kg"  "66 kg"
-```
-
-]
-
----
-
-## Putting it together in a data frame
-
-
-.leftcol45[
-
-
-``` r
-library(rvest)
-
-items &lt;- read_html(source_code) %&gt;% 
-  html_elements("li")
-```
-
-
-
-]
-
-.rightcol55[
-
-
-``` r
-data &lt;- tibble(
-  name = items %&gt;% 
-    html_element("b") %&gt;% 
-    html_text2(), 
-  weight = items %&gt;% 
-    html_element(".weight") %&gt;% 
-    html_text2() %&gt;% 
-    parse_number()
-) 
-
-data
-```
-
-```
-#&gt; # A tibble: 4 × 2
+<h2>Putting it together in a data frame</h2>
+<div class="font90 autofit">
+<div class="cols-row">
+<div class="col" style="flex:0 1 45%;width:45%">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href=""></a><span class="fu">library</span>(rvest)</span>
+<span id="cb21-2"><a href=""></a></span>
+<span id="cb21-3"><a href=""></a>items <span class="ot">&lt;-</span> <span class="fu">read_html</span>(source_code) <span class="sc">%&gt;%</span> </span>
+<span id="cb21-4"><a href=""></a>  <span class="fu">html_elements</span>(<span class="st">"li"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<div class="col" style="flex:0 1 55%;width:55%">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href=""></a>data <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb22-2"><a href=""></a>  <span class="at">name =</span> items <span class="sc">%&gt;%</span> </span>
+<span id="cb22-3"><a href=""></a>    <span class="fu">html_element</span>(<span class="st">"b"</span>) <span class="sc">%&gt;%</span> </span>
+<span id="cb22-4"><a href=""></a>    <span class="fu">html_text2</span>(), </span>
+<span id="cb22-5"><a href=""></a>  <span class="at">weight =</span> items <span class="sc">%&gt;%</span> </span>
+<span id="cb22-6"><a href=""></a>    <span class="fu">html_element</span>(<span class="st">".weight"</span>) <span class="sc">%&gt;%</span> </span>
+<span id="cb22-7"><a href=""></a>    <span class="fu">html_text2</span>() <span class="sc">%&gt;%</span> </span>
+<span id="cb22-8"><a href=""></a>    <span class="fu">parse_number</span>()</span>
+<span id="cb22-9"><a href=""></a>) </span>
+<span id="cb22-10"><a href=""></a></span>
+<span id="cb22-11"><a href=""></a>data</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; # A tibble: 4 x 2
 #&gt;   name   weight
 #&gt;   &lt;chr&gt;   &lt;dbl&gt;
 #&gt; 1 C-3PO     167
 #&gt; 2 R4-P17     NA
 #&gt; 3 R2-D2      96
-#&gt; 4 Yoda       66
-```
-
-]
-
----
-
-### `html_table()` is awesome (if the site uses an HTML table)
-
-.leftcol[
-
-Some pages have HTML tables in the source code, e.g. 
-
-https://www.ssa.gov/international/coc-docs/states.html
-
-&lt;center&gt;
-&lt;img src="images/state-table.png" width=100%&gt;
-&lt;/center&gt;
-
-]
-
---
-
-.rightcol[
-
-
-``` r
-url &lt;- "https://www.ssa.gov/international/coc-docs/states.html"
-df &lt;- read_html(url) %&gt;% 
-* html_table()
-
-df
-```
-
-```
-#&gt; [[1]]
-#&gt; # A tibble: 56 × 2
-#&gt;    X1                   X2   
-#&gt;    &lt;chr&gt;                &lt;chr&gt;
-#&gt;  1 ALABAMA              AL   
-#&gt;  2 ALASKA               AK   
-#&gt;  3 AMERICAN SAMOA       AS   
-#&gt;  4 ARIZONA              AZ   
-#&gt;  5 ARKANSAS             AR   
-#&gt;  6 CALIFORNIA           CA   
-#&gt;  7 COLORADO             CO   
-#&gt;  8 CONNECTICUT          CT   
-#&gt;  9 DELAWARE             DE   
-#&gt; 10 DISTRICT OF COLUMBIA DC   
-#&gt; # ℹ 46 more rows
-```
-
-]
-
----
-
-## Find elements with [SelectorGadget](https://chrome.google.com/webstore/detail/selectorgadget/mhjhnkcfbdhnjickkkdbjoemdmbfginb?hl=en) 
-
-&lt;center&gt;
-&lt;img src="images/selectorgadget.png" width=100%&gt;
-&lt;/center&gt;
-
----
-
-## Find elements with "inspect"
-
-&lt;center&gt;
-&lt;img src="images/p4a.png" width=1000&gt;
-&lt;/center&gt;
-
----
-
-class: inverse
-
-<div class="countdown" id="timer_4ed58890" data-warn-when="30" data-update-every="1" tabindex="0" style="top:0;right:0;font-size:2em;">
-<div class="countdown-controls"><button class="countdown-bump-down">&minus;</button><button class="countdown-bump-up">&plus;</button></div>
-<code class="countdown-time"><span class="countdown-digits minutes">15</span><span class="countdown-digits colon">:</span><span class="countdown-digits seconds">00</span></code>
+#&gt; 4 Yoda       66</code></pre>
 </div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level0">
 
-## Your turn
+<h3 id="html_table-is-awesome-if-the-site-uses-an-html-table"><code>html_table()</code> is awesome (if the site uses an HTML table)</h3>
+<div class="font85 autofit">
+<div class="cols-row">
+<div class="col">
+<p>Some pages have HTML tables in the source code, e.g.&nbsp;</p>
+<p>https://www.ssa.gov/international/coc-docs/states.html</p>
+<center>
+<img src="images/state-table.png" width="80%">
+</center>
+</div>
+<div class="col fragment">
+<!-- TODO: ssa.gov now returns 403 to read_html(), so this chunk is not run. Pick a new html_table() example. -->
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24" data-code-line-numbers="3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href=""></a>url <span class="ot">&lt;-</span> <span class="st">"https://www.ssa.gov/international/coc-docs/states.html"</span></span>
+<span id="cb24-2"><a href=""></a>df <span class="ot">&lt;-</span> <span class="fu">read_html</span>(url) <span class="sc">%&gt;%</span> </span>
+<span id="cb24-3"><a href=""></a>  <span class="fu">html_table</span>()</span>
+<span id="cb24-4"><a href=""></a></span>
+<span id="cb24-5"><a href=""></a>df</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level0">
 
-Scrape data on famous quotes from
-http://quotes.toscrape.com/
+<h2>Find elements with <a href="https://chrome.google.com/webstore/detail/selectorgadget/mhjhnkcfbdhnjickkkdbjoemdmbfginb?hl=en">SelectorGadget</a></h2>
+<center>
+<img src="images/selectorgadget.png" width="100%">
+</center>
+</section>
+<section class="slide level0">
 
-Your resulting data frame should have these fields:
+<h2>Find elements with “inspect”</h2>
+<center>
+<img src="images/p4a.png" width="100%">
+</center>
+</section>
+<section class="slide level0">
 
-- `quote`: The quote
-- `author`: The author of the quote
-- `about_url`: The url to the "about" page
-
-
-```
-#&gt; Rows: 10
+<section class="lexis-slide-title inverse">
+<h1 class="lexis-slide-title"></h1>
+<div class="font85 autofit">
+<div class="cell">
+<div class="cell-output-display">
+<countdown-timer class="countdown" id="timer_1f2b2180" minutes="15" seconds="0" warn-when="30" update-every="1" tabindex="0" style="top:0;right:0;--countdown-font-size:2em;"></countdown-timer>
+</div>
+</div>
+<div id="your-turn" class="h2">
+Your turn
+</div>
+<p>Scrape data on famous quotes from http://quotes.toscrape.com/</p>
+<p>Your resulting data frame should have these fields:</p>
+<ul>
+<li><code>quote</code>: The quote</li>
+<li><code>author</code>: The author of the quote</li>
+<li><code>about_url</code>: The url to the “about” page</li>
+</ul>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; Rows: 10
 #&gt; Columns: 3
-#&gt; $ quote     &lt;chr&gt; "“The world as we have created it is a process of our thinking. It cannot be changed without changing our thinking.”", "“It is our choices, Harry, that show what we truly are, far more than our abilities.”", "“There are only two w…
-#&gt; $ author    &lt;chr&gt; "Albert Einstein", "J.K. Rowling", "Albert Einstein", "Jane Austen", "Marilyn Monroe", "Albert Einstein", "André Gide", "Thomas A. Edison", "Eleanor Roosevelt", "Steve Martin"
-#&gt; $ about_url &lt;chr&gt; "http://quotes.toscrape.com/author/Albert-Einstein", "http://quotes.toscrape.com/author/J-K-Rowling", "http://quotes.toscrape.com/author/Albert-Einstein", "http://quotes.toscrape.com/author/Jane-Austen", "http://quotes.toscrape.co…
-```
-
----
-
-
-
-class: inverse, middle
-
-# Week 12: .fancy[Webscraping]
-
-### 1. HTML basics
-### 1. Scraping static pages
-### 2. Scraping multiple pages
-
-### BREAK
-
-### 3. Using APIs
-
----
-
-class: center, middle, inverse 
-
-# What if there is more than one page to scrape?
-
---
-
-&lt;br&gt;
-
-# .orange[Iterate!]
-
----
-
-# Iterative scraping!
-
-&lt;br&gt;
-
-## 1. Find the url pattern
-## 2. Scrape one page
-## 3. Iteratively scrape each page with `map_df()`
-
----
-
-## 1. Find the url pattern
-
-Example: http://quotes.toscrape.com/
-
-url to page 2: http://quotes.toscrape.com/page/2
-
-Pattern: `http://quotes.toscrape.com/page/` + `#`
-
---
-
-&lt;br&gt;
-
-I can _build_ the url to any page with `paste()`:
-
-
-``` r
-root &lt;- "http://quotes.toscrape.com/page/"
-page &lt;- 3
-url &lt;- paste(root, page, sep = "")
-url
-```
-
-```
-#&gt; [1] "http://quotes.toscrape.com/page/3"
-```
-
----
-
-## 2. Scrape one page
-
-.leftcol[
-
-Build the url to a single page:
-
-
-``` r
-root &lt;- "http://quotes.toscrape.com/page/"
-page &lt;- 3
-url &lt;- paste(root, page, sep = "")
-*url
-```
-
-```
-#&gt; [1] "http://quotes.toscrape.com/page/3"
-```
-
-]
-
-.rightcol[
-
-Scrape the data on that page: 
-
-
-``` r
-*quote_nodes &lt;- read_html(url) %&gt;%
-    html_elements(".quote")
-df &lt;- tibble(
-    quote = quote_nodes %&gt;%
-        html_element(".text") %&gt;%
-        html_text(),
-    author = quote_nodes %&gt;%
-        html_element(".author") %&gt;%
-        html_text(), 
-    about_url = quote_nodes %&gt;%
-        html_element("a") %&gt;% 
-        html_attr("href")
-) %&gt;% 
-    mutate(about_url = paste0(url, about_url))
-```
-
-]
-
----
-
-## 3. Iteratively scrape each page with `map_df()`
-
-.leftcol55[
-
-Make a function to get data from a page:
-
-.code70[
-
-
-``` r
-get_page_data &lt;- function(page) {
-    root &lt;- "http://quotes.toscrape.com/page/"
-    url &lt;- paste(root, page, sep = "")
-    quote_nodes &lt;- read_html(url) %&gt;% 
-        html_elements(".quote")
-    df &lt;- tibble(
-        quote = quote_nodes %&gt;%
-            html_element(".text") %&gt;%
-            html_text(),
-        author = quote_nodes %&gt;%
-            html_element(".author") %&gt;%
-            html_text(), 
-        about_url = quote_nodes %&gt;%
-            html_element("a") %&gt;% 
-            html_attr("href")
-    ) %&gt;% 
-        mutate(about_url = paste0(url, about_url))
-    return(df)
-}
-```
-
-]]
-
---
-
-.rightcol45[
-
-Iterate with `map_df()`:
-
-.code70[
-
-
-``` r
-pages &lt;- 1:10
-
-df &lt;- map_df(pages, \(x) get_page_data(x))
-```
-
-]]
-
----
-
-class: inverse
-
-<div class="countdown" id="timer_94b5b5cd" data-warn-when="30" data-update-every="1" tabindex="0" style="top:0;right:0;font-size:2em;">
-<div class="countdown-controls"><button class="countdown-bump-down">&minus;</button><button class="countdown-bump-up">&plus;</button></div>
-<code class="countdown-time"><span class="countdown-digits minutes">15</span><span class="countdown-digits colon">:</span><span class="countdown-digits seconds">00</span></code>
+#&gt; $ quote     &lt;chr&gt; "&lt;U+201C&gt;The world as we have created it is a process of our thinking. It cannot be changed without changing our thinking.&lt;U+201D&gt;", "&lt;U+201C&gt;It is our choices, Harry, that show what we truly are, far more than our abilities.&lt;U+201D&gt;", "&lt;U+201C&gt;There are only two w~
+#&gt; $ author    &lt;chr&gt; "Albert Einstein", "J.K. Rowling", "Albert Einstein", "Jane Austen", "Marilyn Monroe", "Albert Einstein", "Andr&lt;U+00E9&gt; Gide", "Thomas A. Edison", "Eleanor Roosevelt", "Steve Martin"
+#&gt; $ about_url &lt;chr&gt; "http://quotes.toscrape.com/author/Albert-Einstein", "http://quotes.toscrape.com/author/J-K-Rowling", "http://quotes.toscrape.com/author/Albert-Einstein", "http://quotes.toscrape.com/author/Jane-Austen", "http://quotes.toscrape.co~</code></pre>
 </div>
-
-## Your turn
-
-Template code is provided to scrape data on F1 drivers for the 2025 season from
-https://www.formula1.com/en/results/2025/drivers
-
-Your job is to extend it to scrape the data from seasons 2010 to 2025.
-
-Your final dataset should look like this:
-
-
-```
-#&gt; # A tibble: 6 × 7
-#&gt;    year position driver          nationality team            points abb  
-#&gt;   &lt;dbl&gt;    &lt;int&gt; &lt;chr&gt;           &lt;chr&gt;       &lt;chr&gt;            &lt;int&gt; &lt;chr&gt;
-#&gt; 1  2025        1 Lando Norris    GBR         McLaren            423 NOR  
-#&gt; 2  2025        2 Max Verstappen  NED         Red Bull Racing    421 VER  
-#&gt; 3  2025        3 Oscar Piastri   AUS         McLaren            410 PIA  
-#&gt; 4  2025        4 George Russell  GBR         Mercedes           319 RUS  
-#&gt; 5  2025        5 Charles Leclerc MON         Ferrari            242 LEC  
-#&gt; 6  2025        6 Lewis Hamilton  GBR         Ferrari            156 HAM
-```
-
----
-
-class: inverse, center
-
-# .fancy[Intermission]
-
-<div class="countdown" id="timer_9fc01a17" data-warn-when="30" data-update-every="1" tabindex="0" style="top:1;right:0;bottom:0;left:0;margin:5%;font-size:8em;">
-<div class="countdown-controls"><button class="countdown-bump-down">&minus;</button><button class="countdown-bump-up">&plus;</button></div>
-<code class="countdown-time"><span class="countdown-digits minutes">05</span><span class="countdown-digits colon">:</span><span class="countdown-digits seconds">00</span></code>
 </div>
-
----
-
-
-
-class: inverse, middle
-
-# Week 12: .fancy[Webscraping]
-
-### 1. HTML basics
-### 1. Scraping static pages
-### 2. Scraping multiple pages
-
-### BREAK
-
-### 3. Using APIs
-
----
-
-class: center, middle, inverse
-
-# Hopefully you won't need to scrape
-
----
-
-# Before you start scraping, ask...
-
-&lt;br&gt;
-
-## 1. Is there a formatted dataset I can download?&lt;br&gt;(e.g. see [this page](https://eda.seas.gwu.edu/2025-Fall/finding-data.html))
-
---
-
-## 2. Is there an API I can use?
-
----
-
-class: middle 
-
-# .center[Application Programming Interface (API)]
-
-&lt;br&gt;
-
-&gt; A set of defined rules that enable different applications to communicate (and pass data) with each other
-
---
-
-&lt;br&gt;
-
-#### .center[Basically, APIs make it easier to get data from the web]
-
----
-
-# APIs use the `url` to "ask" a website for data 
-
-### **Example**: Stock market prices from https://www.alphavantage.co/
-
---
-
-API Request:&lt;br&gt;https://www.alphavantage.co/query?function=TIME_SERIES_DAILY&amp;symbol={symbol}&amp;apikey={api_key}&amp;datatype=csv
-
-- `function`: The time series of your choice
-- `symbol`: Stock price symbol (e.g. `NFLX` = Netflix)
-- `apikey`: Your API key (have to register to get one)
-- `datatype`: `csv` or `json`
-
----
-
-## Set up your`.env` file
-
-### 1. Make a `.env` file:
-
-
-``` r
-# Create an empty .env file
-file.create(".env")
-```
-
-### 2. Open the file to edit:
-
-
-``` r
-# Create an empty .env file
-file.edit(".env")
-```
-
----
-
-## Store your API key
-
-### 3. Register for a key here: https://www.alphavantage.co/support/#api-key
-
-### 4. Store your key in the file:
-
-
-``` r
-ALPHAVANTAGE_API_KEY=ZF33JCWPWWQDX4LW
-```
-
----
-
-## Get your API key
-
-### 5. Load your `.env` variables:
-
-
-``` r
-dotenv::load_dot_env()
-```
-
-### 6. Retrieve your key: 
-
-
-``` r
-api_key &lt;- Sys.getenv("ALPHAVANTAGE_API_KEY")
-```
-
----
-
-## Using your key to get data
-
-.leftcol55[
-
-
-``` r
-api_key &lt;- Sys.getenv("ALPHAVANTAGE_API_KEY")
-symbol &lt;- "NFLX" # Netflix
-
-# Build the url data request
-
-url &lt;- paste0(
-  "https://www.alphavantage.co/query", 
-  "?function=TIME_SERIES_DAILY",
-  "&amp;symbol=", symbol, 
-  "&amp;apikey=", api_key, 
-  "&amp;datatype=csv"
-)
-
-# Read in the data
-
-df &lt;- readr::read_csv(url)
-```
-
-]
-
---
-
-.rightcol45[
-
-
-``` r
-glimpse(df)
-```
-
-```
-#&gt; Rows: 100
+</div>
+</section>
+</section>
+<section class="slide level0">
+
+<section id="week-12-webscraping-2" class="inverse middle">
+<h1>Week 12: <span class="fancy">Webscraping</span></h1>
+<div style="height: 1.5em;">
+
+</div>
+<h3 id="scraping-static-pages-2">1. Scraping static pages</h3>
+<h3 id="scraping-multiple-pages-2">2. <span class="orange">Scraping multiple pages</span></h3>
+<div style="height: 0.5em;">
+
+</div>
+<h3 id="break-2">BREAK</h3>
+<div style="height: 0.5em;">
+
+</div>
+<h3 id="using-apis-2">3. Using APIs</h3>
+</section>
+</section>
+<section class="slide level0">
+
+<section id="what-if-there-is-more-than-one-page-to-scrape" class="center middle inverse">
+<h1>What if there is more than one page to scrape?</h1>
+<div class="fragment">
+<p><br></p>
+<h1 id="iterate"><span class="orange">Iterate!</span></h1>
+</div>
+</section>
+</section>
+<section class="slide level0">
+
+<h1>Iterative scraping!</h1>
+<h2 id="find-the-url-pattern">1. Find the url pattern</h2>
+<h2 id="scrape-one-page">2. Scrape one page</h2>
+<h2 id="iteratively-scrape-each-page-with-map_df">3. Iteratively scrape each page with <code>map_df()</code></h2>
+</section>
+<section class="slide level0">
+
+<h2>1. Find the url pattern</h2>
+<p>Example: http://quotes.toscrape.com/</p>
+<p>url to page 2: http://quotes.toscrape.com/page/2</p>
+<p>Pattern: <code>http://quotes.toscrape.com/page/</code> + <code>#</code></p>
+<div class="fragment">
+<p><br></p>
+<p>I can <em>build</em> the url to any page with <code>paste()</code>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href=""></a>root <span class="ot">&lt;-</span> <span class="st">"http://quotes.toscrape.com/page/"</span></span>
+<span id="cb26-2"><a href=""></a>page <span class="ot">&lt;-</span> <span class="dv">3</span></span>
+<span id="cb26-3"><a href=""></a>url <span class="ot">&lt;-</span> <span class="fu">paste</span>(root, page, <span class="at">sep =</span> <span class="st">""</span>)</span>
+<span id="cb26-4"><a href=""></a>url</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1] "http://quotes.toscrape.com/page/3"</code></pre>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level0">
+
+<h2>2. Scrape one page</h2>
+<div class="font90 autofit">
+<div class="cols-row">
+<div class="col">
+<p>Build the url to a single page:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28" data-code-line-numbers="4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href=""></a>root <span class="ot">&lt;-</span> <span class="st">"http://quotes.toscrape.com/page/"</span></span>
+<span id="cb28-2"><a href=""></a>page <span class="ot">&lt;-</span> <span class="dv">3</span></span>
+<span id="cb28-3"><a href=""></a>url <span class="ot">&lt;-</span> <span class="fu">paste</span>(root, page, <span class="at">sep =</span> <span class="st">""</span>)</span>
+<span id="cb28-4"><a href=""></a>url</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1] "http://quotes.toscrape.com/page/3"</code></pre>
+</div>
+</div>
+</div>
+<div class="col">
+<p>Scrape the data on that page:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30" data-code-line-numbers="1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href=""></a>quote_nodes <span class="ot">&lt;-</span> <span class="fu">read_html</span>(url) <span class="sc">%&gt;%</span></span>
+<span id="cb30-2"><a href=""></a>    <span class="fu">html_elements</span>(<span class="st">".quote"</span>)</span>
+<span id="cb30-3"><a href=""></a>df <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb30-4"><a href=""></a>    <span class="at">quote =</span> quote_nodes <span class="sc">%&gt;%</span></span>
+<span id="cb30-5"><a href=""></a>        <span class="fu">html_element</span>(<span class="st">".text"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb30-6"><a href=""></a>        <span class="fu">html_text</span>(),</span>
+<span id="cb30-7"><a href=""></a>    <span class="at">author =</span> quote_nodes <span class="sc">%&gt;%</span></span>
+<span id="cb30-8"><a href=""></a>        <span class="fu">html_element</span>(<span class="st">".author"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb30-9"><a href=""></a>        <span class="fu">html_text</span>(), </span>
+<span id="cb30-10"><a href=""></a>    <span class="at">about_url =</span> quote_nodes <span class="sc">%&gt;%</span></span>
+<span id="cb30-11"><a href=""></a>        <span class="fu">html_element</span>(<span class="st">"a"</span>) <span class="sc">%&gt;%</span> </span>
+<span id="cb30-12"><a href=""></a>        <span class="fu">html_attr</span>(<span class="st">"href"</span>)</span>
+<span id="cb30-13"><a href=""></a>) <span class="sc">%&gt;%</span> </span>
+<span id="cb30-14"><a href=""></a>    <span class="fu">mutate</span>(<span class="at">about_url =</span> <span class="fu">paste0</span>(url, about_url))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level0">
+
+<h2>3. Iteratively scrape each page with <code>map_df()</code></h2>
+<div class="cols-row">
+<div class="col" style="flex:0 1 55%;width:55%">
+<p>Make a function to get data from a page:</p>
+<div class="font70">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href=""></a>get_page_data <span class="ot">&lt;-</span> <span class="cf">function</span>(page) {</span>
+<span id="cb31-2"><a href=""></a>    root <span class="ot">&lt;-</span> <span class="st">"http://quotes.toscrape.com/page/"</span></span>
+<span id="cb31-3"><a href=""></a>    url <span class="ot">&lt;-</span> <span class="fu">paste</span>(root, page, <span class="at">sep =</span> <span class="st">""</span>)</span>
+<span id="cb31-4"><a href=""></a>    quote_nodes <span class="ot">&lt;-</span> <span class="fu">read_html</span>(url) <span class="sc">%&gt;%</span> </span>
+<span id="cb31-5"><a href=""></a>        <span class="fu">html_elements</span>(<span class="st">".quote"</span>)</span>
+<span id="cb31-6"><a href=""></a>    df <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb31-7"><a href=""></a>        <span class="at">quote =</span> quote_nodes <span class="sc">%&gt;%</span></span>
+<span id="cb31-8"><a href=""></a>            <span class="fu">html_element</span>(<span class="st">".text"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb31-9"><a href=""></a>            <span class="fu">html_text</span>(),</span>
+<span id="cb31-10"><a href=""></a>        <span class="at">author =</span> quote_nodes <span class="sc">%&gt;%</span></span>
+<span id="cb31-11"><a href=""></a>            <span class="fu">html_element</span>(<span class="st">".author"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb31-12"><a href=""></a>            <span class="fu">html_text</span>(), </span>
+<span id="cb31-13"><a href=""></a>        <span class="at">about_url =</span> quote_nodes <span class="sc">%&gt;%</span></span>
+<span id="cb31-14"><a href=""></a>            <span class="fu">html_element</span>(<span class="st">"a"</span>) <span class="sc">%&gt;%</span> </span>
+<span id="cb31-15"><a href=""></a>            <span class="fu">html_attr</span>(<span class="st">"href"</span>)</span>
+<span id="cb31-16"><a href=""></a>    ) <span class="sc">%&gt;%</span> </span>
+<span id="cb31-17"><a href=""></a>        <span class="fu">mutate</span>(<span class="at">about_url =</span> <span class="fu">paste0</span>(url, about_url))</span>
+<span id="cb31-18"><a href=""></a>    <span class="fu">return</span>(df)</span>
+<span id="cb31-19"><a href=""></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<div class="col fragment" style="flex:0 1 45%;width:45%">
+<p>Iterate with <code>map_df()</code>:</p>
+<div class="font70">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href=""></a>pages <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span></span>
+<span id="cb32-2"><a href=""></a></span>
+<span id="cb32-3"><a href=""></a>df <span class="ot">&lt;-</span> <span class="fu">map_df</span>(pages, \(x) <span class="fu">get_page_data</span>(x))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level0">
+
+<section class="lexis-slide-title inverse">
+<h1 class="lexis-slide-title"></h1>
+<div class="cell">
+<div class="cell-output-display">
+<countdown-timer class="countdown" id="timer_48476be0" minutes="15" seconds="0" warn-when="30" update-every="1" tabindex="0" style="top:0;right:0;--countdown-font-size:2em;"></countdown-timer>
+</div>
+</div>
+<h2 id="your-turn-1">Your turn</h2>
+<p>Template code is provided to scrape data on F1 drivers for the 2025 season from https://www.formula1.com/en/results/2025/drivers</p>
+<p>Your job is to extend it to scrape the data from seasons 2010 to 2025.</p>
+<p>Your final dataset should look like this:</p>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; # A tibble: 6 x 7
+#&gt;    year position driver                 nationality team            points abb  
+#&gt;   &lt;dbl&gt;    &lt;int&gt; &lt;chr&gt;                  &lt;chr&gt;       &lt;chr&gt;            &lt;int&gt; &lt;chr&gt;
+#&gt; 1  2025        1 "Lando\u00a0Norris"    GBR         McLaren            423 NOR  
+#&gt; 2  2025        2 "Max\u00a0Verstappen"  NED         Red Bull Racing    421 VER  
+#&gt; 3  2025        3 "Oscar\u00a0Piastri"   AUS         McLaren            410 PIA  
+#&gt; 4  2025        4 "George\u00a0Russell"  GBR         Mercedes           319 RUS  
+#&gt; 5  2025        5 "Charles\u00a0Leclerc" MON         Ferrari            242 LEC  
+#&gt; 6  2025        6 "Lewis\u00a0Hamilton"  GBR         Ferrari            156 HAM</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section class="slide level0">
+
+<section id="intermission" class="inverse center">
+<h1><span class="fancy">Intermission</span></h1>
+<div class="cell">
+<div class="cell-output-display">
+<countdown-timer class="countdown" id="timer_4ac3a485" minutes="5" seconds="0" warn-when="30" update-every="1" tabindex="0" style="top:1;right:0;bottom:0;left:0;--countdown-margin:5%;--countdown-font-size:8em;"></countdown-timer>
+</div>
+</div>
+</section>
+</section>
+<section class="slide level0">
+
+<section id="week-12-webscraping-3" class="inverse middle">
+<h1>Week 12: <span class="fancy">Webscraping</span></h1>
+<div style="height: 1.5em;">
+
+</div>
+<h3 id="scraping-static-pages-3">1. Scraping static pages</h3>
+<h3 id="scraping-multiple-pages-3">2. Scraping multiple pages</h3>
+<div style="height: 0.5em;">
+
+</div>
+<h3 id="break-3">BREAK</h3>
+<div style="height: 0.5em;">
+
+</div>
+<h3 id="using-apis-3">3. <span class="orange">Using APIs</span></h3>
+</section>
+</section>
+<section class="slide level0">
+
+<section id="hopefully-you-wont-need-to-scrape" class="center middle inverse">
+<h1>Hopefully you won’t need to scrape</h1>
+</section>
+</section>
+<section class="slide level0">
+
+<h1>Before you start scraping, ask…</h1>
+<h2 id="is-there-a-formatted-dataset-i-can-download-e.g.-see-this-page">1. Is there a formatted dataset I can download?<br>(e.g.&nbsp;see <a href="https://eda.seas.gwu.edu/2025-Fall/finding-data.html">this page</a>)</h2>
+<div class="fragment">
+<h2 id="is-there-an-api-i-can-use">2. Is there an API I can use?</h2>
+</div>
+</section>
+<section class="slide level0">
+
+<section id="application-programming-interface-api" class="middle">
+<h1><span class="center">Application Programming Interface (API)</span></h1>
+<blockquote>
+<p>A set of defined rules that enable different applications to communicate (and pass data) with each other</p>
+</blockquote>
+<div class="fragment">
+<p><br></p>
+<h4 id="basically-apis-make-it-easier-to-get-data-from-the-web"><span class="center">Basically, APIs make it easier to get data from the web</span></h4>
+</div>
+</section>
+</section>
+<section class="slide level0">
+
+<h1>APIs use the <code>url</code> to “ask” a website for data</h1>
+<h3 id="example-stock-market-prices-from-httpswww.alphavantage.co"><strong>Example</strong>: Stock market prices from https://www.alphavantage.co/</h3>
+<div class="fragment">
+<p>API Request:<br>https://www.alphavantage.co/query?function=TIME_SERIES_DAILY&amp;symbol={symbol}&amp;apikey={api_key}&amp;datatype=csv</p>
+<ul>
+<li><code>function</code>: The time series of your choice</li>
+<li><code>symbol</code>: Stock price symbol (e.g.&nbsp;<code>NFLX</code> = Netflix)</li>
+<li><code>apikey</code>: Your API key (have to register to get one)</li>
+<li><code>datatype</code>: <code>csv</code> or <code>json</code></li>
+</ul>
+</div>
+</section>
+<section class="slide level0">
+
+<h2>Set up your<code>.env</code> file</h2>
+<h3 id="make-a-.env-file">1. Make a <code>.env</code> file:</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href=""></a><span class="co"># Create an empty .env file</span></span>
+<span id="cb34-2"><a href=""></a><span class="fu">file.create</span>(<span class="st">".env"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<h3 id="open-the-file-to-edit">2. Open the file to edit:</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href=""></a><span class="co"># Create an empty .env file</span></span>
+<span id="cb35-2"><a href=""></a><span class="fu">file.edit</span>(<span class="st">".env"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section class="slide level0">
+
+<h2>Store your API key</h2>
+<h3 id="register-for-a-key-here-httpswww.alphavantage.cosupportapi-key">3. Register for a key here: https://www.alphavantage.co/support/#api-key</h3>
+<h3 id="store-your-key-in-the-file">4. Store your key in the file:</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href=""></a>ALPHAVANTAGE_API_KEY<span class="ot">=</span>ZF33JCWPWWQDX4LW</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section class="slide level0">
+
+<h2>Get your API key</h2>
+<h3 id="load-your-.env-variables">5. Load your <code>.env</code> variables:</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href=""></a>dotenv<span class="sc">::</span><span class="fu">load_dot_env</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<h3 id="retrieve-your-key">6. Retrieve your key:</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href=""></a>api_key <span class="ot">&lt;-</span> <span class="fu">Sys.getenv</span>(<span class="st">"ALPHAVANTAGE_API_KEY"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section class="slide level0">
+
+<h2>Using your key to get data</h2>
+<div class="font70 autofit">
+<div class="cols-row">
+<div class="col" style="flex:0 1 55%;width:55%">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href=""></a>api_key <span class="ot">&lt;-</span> <span class="fu">Sys.getenv</span>(<span class="st">"ALPHAVANTAGE_API_KEY"</span>)</span>
+<span id="cb39-2"><a href=""></a>symbol <span class="ot">&lt;-</span> <span class="st">"NFLX"</span> <span class="co"># Netflix</span></span>
+<span id="cb39-3"><a href=""></a></span>
+<span id="cb39-4"><a href=""></a><span class="co"># Build the url data request</span></span>
+<span id="cb39-5"><a href=""></a></span>
+<span id="cb39-6"><a href=""></a>url <span class="ot">&lt;-</span> <span class="fu">paste0</span>(</span>
+<span id="cb39-7"><a href=""></a>  <span class="st">"https://www.alphavantage.co/query"</span>, </span>
+<span id="cb39-8"><a href=""></a>  <span class="st">"?function=TIME_SERIES_DAILY"</span>,</span>
+<span id="cb39-9"><a href=""></a>  <span class="st">"&amp;symbol="</span>, symbol, </span>
+<span id="cb39-10"><a href=""></a>  <span class="st">"&amp;apikey="</span>, api_key, </span>
+<span id="cb39-11"><a href=""></a>  <span class="st">"&amp;datatype=csv"</span></span>
+<span id="cb39-12"><a href=""></a>)</span>
+<span id="cb39-13"><a href=""></a></span>
+<span id="cb39-14"><a href=""></a><span class="co"># Read in the data</span></span>
+<span id="cb39-15"><a href=""></a></span>
+<span id="cb39-16"><a href=""></a>df <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_csv</span>(url)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<div class="col fragment" style="flex:0 1 45%;width:45%">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href=""></a><span class="fu">glimpse</span>(df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; Rows: 100
 #&gt; Columns: 6
-#&gt; $ timestamp &lt;date&gt; 2026-04-14, 2026-04-13, 2026-04-10, 2026-04-09, 2026-04-08, 2026-04-07, 2026-04-06, 2026-04-02, 2026-04-01, 2026-03-31, 2026-03-30, 2026-03-27, 2026-03-26, 2026-03-25, 2026-03-24, 2026-03-23, 2026-03-20, 2026-03-19, 2026-03-18, 2…
-#&gt; $ open      &lt;dbl&gt; 103.120, 103.032, 102.470, 99.630, 100.320, 98.550, 100.960, 95.270, 96.470, 93.030, 92.750, 94.570, 91.520, 91.710, 92.790, 92.040, 91.310, 94.310, 94.445, 95.300, 95.580, 94.640, 94.860, 97.410, 97.805, 97.700, 99.330, 98.500, 9…
-#&gt; $ high      &lt;dbl&gt; 106.5700, 103.6650, 103.0800, 102.3400, 100.4000, 99.8750, 102.6850, 98.7100, 97.2000, 96.2600, 94.4900, 95.5799, 95.8600, 92.5200, 93.7398, 93.9800, 91.8800, 95.7500, 95.3350, 96.3400, 96.1000, 95.6800, 95.4000, 98.0000, 98.4900,…
-#&gt; $ low       &lt;dbl&gt; 103.0400, 102.0600, 101.4600, 99.0800, 97.4400, 98.2500, 97.9700, 95.1700, 94.2640, 93.0300, 92.2200, 92.7400, 91.0100, 91.2350, 90.8150, 91.8600, 90.6900, 90.7750, 93.6100, 94.0100, 94.3600, 94.2400, 93.8700, 94.6850, 96.2900, 96…
-#&gt; $ close     &lt;dbl&gt; 106.28, 103.16, 103.01, 102.05, 99.39, 98.82, 98.93, 98.66, 95.55, 96.15, 92.97, 93.43, 93.32, 92.28, 90.92, 93.38, 91.82, 91.74, 94.70, 94.36, 95.20, 95.31, 94.31, 94.89, 96.94, 98.32, 99.02, 99.17, 98.66, 97.70, 97.09, 96.24, 84…
-#&gt; $ volume    &lt;dbl&gt; 40534865, 26042804, 25769905, 35087760, 30957619, 25016718, 37029334, 37068024, 30439305, 54269957, 32375138, 44590673, 59522026, 29545625, 28938033, 34315874, 61678012, 40169250, 27878318, 26434496, 34931831, 29876659, 34206855, …
-```
-
-]
-
----
-
-## Using your key to get data
-
-.leftcol55[
-
-
-``` r
-df %&gt;% 
-    ggplot() + 
-    geom_line(
-      aes(
-        x = timestamp, 
-        y = close
-      )
-    ) + 
-    theme_bw() +
-    labs(
-        x = "Date",
-        y = "Closing Price ($USD)", 
-        title = paste0("Stock Prices: ", symbol)
-    )
-```
-
-]
-
-.rightcol45[
-
-&lt;img src="figs/unnamed-chunk-50-1.png" width="504" /&gt;
-
-]
-
----
-
-class: center, middle
-
-# Want something else? 
-
-# Read the docs!
-
-## https://www.alphavantage.co/documentation/
-
----
-
-class: inverse
-
-<div class="countdown" id="timer_9419e84f" data-warn-when="30" data-update-every="1" tabindex="0" style="top:0;right:0;font-size:2em;">
-<div class="countdown-controls"><button class="countdown-bump-down">&minus;</button><button class="countdown-bump-up">&plus;</button></div>
-<code class="countdown-time"><span class="countdown-digits minutes">20</span><span class="countdown-digits colon">:</span><span class="countdown-digits seconds">00</span></code>
+#&gt; $ timestamp &lt;date&gt; 2026-12-14, 2026-12-11, 2026-12-10, 2026-12-09, 2026-12-08, 2026-12-07, 2026-12-04, 2026-12-03, 2026-12-02, 2026-12-01, 2026-11-30, 2026-11-27, 2026-11-25, 2026-11-24, 2026-11-23, 2026-11-20, 2026-11-19, 2026-11-18, 2026-11-17, 2~
+#&gt; $ open      &lt;dbl&gt; 62.220, 59.350, 59.565, 59.860, 59.180, 58.090, 59.980, 59.300, 61.000, 61.040, 60.455, 59.980, 57.970, 57.880, 58.550, 58.340, 59.915, 59.700, 60.560, 62.885, 62.880, 64.270, 62.840, 63.455, 63.300, 63.860, 67.285, 64.550, 62.680~
+#&gt; $ high      &lt;dbl&gt; 62.2700, 62.7100, 61.2600, 60.6400, 60.6800, 59.6400, 60.4150, 59.9000, 61.2900, 61.9000, 61.8400, 61.1200, 59.5700, 59.7200, 58.6100, 59.3500, 60.4500, 60.5000, 61.0050, 62.9800, 63.9500, 64.3000, 64.5600, 63.7500, 64.1300, 64.35~
+#&gt; $ low       &lt;dbl&gt; 58.9000, 58.8100, 59.2100, 59.1100, 58.7900, 58.0200, 57.9300, 58.7200, 59.6500, 60.7900, 59.8650, 59.9800, 57.0250, 57.5700, 57.2300, 56.5600, 58.1800, 59.4200, 59.4050, 60.4800, 62.1200, 62.5500, 62.7500, 62.6000, 62.9500, 63.31~
+#&gt; $ close     &lt;dbl&gt; 59.410, 61.890, 59.990, 59.940, 59.460, 58.980, 57.980, 59.780, 60.200, 61.020, 61.580, 60.930, 59.410, 58.870, 58.100, 56.730, 58.460, 59.820, 59.680, 60.750, 62.150, 62.690, 64.540, 63.260, 63.950, 63.410, 65.560, 66.390, 63.420~
+#&gt; $ volume    &lt;dbl&gt; 47032477, 60843906, 35622623, 27399353, 29294215, 36498919, 40148600, 32823553, 33318645, 32330402, 47577447, 21680653, 45756502, 36052287, 50733296, 68844144, 38018801, 26936914, 35092686, 36078360, 36667882, 31558067, 29563992, ~</code></pre>
 </div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level0">
 
-### Your turn
+<h2>Using your key to get data</h2>
+<div class="cols-row">
+<div class="col" style="flex:0 1 55%;width:55%">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href=""></a>df <span class="sc">%&gt;%</span> </span>
+<span id="cb42-2"><a href=""></a>    <span class="fu">ggplot</span>() <span class="sc">+</span> </span>
+<span id="cb42-3"><a href=""></a>    <span class="fu">geom_line</span>(</span>
+<span id="cb42-4"><a href=""></a>      <span class="fu">aes</span>(</span>
+<span id="cb42-5"><a href=""></a>        <span class="at">x =</span> timestamp, </span>
+<span id="cb42-6"><a href=""></a>        <span class="at">y =</span> close</span>
+<span id="cb42-7"><a href=""></a>      )</span>
+<span id="cb42-8"><a href=""></a>    ) <span class="sc">+</span> </span>
+<span id="cb42-9"><a href=""></a>    <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb42-10"><a href=""></a>    <span class="fu">labs</span>(</span>
+<span id="cb42-11"><a href=""></a>        <span class="at">x =</span> <span class="st">"Date"</span>,</span>
+<span id="cb42-12"><a href=""></a>        <span class="at">y =</span> <span class="st">"Closing Price ($USD)"</span>, </span>
+<span id="cb42-13"><a href=""></a>        <span class="at">title =</span> <span class="fu">paste0</span>(<span class="st">"Stock Prices: "</span>, symbol)</span>
+<span id="cb42-14"><a href=""></a>    )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<div class="col" style="flex:0 1 45%;width:45%">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="figs/unnamed-chunk-42-1.png" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level0">
 
-.leftcol55[.font80[
+<section class="lexis-slide-title center middle">
+<h1 class="lexis-slide-title"></h1>
+<div id="want-something-else" class="h1">
+Want something else?
+</div>
+<div id="read-the-docs" class="h1">
+Read the docs!
+</div>
+<div id="httpswww.alphavantage.codocumentation" class="h2">
+https://www.alphavantage.co/documentation/
+</div>
+</section>
+</section>
+<section class="slide level0">
 
-1. Make your .env file:&lt;br&gt;`file.create(".env")`
-1. Edit your .env file:&lt;br&gt;`file.edit(".env")`
-1. Register for a key: https://www.alphavantage.co/support/#api-key
-1. Store your key, e.g. `ALPHAVANTAGE_API_KEY=ZF33JCWPWWQDX4LW`
-1. Load your .env file: `dotenv::load_dot_env()`
-1. Load your API key:&lt;br&gt;`api_key &lt;- Sys.getenv("ALPHAVANTAGE_API_KEY")`
-1. Build the url to request historical stock prices for a stock of your choice
-1. Read in the data, then make this a stock plot with ggplot
+<section class="lexis-slide-title inverse">
+<h2 class="lexis-slide-title"></h2>
+<div class="cell">
+<div class="cell-output-display">
+<countdown-timer class="countdown" id="timer_c4d66940" minutes="20" seconds="0" warn-when="30" update-every="1" tabindex="0" style="top:0;right:0;--countdown-font-size:2em;"></countdown-timer>
+</div>
+</div>
+<h3 id="your-turn-2">Your turn</h3>
+<div class="cols-row">
+<div class="col font80" style="flex:0 1 55%;width:55%">
+<ol type="1">
+<li>Make your .env file:<br><code>file.create(".env")</code></li>
+<li>Edit your .env file:<br><code>file.edit(".env")</code></li>
+<li>Register for a key: https://www.alphavantage.co/support/#api-key</li>
+<li>Store your key, e.g.&nbsp;<code>ALPHAVANTAGE_API_KEY=ZF33JCWPWWQDX4LW</code></li>
+<li>Load your .env file: <code>dotenv::load_dot_env()</code></li>
+<li>Load your API key:<br><code>api_key &lt;- Sys.getenv("ALPHAVANTAGE_API_KEY")</code></li>
+<li>Build the url to request historical stock prices for a stock of your choice</li>
+<li>Read in the data, then make this a stock plot with ggplot</li>
+</ol>
+</div>
+<div class="col" style="flex:0 1 45%;width:45%">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="figs/unnamed-chunk-44-1.png" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section class="slide level0">
 
-]]
+<h1><a href="https://p4a.seas.gwu.edu/2027-Spring/hw/12-webscraping.html">HW12</a></h1>
 
-.rightcol45[
+</section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
 
-&lt;img src="figs/unnamed-chunk-52-1.png" width="504" /&gt;
+</div></div>
 
-]
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="index_files/libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="index_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="index_files/libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="index_files/libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="index_files/libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="index_files/libs/revealjs/plugin/quarto-support/support.js"></script>
+  
 
----
+  <script src="index_files/libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="index_files/libs/revealjs/plugin/search/search.js"></script>
+  <script src="index_files/libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="index_files/libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
 
-# [HW12](https://p4a.seas.gwu.edu/2026-Spring/hw/12-webscraping.html)
-    </textarea>
-<style data-target="print-only">@media screen {.remark-slide-container{display:block;}.remark-slide-scaler{box-shadow:none;}}</style>
-<script src="https://remarkjs.com/downloads/remark-latest.min.js"></script>
-<script>var slideshow = remark.create({
-  "highlightStyle": "github",
-  "highlightLines": true,
-  "countIncrementalSlides": false,
-  "ratio": "16:9"
-});
-if (window.HTMLWidgets) slideshow.on('afterShowSlide', function (slide) {
-  window.dispatchEvent(new Event('resize'));
-});
-(function(d) {
-  var s = d.createElement("style"), r = d.querySelector(".remark-slide-scaler");
-  if (!r) return;
-  s.type = "text/css"; s.innerHTML = "@page {size: " + r.style.width + " " + r.style.height +"; }";
-  d.head.appendChild(s);
-})(document);
+  <script>
 
-(function(d) {
-  var el = d.getElementsByClassName("remark-slides-area");
-  if (!el) return;
-  var slide, slides = slideshow.getSlides(), els = el[0].children;
-  for (var i = 1; i < slides.length; i++) {
-    slide = slides[i];
-    if (slide.properties.continued === "true" || slide.properties.count === "false") {
-      els[i - 1].className += ' has-continuation';
-    }
-  }
-  var s = d.createElement("style");
-  s.type = "text/css"; s.innerHTML = "@media print { .has-continuation { display: none; } }";
-  d.head.appendChild(s);
-})(document);
-// delete the temporary CSS (for displaying all slides initially) when the user
-// starts to view slides
-(function() {
-  var deleted = false;
-  slideshow.on('beforeShowSlide', function(slide) {
-    if (deleted) return;
-    var sheets = document.styleSheets, node;
-    for (var i = 0; i < sheets.length; i++) {
-      node = sheets[i].ownerNode;
-      if (node.dataset["target"] !== "print-only") continue;
-      node.parentNode.removeChild(node);
-    }
-    deleted = true;
-  });
-})();
-// add `data-at-shortcutkeys` attribute to <body> to resolve conflicts with JAWS
-// screen reader (see PR #262)
-(function(d) {
-  let res = {};
-  d.querySelectorAll('.remark-help-content table tr').forEach(tr => {
-    const t = tr.querySelector('td:nth-child(2)').innerText;
-    tr.querySelectorAll('td:first-child .key').forEach(key => {
-      const k = key.innerText;
-      if (/^[a-z]$/.test(k)) res[k] = t;  // must be a single letter (key)
-    });
-  });
-  d.body.setAttribute('data-at-shortcutkeys', JSON.stringify(res));
-})(document);
-(function() {
-  "use strict"
-  // Replace <script> tags in slides area to make them executable
-  var scripts = document.querySelectorAll(
-    '.remark-slides-area .remark-slide-container script'
-  );
-  if (!scripts.length) return;
-  for (var i = 0; i < scripts.length; i++) {
-    var s = document.createElement('script');
-    var code = document.createTextNode(scripts[i].textContent);
-    s.appendChild(code);
-    var scriptAttrs = scripts[i].attributes;
-    for (var j = 0; j < scriptAttrs.length; j++) {
-      s.setAttribute(scriptAttrs[j].name, scriptAttrs[j].value);
-    }
-    scripts[i].parentElement.replaceChild(s, scripts[i]);
-  }
-})();
-(function() {
-  var links = document.getElementsByTagName('a');
-  for (var i = 0; i < links.length; i++) {
-    if (/^(https?:)?\/\//.test(links[i].getAttribute('href'))) {
-      links[i].target = '_blank';
-    }
-  }
-})();
-// adds .remark-code-has-line-highlighted class to <pre> parent elements
-// of code chunks containing highlighted lines with class .remark-code-line-highlighted
-(function(d) {
-  const hlines = d.querySelectorAll('.remark-code-line-highlighted');
-  const preParents = [];
-  const findPreParent = function(line, p = 0) {
-    if (p > 1) return null; // traverse up no further than grandparent
-    const el = line.parentElement;
-    return el.tagName === "PRE" ? el : findPreParent(el, ++p);
-  };
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': false,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'pdfMaxPagesPerSlide': 1,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: true,
 
-  for (let line of hlines) {
-    let pre = findPreParent(line);
-    if (pre && !preParents.includes(pre)) preParents.push(pre);
-  }
-  preParents.forEach(p => p.classList.add("remark-code-has-line-highlighted"));
-})(document);</script>
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
 
-<script>
-slideshow._releaseMath = function(el) {
-  var i, text, code, codes = el.getElementsByTagName('code');
-  for (i = 0; i < codes.length;) {
-    code = codes[i];
-    if (code.parentNode.tagName !== 'PRE' && code.childElementCount === 0) {
-      text = code.textContent;
-      if (/^\\\((.|\s)+\\\)$/.test(text) || /^\\\[(.|\s)+\\\]$/.test(text) ||
-          /^\$\$(.|\s)+\$\$$/.test(text) ||
-          /^\\begin\{([^}]+)\}(.|\s)+\\end\{[^}]+\}$/.test(text)) {
-        code.outerHTML = code.innerHTML;  // remove <code></code>
-        continue;
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: false,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: true,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: true,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1600,
+
+        height: 900,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script>
+    // ---- Handheld portrait support (touch devices only) ------------------------
+    // lexis.scss rotates <body> 90deg clockwise on a portrait viewport whose primary
+    // pointer is a finger, so the landscape stage uses the screen's long side (see
+    // "Handheld portrait" there). Desktops stay upright at any window size, so
+    // nothing in this file does anything there.
+    //
+    // The CSS handles what the deck LOOKS like. This file handles the two things CSS
+    // cannot: keeping reveal's scale correct across a flip, and making swipes follow
+    // the rotated picture instead of the raw screen axes.
+    (function () {
+      // Must state the SAME condition as the SCSS media query, `pointer: coarse`
+      // included. Testing orientation alone would report "rotated" on a desktop
+      // window dragged narrow, where the CSS deliberately leaves the deck upright,
+      // and the swipe remap below would then fight input that was never rotated.
+      var mq = window.matchMedia('(orientation: portrait) and (pointer: coarse)');
+      var rotated = function () { return mq.matches; };
+
+      // ---- 1. Relayout after a flip ----
+      // Reveal reads its scale from `.reveal`'s pre-transform box, so the rotation
+      // alone is usually enough. What is not reliable is the TIMING on a real
+      // device: turning a phone fires resize while the media query, the visual
+      // viewport and the URL bar are all still settling, so reveal can measure a
+      // stale box and leave the deck mis-scaled until the next interaction — and
+      // since lexis derives its letterbox from `--slide-scale`, a stale scale also
+      // means a stale gray band. Re-run layout after the flip, once on the following
+      // frame, and once more after the toolbar animation.
+      var relayout = function () {
+        if (!window.Reveal || !Reveal.layout) return;
+        Reveal.layout();
+        requestAnimationFrame(function () { Reveal.layout(); });
+        setTimeout(function () { Reveal.layout(); }, 300);
+      };
+      if (mq.addEventListener) mq.addEventListener('change', relayout);
+      else if (mq.addListener) mq.addListener(relayout); // Safari < 14
+      window.addEventListener('orientationchange', relayout);
+
+      // ---- 2. Swipe remap ----
+      // Pointer/touch events report SCREEN coordinates; a CSS transform does not
+      // rotate them. Reveal navigates on screen deltaX, so once the page is rotated
+      // the viewer has to swipe along the axis they SEE as vertical.
+      //
+      // The page is rotated 90deg clockwise: page +x is drawn along screen +y, and
+      // page +y along screen -x. Reading the slide means turning the device 90deg
+      // counter-clockwise, after which, from the viewer's point of view:
+      //
+      //   swipe left   -> screen dy < 0   -> Reveal.right()  (advance)
+      //   swipe right  -> screen dy > 0   -> Reveal.left()
+      //   swipe up     -> screen dx > 0   -> Reveal.down()
+      //   swipe down   -> screen dx < 0   -> Reveal.up()
+      //
+      // Directions mirror reveal's own convention, where swiping left advances.
+      //
+      // Reveal binds its touch controller ONCE at init, so
+      // `Reveal.configure({touch: false})` afterwards does nothing. Its events are
+      // instead caught on window in the CAPTURE phase and stopped there, so they
+      // never reach the `.reveal` element's listener. Suppression only happens while
+      // rotated, leaving reveal's normal handling untouched in landscape.
+      //
+      // Bind the SAME event family reveal picked, using reveal's own test
+      // (`'onpointerdown' in window`). Reveal prefers Pointer Events wherever they
+      // exist, which includes iOS Safari, and only falls back to touch events on old
+      // browsers. Listening to touch alone would suppress nothing on a modern phone
+      // and would leave both handlers firing at once.
+      var POINTER = 'onpointerdown' in window;
+      var EVENTS = POINTER
+        ? { down: 'pointerdown', move: 'pointermove', up: 'pointerup', cancel: 'pointercancel' }
+        : { down: 'touchstart', move: 'touchmove', up: 'touchend', cancel: 'touchcancel' };
+
+      var THRESHOLD = 40; // px, same as reveal's swipe threshold
+      var startX = 0, startY = 0, tracking = false;
+
+      // Ignore anything that is not a finger: a mouse drag must not page the deck.
+      var isFinger = function (e) {
+        return POINTER ? (e.pointerType === 'touch' || e.pointerType === 'pen') : e.touches.length === 1;
+      };
+      var point = function (e) {
+        var p = POINTER ? e : (e.touches[0] || e.changedTouches[0]);
+        return { x: p.clientX, y: p.clientY };
+      };
+
+      // Never swallow gestures meant for a control, a link, the menu, or an
+      // interactive htmlwidget (a plotly tap must reach the widget), and stay out of
+      // the way in overview, where a swipe scrolls the tile grid.
+      var passThrough = function (target) {
+        if (window.Reveal && Reveal.isOverview && Reveal.isOverview()) return true;
+        return !!(target && target.closest && target.closest(
+          'a, button, input, select, textarea, .controls, .slide-menu-button, ' +
+          '.slide-menu, .slide-menu-overlay, .panel-tabset, .html-widget, iframe, ' +
+          '[data-prevent-swipe]'
+        ));
+      };
+
+      window.addEventListener(EVENTS.down, function (e) {
+        tracking = false;
+        if (!rotated() || !isFinger(e) || passThrough(e.target)) return;
+        e.stopPropagation();
+        tracking = true;
+        var p = point(e);
+        startX = p.x;
+        startY = p.y;
+      }, { capture: true, passive: true });
+
+      window.addEventListener(EVENTS.move, function (e) {
+        if (tracking) e.stopPropagation();
+      }, { capture: true, passive: true });
+
+      window.addEventListener(EVENTS.up, function (e) {
+        if (!tracking) return;
+        tracking = false;
+        e.stopPropagation();
+        if (!window.Reveal) return;
+        var p = point(e);
+        var dx = p.x - startX;
+        var dy = p.y - startY;
+        if (Math.abs(dx) < THRESHOLD && Math.abs(dy) < THRESHOLD) return; // a tap
+        if (Math.abs(dy) >= Math.abs(dx)) {
+          if (dy < 0) Reveal.right(); else Reveal.left();
+        } else {
+          if (dx > 0) Reveal.down(); else Reveal.up();
+        }
+      }, { capture: true, passive: true });
+
+      window.addEventListener(EVENTS.cancel, function () { tracking = false; }, { capture: true, passive: true });
+    })();
+    </script>
+    <!--
+    lexis corner controls — the bottom-left button group.
+
+    Builds one fixed `.lexis-controls` wrapper in the card's bottom-left corner
+    holding, bottom to top:
+
+      * the reveal.js-menu hamburger, ADOPTED out of the plugin's own corner spot
+        so it sits in the group and is always visible;
+      * an up-arrow handle;
+      * a collapsible tray above the arrow carrying, top to bottom, Home,
+        Slide overview (`o`), and Full screen (`f`).
+
+    Collapsed, only the hamburger and the arrow show. Hovering the arrow or the
+    tray expands it, leaving closes it, and clicking the arrow toggles it either
+    way; `:focus-within` in the CSS covers keyboard users. Hovering the HAMBURGER
+    expands nothing — it lives in the wrapper (for the shared tile look and the
+    shared hiding) but outside the flyout that triggers expansion.
+
+    The look is `.lexis-controls` / `.lexis-ctrl` in lexis.scss; the only state
+    this script owns is `.is-open` on the flyout and `.is-hidden` on the wrapper
+    (set while overview mode is active, since the tile grid is its own full-window
+    UI and the group would float on top of it).
+
+    Full screen is skipped entirely on devices with no Fullscreen API — iPhone
+    Safari has none, prefixed or not — rather than shipping a dead button. iPads
+    and Android browsers do have it and keep it.
+
+    Nothing here touches overview behaviour itself: loading every slide, painting
+    background tiles, the wheel and the keyboard grid all belong to
+    lexis-overview.html, which runs independently.
+    -->
+    <script>
+    (function () {
+      "use strict";
+
+      // Inline Lucide-style SVG paths, so nothing depends on an icon font or a
+      // library having finished booting.
+      var ICONS = {
+        house:
+          '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>' +
+          '<polyline points="9 22 9 12 15 12 15 22"/>',
+        grid:
+          '<rect width="7" height="7" x="3" y="3" rx="1"/>' +
+          '<rect width="7" height="7" x="14" y="3" rx="1"/>' +
+          '<rect width="7" height="7" x="14" y="14" rx="1"/>' +
+          '<rect width="7" height="7" x="3" y="14" rx="1"/>',
+        maximize:
+          '<path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/>' +
+          '<path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/>',
+        minimize:
+          '<path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/>' +
+          '<path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/>',
+        chevronUp: '<path d="m18 15-6-6-6 6"/>',
+        redo:
+          '<path d="m15 14 5-5-5-5"/>' +
+          '<path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5v0A5.5 5.5 0 0 0 9.5 20H13"/>'
+      };
+      function svg(icon) {
+        return '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22"' +
+          ' viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"' +
+          ' stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          ICONS[icon] + '</svg>';
       }
-    }
-    i++;
-  }
-};
-slideshow._releaseMath(document);
-</script>
-<!-- dynamically load mathjax for compatibility with self-contained -->
-<script>
-(function () {
-  var script = document.createElement('script');
-  script.type = 'text/javascript';
-  script.src  = 'https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-MML-AM_CHTML';
-  if (location.protocol !== 'file:' && /^https?:/.test(script.src))
-    script.src  = script.src.replace(/^https?:/, '');
-  document.getElementsByTagName('head')[0].appendChild(script);
-})();
-</script>
-  </body>
-</html>
+      function mkBtn(icon, label, onClick) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "lexis-ctrl";
+        b.setAttribute("aria-label", label);
+        b.title = label;
+        b.innerHTML = svg(icon);
+        b.addEventListener("click", function () {
+          onClick();
+          b.blur(); // drop the focus ring after a mouse click
+        });
+        return b;
+      }
+
+      var wrap = document.createElement("div");
+      wrap.className = "lexis-controls";
+      var tray = document.createElement("div");
+      tray.className = "lexis-controls-tray";
+      var stack = document.createElement("div");
+      stack.className = "lexis-controls-stack";
+      tray.appendChild(stack);
+
+      // ---- Home / resume toggle ------------------------------------------------
+      // Jumping home from anywhere else remembers the slide you left and flips the
+      // button into a resume button; clicking again jumps back and flips it home.
+      // Clicking home while already home stores nothing. The state lives in
+      // sessionStorage keyed on the deck's path, so it survives a reload and dies
+      // with the tab — a fresh window never opens with a resume pending. Moving
+      // off the home slide by hand discards it (you've moved on, and it keeps the
+      // stored slide from going stale).
+      var RESUME_KEY = "lexisresume:" + location.pathname;
+      function loadResume() {
+        try { return JSON.parse(sessionStorage.getItem(RESUME_KEY) || "null"); }
+        catch (e) { return null; }
+      }
+      function saveResume(indices) {
+        try { sessionStorage.setItem(RESUME_KEY, JSON.stringify(indices)); }
+        catch (e) { /* storage blocked (private mode): resume just won't persist */ }
+      }
+      function clearResume() {
+        try { sessionStorage.removeItem(RESUME_KEY); }
+        catch (e) { /* ignore */ }
+      }
+
+      var suppressResumeClear = false;
+      var homeBtn = mkBtn("house", "First slide", function () {
+        if (!(window.Reveal && Reveal.slide)) return;
+        var pending = loadResume();
+        if (pending && typeof pending.h === "number") {
+          // The jump below fires slidechanged onto a non-home slide; without the
+          // flag the manual-navigation listener would read that as "moved on".
+          suppressResumeClear = true;
+          Reveal.slide(pending.h, pending.v || 0, pending.f);
+          clearResume();
+          setHomeState(false);
+        } else {
+          var idx = Reveal.getIndices ? Reveal.getIndices() : { h: 0, v: 0 };
+          if (idx.h !== 0 || (idx.v || 0) !== 0) {
+            saveResume(idx);
+            setHomeState(true);
+          }
+          Reveal.slide(0, 0, 0);
+        }
+      });
+      function setHomeState(resume) {
+        var label = resume ? "Resume where you left off" : "First slide";
+        homeBtn.innerHTML = svg(resume ? "redo" : "house");
+        homeBtn.title = label;
+        homeBtn.setAttribute("aria-label", label);
+      }
+      setHomeState(!!loadResume()); // restore a pending resume across reloads
+      stack.appendChild(homeBtn);
+
+      stack.appendChild(mkBtn("grid", "Slide overview (O)", function () {
+        if (window.Reveal && Reveal.toggleOverview) Reveal.toggleOverview();
+      }));
+
+      // ---- Full screen / exit toggle -------------------------------------------
+      // Pure UI state: the click is always the same one toggle, and the icon and
+      // label follow the browser's fullscreenchange event, so entering or leaving
+      // via the `f` key or Esc keeps the button honest too.
+      var fsSupported = !!(document.documentElement.requestFullscreen ||
+        document.documentElement.webkitRequestFullscreen);
+      if (fsSupported) {
+        var isFullscreen = function () {
+          return !!(document.fullscreenElement || document.webkitFullscreenElement);
+        };
+        var fsBtn = mkBtn("maximize", "Full screen (F)", function () {
+          var d = document, el = d.documentElement;
+          if (isFullscreen()) {
+            (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+          } else {
+            (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+          }
+        });
+        var setFsState = function (active) {
+          var label = active ? "Exit full screen (F)" : "Full screen (F)";
+          fsBtn.innerHTML = svg(active ? "minimize" : "maximize");
+          fsBtn.title = label;
+          fsBtn.setAttribute("aria-label", label);
+        };
+        var syncFs = function () { setFsState(isFullscreen()); };
+        document.addEventListener("fullscreenchange", syncFs);
+        document.addEventListener("webkitfullscreenchange", syncFs);
+        stack.appendChild(fsBtn);
+      }
+
+      // ---- The flyout ----------------------------------------------------------
+      // The arrow is a hover handle; the click toggle is for touch and keyboard,
+      // where hover never fires. Collapse follows the cursor leaving the FLYOUT
+      // (arrow plus tray, not any single button), so moving from the arrow onto
+      // the tray keeps it open.
+      var arrow = document.createElement("button");
+      arrow.type = "button";
+      arrow.className = "lexis-ctrl lexis-controls-arrow";
+      arrow.setAttribute("aria-label", "Deck controls");
+      arrow.title = "Deck controls";
+      arrow.innerHTML = svg("chevronUp");
+      var flyout = document.createElement("div");
+      flyout.className = "lexis-controls-flyout";
+      // One shared open state: hover opens, leaving closes, and a click on the
+      // arrow toggles it either way — including closing while still hovered, which
+      // is why hover is wired here and not as a CSS `:hover` rule (CSS would force
+      // the tray back open under the cursor and eat the click-to-close).
+      //
+      // Hover goes through POINTER events filtered to real mice: a touch tap
+      // emulates mouseenter right before click, so with plain mouseenter a tap
+      // opened the tray (fake hover) and the click instantly toggled it shut —
+      // mobile needed two taps. Filtering on pointerType makes one tap one toggle.
+      arrow.addEventListener("click", function () {
+        flyout.classList.toggle("is-open");
+        arrow.blur();
+      });
+      flyout.addEventListener("pointerenter", function (e) {
+        if (e.pointerType === "mouse") flyout.classList.add("is-open");
+      });
+      flyout.addEventListener("pointerleave", function (e) {
+        if (e.pointerType === "mouse") flyout.classList.remove("is-open");
+      });
+      // Touch never runs the leave path above, so mirror mouse leave-to-close: a
+      // tap landing anywhere outside the flyout closes the tray.
+      document.addEventListener("pointerdown", function (e) {
+        if (e.pointerType !== "mouse" && !flyout.contains(e.target)) {
+          flyout.classList.remove("is-open");
+        }
+      });
+
+      flyout.appendChild(tray);
+      flyout.appendChild(arrow);
+      wrap.appendChild(flyout);
+      // Appended to <body>, which is reveal's viewport element in a Quarto deck —
+      // so the wrapper inherits `--lexis-lb-x` / `--lexis-lb-y` (the letterbox band
+      // it insets itself by) and sits as a SIBLING of `.reveal`, which is what the
+      // `.reveal.has-dark-background ~ .lexis-controls` flip in lexis.scss keys on.
+      document.body.appendChild(wrap);
+
+      // The reveal.js-menu plugin creates its button asynchronously inside
+      // `.reveal`; adopt it into the group once it exists, below the flyout so it
+      // keeps the corner spot. Moving the node preserves the plugin's own click
+      // listener; `.lexis-ctrl` gives it the shared tile look, and the plugin's
+      // positioning rules (all scoped under `.reveal`) stop matching once it is
+      // out of there.
+      function adoptMenuButton() {
+        var mb = document.querySelector(".reveal .slide-menu-button");
+        if (!mb) return false;
+        mb.classList.add("lexis-ctrl");
+        wrap.appendChild(mb);
+        return true;
+      }
+
+      // ---- Jump-to-slide input (`g`) hardening ---------------------------------
+      // Reveal builds that box lazily, on the first `g` press, as a bare text
+      // input — so the browser happily offers form-history and contact autofill
+      // over a field that only ever takes a slide number, and a name-and-address
+      // dropdown lands on the slide mid-talk. `type="number"` is the decisive
+      // stroke: Safari-family autofill IGNORES `autocomplete="off"` but never
+      // attaches to a numeric field. The rest closes the remaining doors —
+      // `inputmode` also brings up a numeric keypad on touch, and the two data-
+      // attributes tell 1Password and LastPass to stay away. (The spinner arrows
+      // `type="number"` drags in are hidden in lexis.scss.)
+      function armJumpInput() {
+        var apply = function (input) {
+          input.type = "number";
+          input.min = "1";
+          input.setAttribute("autocomplete", "off");
+          input.setAttribute("autocorrect", "off");
+          input.setAttribute("autocapitalize", "off");
+          input.setAttribute("spellcheck", "false");
+          input.setAttribute("inputmode", "numeric");
+          input.setAttribute("data-lpignore", "true");
+          input.setAttribute("data-1p-ignore", "");
+        };
+        var existing = document.querySelector(".jump-to-slide-input");
+        if (existing) { apply(existing); return; }
+        // Not built yet: catch it the moment reveal inserts it.
+        var observer = new MutationObserver(function () {
+          var found = document.querySelector(".jump-to-slide-input");
+          if (found) { apply(found); observer.disconnect(); }
+        });
+        observer.observe(document.querySelector(".reveal") || document.body,
+          { childList: true, subtree: true });
+      }
+
+      function wire() {
+        if (!(window.Reveal && Reveal.isReady && Reveal.isReady())) return false;
+        armJumpInput();
+        // Manually navigating off the home slide discards a pending resume. The
+        // resume click itself raises suppressResumeClear before jumping, and the
+        // jump home lands ON the home slide, so neither trips this.
+        Reveal.on("slidechanged", function (e) {
+          if (suppressResumeClear) { suppressResumeClear = false; return; }
+          if (((e.indexh || 0) !== 0 || (e.indexv || 0) !== 0) && loadResume()) {
+            clearResume();
+            setHomeState(false);
+          }
+        });
+        var sync = function () {
+          var over = Reveal.isOverview();
+          wrap.classList.toggle("is-hidden", over);
+          // `display: none` swallows the pointerleave that would clear a
+          // tap-opened tray, so drop that state by hand while hidden.
+          if (over) flyout.classList.remove("is-open");
+        };
+        Reveal.on("overviewshown", sync);
+        Reveal.on("overviewhidden", sync);
+        sync(); // in case overview is somehow already active
+        return true;
+      }
+
+      // Reveal and the menu plugin each initialize on their own schedule, so each
+      // gets its own poll rather than one waiting on the other.
+      function pollMenu(budget) {
+        if (adoptMenuButton() || budget <= 0) return;
+        setTimeout(function () { pollMenu(budget - 1); }, 100);
+      }
+      function poll(budget) {
+        if (wire() || budget <= 0) return;
+        setTimeout(function () { poll(budget - 1); }, 100);
+      }
+      pollMenu(120); // ~12s
+      poll(120);     // ~12s
+    })();
+    </script>
+    <!--
+    lexis print footer — the deck's footer text, once per exported page.
+
+    The live footer is a single `position: fixed` bar. The PDF export is a block
+    flow of `.pdf-page` boxes, so that one bar belongs to no page and lands on at
+    most one of them. lexis.scss stamps every page with its own copy instead, as a
+    `::after` on the page box (see "The footer, once per page" in the print
+    section) — but CSS cannot read another element's text, so the `content:` has
+    to be injected. That is this file's whole job.
+
+    It reads whatever `footer:` in the deck's YAML rendered, flattens it to plain
+    text (a footer with links prints as their text, since a link on paper is just
+    text anyway), and writes one rule. `JSON.stringify` does the quoting, so an
+    apostrophe or a quote in the footer cannot break out of the CSS string.
+
+    Deliberately NOT event- or timing-based: the footer markup precedes this
+    script in the document, so the read is synchronous at parse time, and the
+    injected rule applies declaratively whenever reveal later builds the
+    `.pdf-page` boxes. There is nothing to wait for and nothing to race.
+
+    The `lexis-print-footer` class on <html> is what tells the stylesheet a bar
+    will actually be there, so it can lift the printed slide number clear of it —
+    set only when there was text, so a footerless deck is untouched.
+    -->
+    <script>
+    (function () {
+      var footer = document.querySelector(".reveal > .footer");
+      var text = footer ? footer.textContent.replace(/\s+/g, " ").trim() : "";
+      if (!text) return;
+      document.documentElement.classList.add("lexis-print-footer");
+      var style = document.createElement("style");
+      style.textContent =
+        "html.print-pdf .reveal .slides .pdf-page::after{content:" +
+        JSON.stringify(text) + ";}";
+      document.head.appendChild(style);
+    })();
+    </script>
+    
+    <script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
+    </script>
+
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+                // target, if specified
+                link.setAttribute("target", "_blank");
+                if (link.getAttribute("rel") === null) {
+                  link.setAttribute("rel", "noopener");
+                }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>

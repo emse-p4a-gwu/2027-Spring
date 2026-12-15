@@ -1,0 +1,1064 @@
+---
+title: "Conditionals & Testing"
+subtitle: "EMSE 4571 / 6571: Intro to Programming for Analytics"
+author: "John Paul Helveston"
+institute: "The George Washington University | EMSE"
+week: 4
+displaydate: February 04, 2027
+format:
+  lexis-revealjs:
+    code-block-height: "800px"
+    link-external-newwindow: true
+    css: ../p4a.css
+mouse-wheel: true
+progress: false
+execute:
+  echo: true
+  warning: false
+  message: false
+  freeze: false
+---
+
+{{< include ../setup.qmd >}}
+
+```{r}
+#| include: false
+
+agenda_items <- c(
+  "Conditionals",
+  "Testing",
+  "BREAK",
+  "Tips"
+)
+```
+
+---
+
+{{< inverse >}}
+
+# Quiz 3
+
+```{r}
+#| echo: false
+
+countdown(
+  minutes      = 10,
+  warn_when    = 30,
+  update_every = 1,
+  top          = 0,
+  right        = 0,
+  font_size    = '3em'
+)
+```
+
+::: {.col}
+## Write your name on the quiz!
+
+## Rules:
+
+- Work alone; no outside help of any kind is allowed.
+- No calculators, no notes, no books, no computers, no phones.
+:::
+
+::: {.col}
+<br>
+<center>
+<img src="https://github.com/emse-p4a-gwu/2022-Spring/raw/main/images/quiz_doge.png" width="600">
+</center>
+:::
+
+---
+
+```{r}
+#| echo: false
+#| results: asis
+
+agenda(0)
+```
+
+---
+
+```{r}
+#| echo: false
+#| results: asis
+
+agenda(1)
+```
+
+---
+
+# "Flow Control"
+
+### Code that alters the otherwise linear flow of operations in a program.
+
+. . .
+
+::: {.col}
+### This week:
+
+- `if` statements
+- `else` statements
+:::
+
+::: {.col .fragment}
+### Next week:
+
+- `for` loops
+- `while` loops
+- `break` statements
+- `next` statements
+:::
+
+---
+
+::: {.col .font90 width="40%"}
+## The `if` statement
+
+### Basic format
+
+```{r}
+#| eval: false
+
+if ( CONDITION ) {
+    # Do stuff here
+}
+```
+:::
+
+::: {.col .fragment}
+### Flow chart:
+
+<img src="images/condition_if.png" height="520">
+:::
+
+---
+
+# Quick code tracing
+
+::: {.col .font80}
+Consider this function:
+
+```{r}
+f <- function(x) {
+    cat("A")
+    if (x == 0) {
+        cat("B")
+        cat("C")
+    }
+    cat("D")
+}
+```
+:::
+
+::: {.col .font80}
+What will this print?
+
+```{r}
+#| eval: false
+
+f(1)
+f(0)
+```
+:::
+
+---
+
+{{< inverse >}}
+
+```{r}
+#| echo: false
+
+countdown(
+  minutes      = 3,
+  warn_when    = 30,
+  update_every = 15,
+  top          = 0,
+  right        = 0,
+  font_size    = '2em'
+)
+```
+
+# Quick practice
+
+### Write the function `absValue(n)` that returns the absolute value of a number (and no cheating - you can't use the built-in `abs()` function!)
+
+Tests:
+
+- `absValue(7) == 7`
+- `absValue(-7) == 7`
+- `absValue(0) == 0`
+
+---
+
+::: {.col width="40%"}
+## Adding an `else`
+
+### Basic format:
+
+::: {.font80}
+```{r}
+#| eval: false
+
+if ( CONDITION ) {
+  # Do stuff here
+} else {
+  # Do other stuff here
+}
+```
+:::
+:::
+
+::: {.col .fragment}
+### Flow chart:
+
+<img src="images/condition_if_else.png" height="500">
+:::
+
+---
+
+# Quick code tracing
+
+::: {.col .font70}
+Consider this code:
+
+```{r}
+f <- function(x) {
+    cat("A")
+    if (x == 0) {
+        cat("B")
+        cat("C")
+    } else {
+        cat("D")
+        if (x == 1) {
+            cat("E")
+        } else {
+            cat("F")
+        }
+    }
+    cat("G")
+}
+```
+:::
+
+::: {.col .font80}
+What will this print?
+
+```{r}
+#| eval: false
+
+f(0)
+f(1)
+f(2)
+```
+:::
+
+---
+
+::: {.col .font85}
+# `else if` chains
+
+Example - "bracketing" problems:
+
+```{r}
+getLetterGrade <- function(score) {
+    if (score >= 90) {
+        grade <- "A"
+    } else if (score >= 80) {
+        grade <- "B"
+    } else if (score >= 70) {
+        grade <- "C"
+    } else if (score >= 60) {
+        grade <- "D"
+    } else {
+        grade <- "F"
+    }
+    return(grade)
+}
+```
+:::
+
+::: {.col .fragment .font85}
+Check function output:
+
+```{r}
+getLetterGrade(99)
+getLetterGrade(88)
+getLetterGrade(70)
+getLetterGrade(61)
+getLetterGrade(22)
+```
+:::
+
+---
+
+{{< inverse >}}
+
+```{r}
+#| echo: false
+
+countdown(
+  minutes      = 10,
+  warn_when    = 30,
+  update_every = 15,
+  top          = 0,
+  right        = 0,
+  font_size    = '2em'
+)
+```
+
+# Your turn
+
+Write the function `getType(x)` that returns the type of the data (either `integer`, `double`, `character`, or `logical`).
+
+Basically, it should do the same thing as the `typeof()` function (but you can't use `typeof()` in your solution).
+
+Tests:
+
+- `getType(3) == "double"`
+- `getType(3L) == "integer"`
+- `getType("foo") == "character"`
+- `getType(TRUE) == "logical"`
+
+---
+
+```{r}
+#| echo: false
+#| results: asis
+
+agenda(2)
+```
+
+---
+
+# Why write test functions?
+
+. . .
+
+## 1. They help you understand the problem
+
+. . .
+
+## 2. They verify that a function is working as expected
+
+---
+
+{{< bg-image "images/rubber-duck.png" >}}
+
+## Test functions help you understand the problem
+
+#### [Rubber Duck Debugging](https://rubberduckdebugging.com/)
+
+---
+
+# Test function "syntax"
+
+. . .
+
+::: {.col .font80}
+### Function:
+
+```{r}
+#| eval: false
+
+functionName <- function(arguments) {
+    # Do stuff here
+    return(something)
+}
+```
+:::
+
+::: {.col .fragment .font80}
+### Test function:
+
+```{r}
+#| eval: false
+
+test_functionName <- function() {
+    cat("Testing functionName()...")
+    # Put test cases here
+    cat("Passed!\n")
+}
+```
+:::
+
+---
+
+# Writing test cases with `stopifnot()`
+
+`stopifnot()` stops the function if whatever is inside the `()` is not `TRUE`.
+
+. . .
+
+::: {.col .font80}
+### Function:
+
+```{r}
+isEven <- function(n) {
+    return((n %% 2) == 0)
+}
+```
+
+- `isEven(1)` should be `FALSE`
+- `isEven(2)` should be `TRUE`
+- `isEven(-7)` should be `FALSE`
+:::
+
+::: {.col .fragment .font80}
+### Test function:
+
+```{r}
+test_isEven <- function() {
+    cat("Testing isEven()...")
+    stopifnot(isEven(1) == FALSE)
+    stopifnot(isEven(2) == TRUE)
+    stopifnot(isEven(-7) == FALSE)
+    cat("Passed!\n")
+}
+```
+:::
+
+---
+
+# Writing test cases with `stopifnot()`
+
+`stopifnot()` stops the function if whatever is inside the `()` is not `TRUE`.
+
+::: {.col .font80}
+### Function:
+
+```{r}
+isEven <- function(n) {
+    return((n %% 2) == 0)
+}
+```
+
+- `isEven(1)` should be `FALSE`
+- `isEven(2)` should be `TRUE`
+- `isEven(-7)` should be `FALSE`
+:::
+
+::: {.col .font80}
+### Test function:
+
+```{r}
+test_isEven <- function() {
+    cat("Testing isEven()...")
+    stopifnot(isEven(1) == FALSE)
+    stopifnot(isEven(2) == TRUE)
+    stopifnot(isEven(-7) == FALSE)
+    cat("Passed!\n")
+}
+```
+
+```{r}
+test_isEven()
+```
+:::
+
+---
+
+# Write the test function _first_!
+
+::: {.col .font80}
+### Step 1: Write the test function
+
+```{r}
+test_isEven <- function() {
+    cat("Testing isEven()...")
+    stopifnot(isEven(1) == FALSE)
+    stopifnot(isEven(2) == TRUE)
+    stopifnot(isEven(-7) == FALSE)
+    cat("Passed!\n")
+}
+```
+:::
+
+::: {.col .fragment .font80}
+### Step 2: Write the function
+
+```{r}
+isEven <- function(n) {
+    return((n %% 2) == 0)
+}
+```
+
+### Step 3: Run test function
+
+```{r}
+test_isEven()
+```
+:::
+
+---
+
+# Test cases to consider: NOLES
+
+::: {.col width="40%"}
+- ### **N**ormal cases
+- ### **O**pposites
+- ### **L**arge & small cases
+- ### **E**dge cases
+- ### **S**pecial cases
+:::
+
+---
+
+# Test cases to consider: NOLES
+
+::: {.col width="40%"}
+- ### [**N**ormal cases]{.red}
+- ### **O**pposites
+- ### **L**arge & small cases
+- ### **E**dge cases
+- ### **S**pecial cases
+:::
+
+::: {.col width="60%"}
+::: {.font80}
+### Example:
+
+```{r}
+isEven <- function(n) {
+    return((n %% 2) == 0)
+}
+```
+:::
+
+- `isEven(1) == FALSE`
+- `isEven(2) == TRUE`
+- `isEven(-7) == FALSE`
+:::
+
+---
+
+# Test cases to consider: NOLES
+
+::: {.col width="40%"}
+- ### **N**ormal cases
+- ### [**O**pposites]{.red}
+- ### **L**arge & small cases
+- ### **E**dge cases
+- ### **S**pecial cases
+:::
+
+::: {.col width="60%"}
+::: {.font80}
+### Example:
+
+```{r}
+isEven <- function(n) {
+    return((n %% 2) == 0)
+}
+```
+:::
+
+Need cases that return both `TRUE` and `FALSE`
+
+- `isEven(52) == TRUE`
+- `isEven(53) == FALSE`
+- `isEven(5) == FALSE`
+- `isEven(-5) == FALSE`
+:::
+
+---
+
+# Test cases to consider: NOLES
+
+::: {.col width="40%"}
+- ### **N**ormal cases
+- ### **O**pposites
+- ### [**L**arge & small cases]{.red}
+- ### **E**dge cases
+- ### **S**pecial cases
+:::
+
+::: {.col width="60%"}
+::: {.font80}
+### Example:
+
+```{r}
+isEven <- function(n) {
+    return((n %% 2) == 0)
+}
+```
+:::
+
+- `isEven(8675309) == FALSE`
+- `isEven(-8675309) == FALSE`
+- `isEven(1) == FALSE`
+- `isEven(-1) == FALSE`
+:::
+
+---
+
+# Test cases to consider: NOLES
+
+::: {.col width="40%"}
+- ### **N**ormal cases
+- ### **O**pposites
+- ### **L**arge & small cases
+- ### [**E**dge cases]{.red}
+- ### **S**pecial cases
+:::
+
+::: {.col width="60%"}
+::: {.font80}
+### Example:
+
+```{r}
+isPositive <- function(n) {
+    return(n > 0)
+}
+```
+:::
+
+- `isPositive(0.000001) == TRUE`
+- `isPositive(0) == FALSE`
+- `isPositive(-0.000001) == FALSE`
+:::
+
+---
+
+# Test cases to consider: NOLES
+
+::: {.col width="40%"}
+- ### **N**ormal cases
+- ### **O**pposites
+- ### **L**arge & small cases
+- ### **E**dge cases
+- ### [**S**pecial cases]{.red}
+:::
+
+::: {.col width="60%"}
+- Negative numbers
+- `0` and `1` for integers
+- The empty string, `""`
+- Strange input _types_, e.g. `"2"` instead of `2`.
+:::
+
+---
+
+# Testing function inputs
+
+. . .
+
+::: {.col .font80 width="45%"}
+What if we gave `isEven()` the wrong input type?
+
+```{r}
+isEven <- function(n) {
+    return((n %% 2) == 0)
+}
+```
+
+```{r}
+#| error: true
+
+isEven('42')
+```
+:::
+
+::: {.col .fragment .font80 width="55%"}
+**An improved function with input checks**:
+
+```{r}
+isEven <- function(n) {
+    if (! is.numeric(n)) {
+        return(NaN)
+    }
+    return((n %% 2) == 0)
+}
+```
+:::
+
+---
+
+# Testing function inputs
+
+::: {.col .font80 width="45%"}
+What if we gave `isEven()` the wrong input type?
+
+```{r}
+isEven <- function(n) {
+    return((n %% 2) == 0)
+}
+```
+
+```{r}
+#| error: true
+
+isEven('42')
+```
+:::
+
+::: {.col .font80 width="55%"}
+An improved function that checks inputs:
+
+```{r}
+isEven <- function(n) {
+    if (! is.numeric(n)) {
+        return(NaN)
+    }
+    return((n %% 2) == 0)
+}
+```
+
+```{r}
+isEven('42')
+isEven(TRUE)
+```
+:::
+
+---
+
+{{< inverse >}}
+
+```{r}
+#| echo: false
+
+countdown(
+  minutes      = 15,
+  warn_when    = 30,
+  update_every = 15,
+  top          = 0,
+  right        = 0,
+  font_size    = '2em'
+)
+```
+
+# Your turn
+
+For each of the following functions, start by writing a test function that tests the function for a variety of values of inputs. Consider cases that you might not expect!
+
+::: {.col}
+1) Write the function `isFactor(f, n)` that takes two integer values and returns `TRUE` if `f` is a factor of `n`, and `FALSE` otherwise (e.g. `2` is a factor of `6`). Note that every integer is a factor of `0`. Assume `f` and `n` will only be numeric values.
+:::
+
+::: {.col}
+2) Write the function `isMultiple(m, n)` that takes two integer values and returns `TRUE` if `m` is a multiple of `n` and `FALSE` otherwise. Note that `0` is a multiple of every integer other than itself. Hint: You may want to use the `isFactor(f, n)` function you just wrote above. Assume `m` and `n` will only be numeric values.
+:::
+
+---
+
+{{< bg-image "images/rubber-duck.png" >}}
+
+# [Intermission]{.fancy}
+
+```{r}
+#| echo: false
+
+countdown(
+  minutes      = 5,
+  warn_when    = 30,
+  update_every = 15,
+  left         = 0,
+  bottom       = 0,
+  font_size    = '2em', 
+  color_background = 'black'
+)
+```
+
+---
+
+```{r}
+#| echo: false
+#| results: asis
+
+agenda(3)
+```
+
+---
+
+{{< bg-color "#fff" >}}
+
+<center>
+<img src="images/horst_monsters_debugging.jpg" width=90%>
+</center>
+
+---
+
+# Debugging your code
+
+Use `traceback()` to find the steps that led to an error (the "call stack")
+
+. . .
+
+::: {.col}
+Example:
+
+```{r}
+f <- function(x) {
+    return(x + 1)
+}
+
+g <- function(x) {
+    return(f(x) - 1)
+}
+```
+:::
+
+::: {.col .fragment}
+```{r}
+#| error: true
+
+g('a')
+```
+
+. . .
+
+```{r}
+#| eval: false
+
+traceback()
+```
+
+```
+2: f(x) at #2
+1: g("a")
+```
+:::
+---
+
+# When testing _numbers_, use `all.equal()`
+
+::: {.col .font80 width="50%"}
+Rounding errors can cause headaches:
+
+```{r}
+x <- 0.1 + 0.2
+x
+```
+
+```{r}
+#| eval: false
+
+x == 0.3
+```
+:::
+
+---
+
+# When testing _numbers_, use `all.equal()`
+
+::: {.col .font80 width="50%"}
+Rounding errors can cause headaches:
+
+```{r}
+x <- 0.1 + 0.2
+x
+```
+
+```{r}
+#| eval: false
+
+x == 0.3
+```
+
+```
+#> [1] FALSE
+```
+:::
+
+---
+
+# When testing _numbers_, use `all.equal()`
+
+::: {.col .font80 width="50%"}
+Rounding errors can cause headaches:
+
+```{r}
+x <- 0.1 + 0.2
+x
+```
+
+```{r}
+x == 0.3
+print(x, digits = 20)
+```
+:::
+
+---
+
+# When testing _numbers_, use `all.equal()`
+
+::: {.col .font80}
+Rounding errors can cause headaches:
+
+```{r}
+x <- 0.1 + 0.2
+x
+x == 0.3
+print(x, digits = 20)
+```
+:::
+
+::: {.col .font80}
+Function that checks if two values are _almost_ the same:
+
+```{r}
+x <- 0.1 + 0.2
+all.equal(x, 0.3)
+```
+:::
+
+---
+
+# Checking for integer values
+
+::: {.col}
+Since numbers are doubles by default, the `is.integer(x)` function can be confusing:
+
+::: {.font80}
+```{r}
+is.integer(7)
+```
+:::
+:::
+
+::: {.col .fragment}
+Define a new function that returns `TRUE` if the _value_ is an integer:
+
+::: {.font80}
+```{r}
+is.whole <- function(x) {
+    return(all.equal(x, round(x)))
+}
+
+is.whole(7)
+```
+:::
+:::
+
+---
+
+# Checking for special data types
+
+. . .
+
+::: {.col}
+**Not available**: `NA`<br>_value is "missing"_
+
+```{r}
+x <- NA
+x == NA
+```
+:::
+
+::: {.col .fragment}
+**No value**: `NULL`<br>_no value whatsoever_
+
+```{r}
+x <- NULL
+x == NULL
+```
+:::
+
+---
+
+# Checking for special data types
+
+::: {.col}
+**Not available**: `NA`<br>_value is "missing"_
+
+```{r}
+x <- NA
+x == NA
+```
+
+Have to use special function:
+
+```{r}
+is.na(x)
+```
+:::
+
+::: {.col}
+**No value**: `NULL`<br>_no value whatsoever_
+
+```{r}
+x <- NULL
+x == NULL
+```
+
+Have to use special function:
+
+```{r}
+is.null(x)
+```
+:::
+
+---
+
+{{< inverse >}}
+
+```{r}
+#| echo: false
+
+countdown(
+  minutes      = 15,
+  warn_when    = 30,
+  update_every = 15,
+  top          = 0,
+  right        = 0,
+  font_size    = '2em'
+)
+```
+
+# Your turn
+
+Write the function `getInRange(x, bound1, bound2)` which takes 3 numeric values: `x`, `bound1`, and `bound2`. `bound1` is not necessarily less than `bound2`. If `x` is between the two bounds, return `x`, but if `x` is less than the lower bound, return the lower bound, or if `x` is greater than the upper bound, return the upper bound. For example:
+
+- `getInRange(1, 3, 5)` returns `3` (the lower bound, since 1 is below [3,5])
+- `getInRange(4, 3, 5)` returns `4` (the original value, since 4 is between [3,5])
+- `getInRange(6, 3, 5)` returns `5` (the upper bound, since 6 is above [3,5])
+- `getInRange(6, 5, 3)` returns `5` (the upper bound, since 6 is above [3,5])
+
+You should also write a test function called `test_getInRange()`.
+
+**Bonus**: Try writing `getInRange(x, bound1, bound2)` without using `if` or `else`
+
+---
+
+{{< inverse >}}
+
+```{r}
+#| echo: false
+
+countdown(
+  minutes      = 15,
+  warn_when    = 30,
+  update_every = 15,
+  top          = 0,
+  right        = 0,
+  font_size    = '2em'
+)
+```
+
+# Your turn: `isEvenish(x)`
+
+::: {.col}
+Given an arbitrary value `x`, return `TRUE` if it is an even number or an even number as a character and `FALSE` otherwise. So both `isEvenish(2)` and `isEvenish("2")` should return `TRUE`. Some test cases:
+
+`isEvenish(2) == TRUE`<br>
+`isEvenish("2") == TRUE`<br>
+`isEvenish("yikes!") == FALSE`<br>
+`isEvenish(3) == FALSE`<br>
+`isEvenish(TRUE) == FALSE`
+`isEvenish(FALSE) == FALSE`
+:::
+
+::: {.col}
+**Hint**: it may be helpful to use the function `isEven(x)` for when you know `x` is a numeric value: 
+
+```{r}
+isEven <- function(x) { 
+  return(x %% 2 == 0) 
+}
+```
+:::
+
+---
+
+# [HW 4](https://p4a.seas.gwu.edu/2027-Spring/hw/4-conditionals-testing.html)
+
+## You'll need to write a _test function_ for each function!
