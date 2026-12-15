@@ -339,7 +339,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="staying-organized-solo-5" class="level3">
 <h3 class="anchored" data-anchor-id="staying-organized-solo-5">1) Staying organized [SOLO, 5%]</h3>
-<p>Download and use <a href="templates/hw7.zip">this template</a> for your assignment. Inside the “hw7” folder, open and edit the R script called “hw7.R” and fill out your name, GW Net ID, and the names of anyone you worked with on this assignment.</p>
+<p>Everything for this assignment lives in the <code>hw7</code> folder of your course repo (<code>p4a-s27/netID</code>). If you haven’t cloned your course repo yet, follow the steps in <a href="1-getting-started.html#clone-your-course-repo">HW1</a> first.</p>
+<ol type="1">
+<li>In GitHub Desktop, click <strong>Fetch origin</strong> (then <strong>Pull origin</strong> if it appears) so you have the latest files.</li>
+<li>In Positron, use <strong>File › Open Folder</strong> and open the <code>hw7</code> folder itself - not your whole repo, and not just the file. That way file paths like <code>file.path('data', ...)</code> work.</li>
+<li>Open the <code>hw7.R</code> file and fill out your name, GW netID, and the names of anyone you worked with on this assignment. Write your responses to all questions in this file.</li>
+</ol>
 <blockquote class="blockquote">
 <h3 id="writing-test-functions" class="anchored"><strong>Writing test functions</strong></h3>
 <p>For each of the following functions, write a test function first, and then write the function. <strong>Your test functions will count for half of the available credit for each problem</strong>. Think carefully about the test cases to include in your test functions.</p>
@@ -353,7 +358,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ul>
 <li>You can check your solutions to problems 2 - 8 by logging into the <a href="../autograder.html">autograder</a> and uploading your <code>hw7.R</code> file.</li>
 <li><strong>The file must be named <code>hw7.R</code> or it won’t work.</strong></li>
-<li>Your user name is your netID, and your password is inside the <code>readme.txt</code> file in the Box folder I shared with you.</li>
+<li>Your user name is your netID, and your password is inside the <code>readme.md</code> file at the top of your course repo (<code>p4a-s27/netID</code>).</li>
 </ul>
 </blockquote>
 </section>
@@ -411,7 +416,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="submit" class="level3">
 <h3 class="anchored" data-anchor-id="submit">Submit</h3>
-<p><a href="https://p4a.seas.gwu.edu/2027-Spring/faq.html#how-do-i-make-a-zip-file-for-my-homework">Create a zip file</a> of all the files in your R project folder for this assignment, then submit your zip file on the corresponding assignment submission on Blackboard.</p>
+<p>To submit your assignment, follow these instructions:</p>
+<ol type="1">
+<li>Save your <code>hw7.R</code> file, then restart R and run the whole script from the top to make sure it runs without errors.</li>
+<li>Commit and push your work using GitHub Desktop: look at the diff, write a short commit message, click <strong>Commit</strong>, then <strong>Push</strong>.</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Remember
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Your work isn’t submitted until you’ve <strong>pushed</strong> it. Committing only saves the change on your own computer – go look at your repo on GitHub.com and confirm your work is actually there before you call this done.</p>
+</div>
+</div>
 <hr>
 </section>
 <section id="bonus-1-hasbalancedparenthesess-solo-3" class="level3">

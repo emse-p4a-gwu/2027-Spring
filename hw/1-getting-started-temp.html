@@ -317,8 +317,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
 <p><strong>Skills &amp; Knowledge</strong>: After completing these exercises, you should:</p>
 <ul>
-<li>Be familiar with the main course tools: Slack, R, and RStudio.</li>
-<li>Be familiar how to use R projects to stay organized.</li>
+<li>Be familiar with the main course tools: Slack, R, Positron, and GitHub.</li>
+<li>Know how to clone your course repo and submit work with GitHub Desktop.</li>
 <li>Be able to use R to create and store values as objects with meaningful names.</li>
 <li>Know how to compare values in R.</li>
 <li>Know how to use arithmetic, relational, and logical operators in R.</li>
@@ -351,14 +351,37 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h3 class="anchored" data-anchor-id="class-setup-solo-10">1) Class setup [SOLO, 10%]</h3>
 <p>For this class, you’ll need to install some software and register for some tools. You should have already done this, but in case you haven’t,go to the course <a href="../software.html">software</a> page to get set up.</p>
 <p>Once you have joined the <a href="https://emse-p4a-s27.slack.com">class slack</a>, make a post to the <code>#welcome</code> channel introducing yourself - provide your name, year / program, and something interesting about yourself.</p>
+<!-- TODO: link the Google Sheet where students enter their GitHub username -->
+<p>Finally, add your <strong>GitHub username</strong> (not your GW netID) in <a href="#">this sheet</a> next to your name. I use it to give you access to your course repo.</p>
 </section>
 <section id="getting-familiar-with-the-course-solo-10" class="level3">
 <h3 class="anchored" data-anchor-id="getting-familiar-with-the-course-solo-10">2) Getting familiar with the course [SOLO, 10%]</h3>
 <p>Follow <a href="https://www.youtube.com/watch?v=Tnlaokj1opA">Snoop’s advice</a> and read the entire <a href="../syllabus.html">Course Syllabus</a> (actually read the whole thing). Then review the <a href="../schedule.html">schedule</a> and make sure to note important upcoming deadlines.</p>
 </section>
-<section id="staying-organized-solo-10" class="level3">
-<h3 class="anchored" data-anchor-id="staying-organized-solo-10">3) Staying organized [SOLO, 10%]</h3>
-<p>Open RStudio and create a new R project called “hw1” (see the <a href="https://p4a.jhelvy.com/getting-started.html#rstudio-projects" target="_blank">reading</a> for details on how to do this). Within your project, create a new R <em>script</em> (a “.R” file) and save it as “hw1.R”. When you save it, it should show up in the R project folder you just created. Finally, copy the following code to the top of this script and fill out your name, netID, and the names of anyone you worked with on this assignment (your netID is the part of your email address before <code>"@gwu.edu"</code>):</p>
+<section id="clone-your-course-repo" class="level3">
+<h3 class="anchored" data-anchor-id="clone-your-course-repo">3) Clone your course repo [SOLO, 10%]</h3>
+<p>Everything you submit this semester goes in a single <strong>private</strong> repo that I have already created for you in the course’s <a href="https://github.com/p4a-s27/">GitHub organization</a>. It is named with your GW netID (for example, <code>p4a-s27/jph</code>) and comes with a folder for each assignment, so you never have to make one yourself.</p>
+<ol type="1">
+<li>Check your email for an invitation to join the <code>p4a-s27</code> organization on GitHub and <strong>accept it</strong>. Check your spam folder if you don’t see it. You can’t reach your repo until you’ve accepted, so do this first. If you can’t find it, message Prof.&nbsp;Helveston on Slack.</li>
+<li>In GitHub Desktop, go to <strong>File › Clone Repository</strong> and click the <strong>GitHub.com</strong> tab. Your repo will be in the list as <code>p4a-s27/netID</code>, where <code>netID</code> is your GW netID (not your GitHub user name). Select it and click <strong>Clone</strong>.</li>
+<li>Choose a sensible place to put it on your computer. You’ll be opening this folder all semester, so don’t bury it somewhere you’ll never find again.</li>
+<li>Click “Show in Finder” (or “Show in Explorer” on Windows) and look around. You should see a folder for each assignment, including <code>hw1</code>.</li>
+<li>In Positron, use <strong>File › Open Folder</strong> and open the <code>hw1</code> folder itself (not the whole repo). Then open the <code>hw1.R</code> file inside it.</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>If you don’t see your repo, check that you’ve accepted the <code>p4a-s27</code> invitation and that your GitHub username is in the sheet from question 1.</p>
+</div>
+</div>
+<p>At the top of <code>hw1.R</code>, fill out your name, netID, and the names of anyone you worked with on this assignment (your netID is the part of your email address before <code>"@gwu.edu"</code>):</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Name:  Last, First</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># netID: Insert your netID here</span></span>
@@ -367,7 +390,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># 1) Name: Last, First</span></span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co"># 2) Name: Last, First</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Write your responses to all other questions in this assignment in your R file.</p>
+<p>Write your responses to all other questions in this assignment in your <code>hw1.R</code> file.</p>
 </section>
 <section id="objects-operators-converting-time-collaborative-20" class="level3">
 <h3 class="anchored" data-anchor-id="objects-operators-converting-time-collaborative-20">4) Objects &amp; Operators: Converting Time [COLLABORATIVE, 20%]</h3>
@@ -441,7 +464,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="submit" class="level3">
 <h3 class="anchored" data-anchor-id="submit">Submit</h3>
-<p><a href="https://p4a.seas.gwu.edu/2027-Spring/faq.html#how-do-i-make-a-zip-file-for-my-homework">Create a zip file</a> of all the files in your R project folder for this assignment, then submit your zip file on the corresponding assignment submission on Blackboard.</p>
+<p>To submit your assignment, follow these instructions:</p>
+<ol type="1">
+<li>Save your <code>hw1.R</code> file, then restart R and run the whole script from the top to make sure it runs without errors.</li>
+<li>Commit and push your work using GitHub Desktop: look at the diff, write a short commit message, click <strong>Commit</strong>, then <strong>Push</strong>.</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Remember
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Your work isn’t submitted until you’ve <strong>pushed</strong> it. Committing only saves the change on your own computer – go look at your repo on GitHub.com and confirm your work is actually there before you call this done.</p>
+</div>
+</div>
 
 
 </section>
