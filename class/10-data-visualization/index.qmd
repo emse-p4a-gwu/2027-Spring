@@ -1,0 +1,1466 @@
+---
+title: "Data Visualization"
+subtitle: "EMSE 4571 / 6571: Intro to Programming for Analytics"
+author: "John Paul Helveston"
+institute: "The George Washington University | EMSE"
+week: 10
+displaydate: April 01, 2027
+format:
+  lexis-revealjs:
+    code-block-height: "800px"
+    link-external-newwindow: true
+    css: ../p4a.css
+mouse-wheel: true
+progress: false
+execute:
+  echo: true
+  warning: false
+  message: false
+  freeze: false
+---
+
+{{< include ../setup.qmd >}}
+
+```{r}
+#| include: false
+
+theme_set(theme_gray(base_size = 20))
+bears <- read_csv(file.path('data', 'bear_killings.csv'))
+birds <- read_csv(file.path('data', 'wildlife_impacts.csv'))
+```
+
+```{r}
+#| include: false
+
+agenda_items <- c(
+  "Plotting with Base R",
+  "Plotting with ggplot2: Part 1",
+  "BREAK",
+  "Plotting with ggplot2: Part 2",
+  "Tweaking your ggplot"
+)
+```
+
+---
+
+{{< inverse >}}
+
+# Quiz 8
+
+```{r}
+#| echo: false
+
+countdown(
+  minutes      = 10,
+  warn_when    = 30,
+  update_every = 1,
+  top          = 0,
+  right        = 0,
+  font_size    = '3em'
+)
+```
+
+::: {.col}
+## Write your name on the quiz!
+
+## Rules:
+
+- Work alone; no outside help of any kind is allowed.
+- No calculators, no notes, no books, no computers, no phones.
+:::
+
+::: {.col}
+
+:::
+
+---
+
+```{r}
+#| echo: false
+#| results: asis
+
+agenda(0)
+```
+
+---
+
+```{r}
+#| echo: false
+#| results: asis
+
+agenda(1)
+```
+
+---
+
+# Today's data:
+
+## Bear attacks in North America
+
+Explore the `bears` data frame:
+
+```{r}
+#| eval: false
+
+glimpse(bears)
+head(bears)
+```
+
+---
+
+{{< center >}}
+
+## Two basic plots in R
+
+::: {.col}
+### Scatterplots
+
+```{r}
+#| label: base_scatter
+#| echo: false
+#| fig-height: 5
+#| fig-width: 7
+#| message: false
+#| warning: false
+
+plot(
+  x    = bears$year,
+  y    = bears$age,
+  col  = 'darkblue', # "col" changes the point color
+  pch  = 19, # "pch" changes the point shape
+  main = "Age of bear killing victims over time",
+  xlab = "Year",
+  ylab = "Age"
+)
+box()
+```
+:::
+
+::: {.col}
+### Histograms
+
+```{r}
+#| label: base_hist
+#| echo: false
+#| fig-height: 5
+#| fig-width: 7
+#| message: false
+#| warning: false
+#| class: "thin-outline"
+
+hist(
+  x      = bears$month,
+  breaks = 12,
+  col    = 'darkred',
+  main   = "Distribution of bear killings by month",
+  xlab   = "Month",
+  ylab   = "Count"
+)
+```
+:::
+
+---
+
+# Scatterplots with `plot()`
+
+### Plot relationship between two variables
+
+. . .
+
+::: {.col width="50%"}
+General syntax:
+
+```{r}
+#| eval: false
+
+plot(x = x_vector, y = y_vector)
+```
+:::
+
+---
+
+# Scatterplots with `plot()`
+
+### Plot relationship between two variables
+
+::: {.col}
+General syntax:
+
+```{r}
+#| eval: false
+
+plot(x = x_vector, y = y_vector)
+```
+
+Example:
+
+```{r}
+#| label: scatterplot
+#| fig-show: "hide"
+
+var1 <- bears$year
+var2 <- bears$age
+plot(x = var1, y = var2)
+```
+:::
+
+::: {.col}
+```{r}
+#| ref.label: "scatterplot"
+#| echo: false
+#| fig-height: 5
+#| fig-width: 6
+
+```
+:::
+
+---
+
+# Scatterplots with `plot()`
+
+### `x` and `y` must have the same length!
+
+. . .
+
+```{r}
+var2 <- var2[-1]
+```
+
+. . .
+
+```{r}
+length(var1) == length(var2)
+```
+
+. . .
+
+```{r}
+#| message: false
+#| warning: false
+#| error: true
+
+plot(x = var1, y = var2)
+```
+
+---
+
+# Making `plot()` pretty
+
+::: {.col .font80}
+```{r}
+#| label: bear_prettyPlot
+#| fig-show: "hide"
+
+plot(
+  x    = bears$year,
+  y    = bears$age,
+  col  = 'darkblue', # Point color
+  pch  = 19, # Point shape
+  main = "Age of victims over time",
+  xlab = "Year",
+  ylab = "Age of victim"
+)
+```
+:::
+
+::: {.col}
+```{r}
+#| ref.label: "bear_prettyPlot"
+#| echo: false
+#| fig-height: 5
+#| fig-width: 7
+
+```
+:::
+
+---
+
+{{< inverse >}}
+
+```{r}
+#| echo: false
+
+countdown(
+  minutes      = 10,
+  warn_when    = 30,
+  update_every = 1,
+  top          = 0,
+  right        = 0,
+  font_size    = '2em'
+)
+```
+
+## Your turn: `plot()`
+
+Does the annual number of bird impacts appear to be changing over time?
+
+Make a plot using the `birds` data frame to justify your answer.
+
+<br>
+
+Hint: You may need to create a _summary_ data frame to answer this question!
+
+**Bonus**: Make your plot pretty!
+
+---
+
+# Histograms with `hist()`
+
+### Plot the _distribution_ of a single variable
+
+::: {.col width="50%"}
+General syntax:
+
+```{r}
+#| eval: false
+
+hist(x = x_vector)
+```
+:::
+
+---
+
+# Histograms with `hist()`
+
+### Plot the _distribution_ of a single variable
+
+::: {.col}
+General syntax:
+
+```{r}
+#| eval: false
+
+hist(x = x_vector)
+```
+
+Example:
+
+```{r}
+#| label: bearHist
+#| fig-show: "hide"
+
+hist(bears$month)
+```
+:::
+
+::: {.col}
+```{r}
+#| ref.label: "bearHist"
+#| echo: false
+#| fig-height: 5
+#| fig-width: 6
+
+```
+:::
+
+---
+
+# Making `hist()` pretty
+
+::: {.col .font80}
+```{r}
+#| label: prettyHist
+#| fig-show: "hide"
+
+hist(
+  x      = bears$month,
+  breaks = 12,
+  col    = 'darkred',
+  main   = "Bear killings by month",
+  xlab   = "Month",
+  ylab   = "Count"
+)
+```
+:::
+
+::: {.col}
+```{r}
+#| ref.label: "prettyHist"
+#| echo: false
+#| fig-height: 5
+#| fig-width: 6
+
+```
+:::
+
+---
+
+{{< inverse >}}
+
+```{r}
+#| echo: false
+
+countdown(
+  minutes      = 10,
+  warn_when    = 30,
+  update_every = 1,
+  top          = 0,
+  right        = 0,
+  font_size    = '2em'
+)
+```
+
+## Your turn: `hist()`
+
+Make plots using the `birds` data frame to answer these questions
+
+1. Which months have the highest and lowest number of bird impacts in the dataset?
+2. Which aircrafts experience more impacts: 2-engine, 3-engine, or 4-engine?
+3. At what height do most impacts occur?
+
+**Bonus**: Make your plots pretty!
+
+---
+
+```{r}
+#| echo: false
+#| results: asis
+
+agenda(2)
+```
+
+---
+
+{{< center >}}
+
+## Better figures with `ggplot2`
+
+<center>
+<img src="images/horst_monsters_ggplot2.png" width=860>
+</center>Art by [Allison Horst](https://www.allisonhorst.com/)
+
+---
+
+::: {.col}
+<img src="images/making_a_ggplot.jpeg" width=1060>
+:::
+
+::: {.col}
+# "Grammar of Graphics"
+
+Concept developed by Leland Wilkinson (1999)
+
+**ggplot2** package developed by Hadley Wickham (2005)
+:::
+
+---
+
+# Making plot layers with ggplot2
+
+### 1. The data (we'll use `bears`)
+### 2. The aesthetic mapping (what goes on the axes?)
+### 3. The geometries (points? bars? etc.)
+
+---
+
+# Layer 1: The data
+
+The `ggplot()` function initializes the plot with whatever data you're using
+
+::: {.col}
+```{r}
+#| label: ggblank
+#| fig-show: "hide"
+
+ggplot(data = bears)
+```
+:::
+
+::: {.col}
+::: {.blackborder}
+```{r}
+#| ref.label: "ggblank"
+#| echo: false
+#| fig-height: 5
+#| fig-width: 7
+
+```
+:::
+:::
+
+---
+
+# Layer 2: The aesthetic mapping
+
+The `aes()` function determines which variables will be _mapped_ to the geometries<br>(e.g. the axes)
+
+::: {.col}
+```{r}
+#| label: ggaes
+#| fig-show: "hide"
+#| code-line-numbers: "3"
+
+ggplot(
+  data = bears,
+  mapping = aes(x = year, y = age))
+```
+:::
+
+::: {.col}
+::: {.blackborder}
+```{r}
+#| ref.label: "ggaes"
+#| echo: false
+#| fig-height: 5
+#| fig-width: 7
+
+```
+:::
+:::
+
+---
+
+# Layer 3: The geometries
+
+Use `+` to add geometries (e.g. points)
+
+::: {.col}
+```{r}
+#| label: ggpoint
+#| fig-show: "hide"
+#| code-line-numbers: "4"
+
+ggplot(
+  data = bears,
+  mapping = aes(x = year, y = age)) +
+  geom_point()
+```
+:::
+
+::: {.col}
+::: {.blackborder}
+```{r}
+#| ref.label: "ggpoint"
+#| echo: false
+#| fig-height: 5
+#| fig-width: 7
+
+```
+:::
+:::
+
+---
+
+# Other common geometries
+
+- `geom_point()`: scatter plots
+- `geom_line()`: lines connecting data points
+- `geom_col()`: bar charts
+- `geom_boxplot()`: boxes for boxplots
+
+---
+
+# Scatterplots with `geom_point()`
+
+Add points:
+
+::: {.col}
+```{r}
+#| label: ggbears
+#| fig-show: "hide"
+#| code-line-numbers: "4"
+
+ggplot(
+  data = bears,
+  mapping = aes(x = year, y = age)) +
+  geom_point()
+```
+:::
+
+::: {.col}
+::: {.blackborder}
+```{r}
+#| ref.label: "ggbears"
+#| echo: false
+#| fig-height: 5
+#| fig-width: 7
+
+```
+:::
+:::
+
+---
+
+# Scatterplots with `geom_point()`
+
+Change the color of all points:
+
+::: {.col}
+```{r}
+#| label: ggbearsblue
+#| fig-show: "hide"
+#| code-line-numbers: "4"
+
+ggplot(
+  data = bears,
+  mapping = aes(x = year, y = age)) +
+  geom_point(color = 'blue')
+```
+:::
+
+::: {.col}
+::: {.blackborder}
+```{r}
+#| ref.label: "ggbearsblue"
+#| echo: false
+#| fig-height: 5
+#| fig-width: 7
+
+```
+:::
+:::
+
+---
+
+# Scatterplots with `geom_point()`
+
+Map the point color to a **variable**:
+
+::: {.col}
+```{r}
+#| label: ggbearsage
+#| fig-show: "hide"
+#| code-line-numbers: "4"
+
+ggplot(
+  data = bears,
+  mapping = aes(x = year, y = age)) +
+  geom_point(aes(color = gender))
+```
+
+Note that `color = gender` is _inside_ `aes()`
+:::
+
+::: {.col}
+::: {.blackborder}
+```{r}
+#| ref.label: "ggbearsage"
+#| echo: false
+#| fig-height: 5
+#| fig-width: 7
+
+```
+:::
+:::
+
+---
+
+# Scatterplots with `geom_point()`
+
+Adjust labels with `labs()` layer:
+
+::: {.col}
+```{r}
+#| label: ggbearsagelabs
+#| fig-show: "hide"
+
+ggplot(
+  data = bears,
+  mapping = aes(x = year, y = age)) +
+  geom_point(aes(color = gender)) +
+  labs(
+    x = "Year", 
+    y = "Age",  
+    title = "Bear victim age over time", 
+    color = "Gender"
+  ) 
+```
+:::
+
+::: {.col}
+::: {.blackborder}
+```{r}
+#| ref.label: "ggbearsagelabs"
+#| echo: false
+#| fig-height: 5
+#| fig-width: 7
+
+```
+:::
+:::
+
+---
+
+{{< inverse >}}
+
+```{r}
+#| echo: false
+
+countdown(
+  minutes      = 10,
+  warn_when    = 30,
+  update_every = 1,
+  top          = 0,
+  right        = 0,
+  font_size    = '2em'
+)
+```
+
+## Your turn: `geom_point()`
+
+Use the `birds` data frame to create the following plots
+
+::: {.col}
+```{r}
+#| label: ggpoint_p1
+#| echo: false
+#| fig-height: 5
+#| fig-width: 7
+
+ggplot(
+  data = birds,
+  mapping = aes(x=cost_repairs_infl_adj, y=height)) +
+  geom_point()
+```
+:::
+
+::: {.col}
+```{r}
+#| label: ggpoint_p2
+#| echo: false
+#| fig-height: 5
+#| fig-width: 7
+
+birds %>%
+  mutate(phase_of_flt = str_to_lower(phase_of_flt)) %>%
+  ggplot(aes(x = speed, y = height)) +
+  geom_point(aes(color = phase_of_flt))
+```
+:::
+
+---
+
+{{< inverse >}}
+{{< center >}}
+
+# [Break]{.fancy}
+
+```{r}
+#| echo: false
+
+countdown(
+  minutes      = 5,
+  warn_when    = 30,
+  update_every = 1,
+  left         = 0,
+  right        = 0,
+  top          = 1,
+  bottom       = 0,
+  margin       = "5%",
+  font_size    = "8em"
+)
+```
+
+---
+
+```{r}
+#| echo: false
+#| results: asis
+
+agenda(3)
+```
+
+---
+
+## Make bar charts with `geom_col()`
+
+With bar charts, you'll often need to create summary variables to plot
+
+. . .
+
+::: {.col}
+Step 1: Summarize the data
+
+```{r}
+#| code-line-numbers: "2"
+
+bear_months <- bears %>%
+  count(month)
+```
+
+Step 2: Make the plot
+
+```{r}
+#| label: bears_geom_col
+#| fig-show: "hide"
+#| code-line-numbers: "2"
+
+ggplot(data = bear_months) +
+  geom_col(aes(x = month, y = n))
+```
+:::
+
+::: {.col}
+Example: count of attacks by month
+
+```{r}
+#| ref.label: "bears_geom_col"
+#| echo: false
+#| fig-height: 5
+#| fig-width: 7
+#| fig-align: "center"
+
+```
+:::
+
+---
+
+## Make bar charts with `geom_col()`
+
+Alternative approach: piping directly into ggplot
+
+::: {.col}
+```{r}
+#| label: bears_geom_col_pipe
+#| fig-show: "hide"
+
+bears %>%
+  count(month) %>%  # Pipe into ggplot 
+  ggplot() +
+  geom_col(aes(x = month, y = n))
+```
+:::
+
+::: {.col}
+```{r}
+#| ref.label: "bears_geom_col_pipe"
+#| echo: false
+#| fig-height: 5
+#| fig-width: 7
+#| fig-align: "center"
+
+```
+:::
+
+---
+
+## Be careful with `geom_col()` vs. `geom_bar()`
+
+::: {.col}
+### [`geom_col()`]{.center}
+
+Map both `x` and `y`
+
+```{r}
+#| fig-height: 3
+#| fig-width: 4
+#| code-line-numbers: "2,4"
+
+bears %>%
+  count(month) %>%
+  ggplot() +
+  geom_col(aes(x = month, y = n))
+```
+:::
+
+::: {.col}
+### [`geom_bar()`]{.center}
+
+Only map `x` (`y` is computed)
+
+```{r}
+#| fig-height: 3
+#| fig-width: 4
+#| code-line-numbers: "3"
+
+bears %>%
+  ggplot() +
+  geom_bar(aes(x = month))
+```
+:::
+
+---
+
+## Make bar charts with `geom_col()`
+
+::: {.col}
+Another example:<br>Mean age of victim in each year
+
+```{r}
+#| label: bears_mean_age
+#| fig-show: "hide"
+#| code-line-numbers: "4,6"
+
+bears %>%
+  filter(!is.na(age)) %>%
+  group_by(year) %>%
+  summarise(meanAge = mean(age)) %>%
+  ggplot() +
+  geom_col(aes(x = year, y = meanAge))
+```
+:::
+
+::: {.col}
+::: {.blackborder}
+```{r}
+#| ref.label: "bears_mean_age"
+#| echo: false
+#| fig-height: 5
+#| fig-width: 7
+
+```
+:::
+:::
+
+---
+
+### Change bar width:  `width`
+### Change bar color: `fill`
+### Change bar outline: `color`
+
+::: {.col}
+```{r}
+#| label: bears_geom_col_colors
+#| fig-show: "hide"
+#| code-line-numbers: "6,7,8"
+
+bears %>%
+  count(month) %>%
+  ggplot() +
+  geom_col(
+    mapping = aes(x = month, y = n),
+    width = 0.7,
+    fill = "blue",
+    color = "red"
+  )
+```
+:::
+
+::: {.col}
+```{r}
+#| ref.label: "bears_geom_col_colors"
+#| echo: false
+#| fig-height: 5
+#| fig-width: 7
+#| fig-align: "center"
+
+```
+:::
+
+---
+
+### Map the `fill` to `bearType`
+
+::: {.font95 .autofit}
+::: {.col}
+::: {.font70}
+```{r}
+#| label: bears_geom_col_fill
+#| fig-show: "hide"
+#| code-line-numbers: "1,2"
+
+bears %>%
+  count(month, bearType) %>%
+  ggplot() +
+  geom_col(
+    mapping = aes(
+      x = month, y = n, fill = bearType)
+  ) 
+```
+:::
+
+Note that I had to summarize the count by both `month` and `bearType`
+
+::: {.font70}
+```{r}
+#| eval: false
+
+bears %>%
+  count(month, bearType)
+```
+:::
+
+::: {.font60}
+```{r}
+#| echo: false
+
+bears %>%
+  count(month, bearType) %>%
+  arrange(month, bearType)
+```
+:::
+:::
+
+::: {.col}
+```{r}
+#| ref.label: "bears_geom_col_fill"
+#| echo: false
+#| fig-height: 5
+#| fig-width: 7
+#| fig-align: "center"
+
+```
+:::
+:::
+
+---
+
+# "Factors" = Categorical variables
+
+By default, R makes numeric variables _continuous_
+
+::: {.col}
+```{r}
+#| eval: false
+
+bears %>%
+  count(month) %>%
+  ggplot() +
+  geom_col(aes(x = month, y = n))
+```
+**The variable `month` is a _number_**
+:::
+
+::: {.col}
+::: {.blackborder}
+```{r}
+#| ref.label: "bears_geom_col_pipe"
+#| echo: false
+#| fig-height: 5
+#| fig-width: 7
+#| fig-align: "center"
+
+```
+:::
+:::
+
+---
+
+# "Factors" = Categorical variables
+
+You can make a continuous variable _categorical_ using `as.factor()`
+
+::: {.col}
+::: {.font80}
+```{r}
+#| label: bears_geom_col_factor
+#| fig-show: "hide"
+#| code-line-numbers: "6"
+
+bears %>%
+  count(month) %>%
+  ggplot() +
+  geom_col(
+    mapping = aes(
+      x = as.factor(month),
+      y = n)
+  )
+```
+:::
+
+**The variable `month` is a _factor_**
+:::
+
+::: {.col}
+::: {.blackborder}
+```{r}
+#| ref.label: "bears_geom_col_factor"
+#| echo: false
+#| fig-height: 5
+#| fig-width: 7
+
+```
+:::
+:::
+
+---
+
+{{< inverse >}}
+
+```{r}
+#| echo: false
+
+countdown(
+  minutes      = 15,
+  warn_when    = 30,
+  update_every = 1,
+  top          = 0,
+  right        = 0,
+  font_size    = '2em'
+)
+```
+
+## Your turn: `geom_col()`
+
+Use the `bears` and `birds` data frame to create the following plots
+
+::: {.col}
+```{r}
+#| label: ggbar_p1
+#| echo: false
+#| fig-height: 5
+#| fig-width: 7
+
+bears %>%
+  count(year, gender) %>%
+  ggplot() +
+  geom_col(aes(x = year, y = n, fill = gender)) +
+  labs(
+    x     = "Year",
+    y     = 'Number of killings',
+    fill  = "Victim gender",
+    title = "Annual deadly bear attacks over time")
+```
+:::
+
+::: {.col}
+```{r}
+#| label: ggbar_p2
+#| echo: false
+#| fig-height: 5
+#| fig-width: 7
+
+birds %>%
+  filter(!is.na(cost_repairs_infl_adj)) %>%
+  group_by(incident_year) %>%
+  summarise(maxCost = max(cost_repairs_infl_adj)) %>%
+  ggplot() +
+  geom_col(aes(x = incident_year, y = maxCost)) +
+  labs(
+    x     = "Year",
+    y     = 'Maximum cost ($)',
+    title = "Max annual cost from wildlife impact")
+```
+:::
+
+---
+
+```{r}
+#| echo: false
+#| results: asis
+
+agenda(4)
+```
+
+---
+
+# Working with themes
+
+Themes change _global_ features of your plot, like the background color, grid lines, etc.
+
+. . .
+
+::: {.col}
+```{r}
+#| label: ggbears_basic
+#| fig-show: "hide"
+
+ggplot(
+  data = bears,
+  mapping = aes(x = year, y = age)) +
+  geom_point()
+```
+:::
+
+::: {.col}
+```{r}
+#| ref.label: "ggbears_basic"
+#| echo: false
+#| fig-height: 5
+#| fig-width: 7
+
+```
+:::
+
+---
+
+# Working with themes
+
+Themes change _global_ features of your plot, like the background color, grid lines, etc.
+
+::: {.col}
+```{r}
+#| label: ggbears_theme
+#| fig-show: "hide"
+#| code-line-numbers: "5"
+
+ggplot(
+  data = bears,
+  mapping = aes(x = year, y = age)) +
+  geom_point() +
+  theme_bw()
+```
+:::
+
+::: {.col}
+```{r}
+#| ref.label: "ggbears_theme"
+#| echo: false
+#| fig-height: 5
+#| fig-width: 7
+
+```
+:::
+
+---
+
+### Common themes
+
+::: {.font95 .autofit}
+::: {.col}
+`theme_bw()`
+
+```{r}
+#| fig-height: 4
+#| fig-width: 6
+#| code-line-numbers: "5"
+
+ggplot(
+  data = bears,
+  mapping = aes(x = year, y = age)) +
+  geom_point() +
+  theme_bw()
+```
+:::
+
+::: {.col}
+`theme_minimal()`
+
+```{r}
+#| fig-height: 4
+#| fig-width: 6
+#| code-line-numbers: "5"
+
+ggplot(
+  data = bears,
+  mapping = aes(x = year, y = age)) +
+  geom_point() +
+  theme_minimal()
+```
+:::
+:::
+
+---
+
+### Common themes
+
+::: {.font95 .autofit}
+::: {.col}
+`theme_classic()`
+
+```{r}
+#| fig-height: 4
+#| fig-width: 6
+#| code-line-numbers: "5"
+
+ggplot(
+  data = bears,
+  mapping = aes(x = year, y = age)) +
+  geom_point() +
+  theme_classic()
+```
+:::
+
+::: {.col}
+`theme_void()`
+
+```{r}
+#| fig-height: 4
+#| fig-width: 6
+#| code-line-numbers: "5"
+
+ggplot(
+  data = bears,
+  mapping = aes(x = year, y = age)) +
+  geom_point() +
+  theme_void()
+```
+:::
+:::
+
+---
+
+### Other themes: [hrbrthemes](https://github.com/hrbrmstr/hrbrthemes)
+
+::: {.font95 .autofit}
+::: {.col}
+```{r}
+#| fig-height: 4
+#| fig-width: 6
+#| code-line-numbers: "1,7"
+
+library(hrbrthemes)
+
+ggplot(
+  data = bears,
+  mapping = aes(x = year, y = age)) +
+  geom_point() +
+  theme_ipsum()
+```
+:::
+
+::: {.col}
+```{r}
+#| fig-height: 4
+#| fig-width: 6
+#| code-line-numbers: "1,7"
+
+library(hrbrthemes)
+
+ggplot(
+  data = bears,
+  mapping = aes(x = year, y = age)) +
+  geom_point() +
+  theme_ft_rc()
+```
+:::
+:::
+
+---
+
+### Other themes: **ggthemes**
+
+::: {.font95 .autofit}
+::: {.col}
+```{r}
+#| fig-height: 4
+#| fig-width: 6
+#| code-line-numbers: "1,7"
+
+library(ggthemes)
+
+ggplot(
+  data = bears,
+  mapping = aes(x = year, y = age)) +
+  geom_point() +
+  theme_economist()
+```
+:::
+
+::: {.col}
+```{r}
+#| fig-height: 4
+#| fig-width: 6
+#| code-line-numbers: "1,7"
+
+library(ggthemes)
+
+ggplot(
+  data = bears,
+  mapping = aes(x = year, y = age)) +
+  geom_point() +
+  theme_economist_white()
+```
+:::
+:::
+
+---
+
+# Save figures with `ggsave()`
+
+. . .
+
+First, assign the plot to an object name:
+
+```{r}
+#| eval: false
+
+scatterPlot <- ggplot(data = bears) +
+    geom_point(aes(x = year, y = age))
+```
+
+. . .
+
+Then use `ggsave()` to save the plot:
+
+```{r}
+#| eval: false
+
+ggsave(
+    filename = file.path('plots', 'scatterPlot.png'),
+    plot   = scatterPlot,
+    width  = 6, # inches
+    height = 4
+)
+```
+
+---
+
+{{< inverse >}}
+
+# Extra practice 1
+
+Use the `mtcars` data frame to create the following plots
+
+::: {.col}
+```{r}
+#| label: mtcars_1
+#| echo: false
+#| fig-height: 4
+#| fig-width: 4.5
+
+ggplot(mtcars, aes(x=wt, y=mpg)) +
+    geom_point() +
+    theme_bw() +
+    labs(
+      x = "Weight",
+      y = 'Fuel Economy (mpg)')
+```
+:::
+
+::: {.col}
+```{r}
+#| label: mtcars_2
+#| echo: false
+#| fig-height: 4
+#| fig-width: 4.5
+
+ggplot(mtcars, aes(x = hp, y = mpg)) +
+    geom_point(aes(color = as.factor(cyl))) +
+    theme_bw() +
+    labs(
+      x = "Horsepower (hp)",
+      y = 'Fuel Economy (mpg)',
+      color = 'Num. Cylinders')
+```
+:::
+
+::: {.col}
+```{r}
+#| label: mtcars_3
+#| echo: false
+#| fig-height: 4
+#| fig-width: 4.5
+
+mtcars %>%
+  group_by(cyl) %>%
+  summarise(meanMpg = mean(mpg)) %>%
+  ggplot(aes(x = cyl, y = meanMpg)) +
+    geom_bar(stat = 'identity') +
+    labs(
+      x = "Num. Cylinders",
+      y = 'Mean Fuel Economy (mpg)')
+```
+:::
+
+---
+
+{{< inverse >}}
+
+# Extra practice 2
+
+Use the `mpg` data frame to create the following plot
+
+```{r}
+#| label: mtcars_4
+#| echo: false
+#| fig-height: 6
+#| fig-width: 8
+
+mpg %>%
+    mutate(manufacturer = str_to_title(manufacturer)) %>%
+    group_by(manufacturer) %>%
+    summarise(meanHwy = mean(hwy)) %>%
+    arrange(desc(meanHwy)) %>% 
+    ggplot() +
+    geom_col(
+      aes(
+        x = meanHwy, 
+        y = reorder(manufacturer, meanHwy)
+      )
+    ) +
+    labs(
+        x = 'Mean highway fuel economy (mpg)',
+        y = 'Vehicle manufacturer'
+    )
+```
