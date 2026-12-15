@@ -18,3 +18,11 @@
   padding-left: 5em;
   text-indent: -5em;
 }
+
+/* A column whose printed output is very long (e.g. a whole list) can cap the
+   output box so it scrolls inside the slide: ::: {.col .short-output} */
+.reveal .short-output .cell-output pre,
+.reveal .short-output .cell-output pre code {
+  max-height: 320px !important;
+  overflow-y: auto;
+}
