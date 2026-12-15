@@ -2,7 +2,6 @@
 # install.packages('here')
 
 library(tidyverse)
-library(here)
 
 # Spice girls data:
 spicegirls <- tibble(
@@ -34,7 +33,7 @@ bands <- bind_rows(spicegirls, beatles)
 # Practice 1 ------------------------------
 
 # Read in the datas
-pathToData <- here('data', 'wildlife_impacts.csv')
+pathToData <- file.path('data', 'wildlife_impacts.csv')
 df <- read_csv(pathToData)
 
 # Create a new data frame, df_birds, that contains only the variables
@@ -66,7 +65,7 @@ length(unique(dc_birds_known$species))
 
 # Read in the data 
 
-pathToData <- here('data', 'wildlife_impacts.csv')
+pathToData <- file.path('data', 'wildlife_impacts.csv')
 df <- read_csv(pathToData)
 
 # Create a new data frame, dc_dawn, that contains only the observations
@@ -151,7 +150,7 @@ df <- df %>%
 
 # Read in the data 
 
-pathToData <- here('data', 'wildlife_impacts.csv')
+pathToData <- file.path('data', 'wildlife_impacts.csv')
 df <- read_csv(pathToData)
 
 # Create a summary data frame that contains the mean height for each different time of day.
@@ -165,7 +164,7 @@ height_summary
 
 # Save
 
-write_csv(height_summary, here('data', 'height_summary.csv'))
+write_csv(height_summary, file.path('data', 'height_summary.csv'))
 
 # Create a summary data frame that contains the maximum cost_repairs_infl_adj for each year.
 
@@ -178,7 +177,7 @@ cost_summary
 
 # Save
 
-write_csv(cost_summary, here('data', 'cost_summary.csv'))
+write_csv(cost_summary, file.path('data', 'cost_summary.csv'))
 
 # Which month has had the greatest number of reported incidents?
 
@@ -214,5 +213,5 @@ ageSummary <- bands %>%
 
 # Save the result in your "data" folder:
 
-savePath <- here('data', 'ageSummary.csv')
+savePath <- file.path('data', 'ageSummary.csv')
 write_csv(ageSummary, savePath)
