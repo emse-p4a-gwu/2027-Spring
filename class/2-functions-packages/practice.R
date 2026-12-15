@@ -41,7 +41,7 @@ false <- as.logical(as.numeric(TRUE))
 # Practice 3: Packages
 
 # 1. Install the "TurtleGraphics" package.
-# 2. Restart RStudio.
+# 2. Restart R (restart button at the top of the Console).
 # 3. Load the "TurtleGraphics" package.
 # 4. Use the "turtle_init()" function to create a turtle.
 # 5. Use 'help(package = "TurtleGraphics")' to learn about other functions to control your turtle.
