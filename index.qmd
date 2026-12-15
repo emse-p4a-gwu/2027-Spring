@@ -1,4 +1,4 @@
-# EMSE 4571 / 6571<br>Intro to Programming for Analytics<br>Spring 2026
+# EMSE 4571 / 6571<br>Intro to Programming for Analytics<br>Spring 2027
 
 ::: {.grid}
 

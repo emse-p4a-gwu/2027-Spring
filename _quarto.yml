@@ -30,11 +30,11 @@ project:
 website:
   title: EMSE 4571 / 6571
   image: images/logo.png
-  site-url: https://p4a.seas.gwu.edu/2026-Spring/
+  site-url: https://p4a.seas.gwu.edu/2027-Spring/
   favicon: images/favicon.ico
-  repo-url: https://github.com/emse-p4a-gwu/2026-Spring
+  repo-url: https://github.com/emse-p4a-gwu/2027-Spring
   repo-actions: [edit, issue]
-  description: 'Course website for Spring 2026 semester of the EMSE course "Intro. to Programming for Analytics" at GWU'
+  description: 'Course website for Spring 2027 semester of the EMSE course "Intro. to Programming for Analytics" at GWU'
   search: true
   open-graph:
     locale: es_ES
@@ -76,7 +76,7 @@ website:
         href: autograder.html
       - text: Slack
         icon: slack
-        href: https://emse-p4a-s26.slack.com
+        href: https://emse-p4a-s27.slack.com
       - text: "Schedule a call w/Prof. Helveston"
         icon: clock-fill
         href: https://jhelvy.appointlet.com/b/professor-helveston
@@ -94,10 +94,10 @@ website:
             href: mailto:jph@gwu.edu
           - text: Source files
             icon: github
-            href: https://github.com/emse-p4a-gwu/2026-Spring
+            href: https://github.com/emse-p4a-gwu/2027-Spring
   page-footer:
     center:
-      - text: "© 2026 John Paul Helveston {{< fa creative-commons-sa >}} <a href='LICENSE.html'><i class='fab fa-creative-commons'></i><i class='fab fa-creative-commons-by'></i><i class='fab fa-creative-commons-sa'></i></a><br><i class='far fa-calendar-alt'></i> {{< var weekday >}} | <i class='far fa-clock'></i> {{< var time >}} | <a href='{{< var room_url >}}'><i class='fa fa-map-marker-alt'></i> {{< var room >}}</a><br><a href='https://www.jhelvy.com'><i class='fas fa-user'></i> Dr. John Paul Helveston</a> | <a href='mailto:{{< var email >}}'><i class='fas fa-envelope'></i> {{< var email >}}</a> | <a href='{{< var repo >}}'><i class='fab fa-github'></i></a>"
+      - text: "© 2027 John Paul Helveston {{< fa creative-commons-sa >}} <a href='LICENSE.html'><i class='fab fa-creative-commons'></i><i class='fab fa-creative-commons-by'></i><i class='fab fa-creative-commons-sa'></i></a><br><i class='far fa-calendar-alt'></i> {{< var weekday >}} | <i class='far fa-clock'></i> {{< var time >}} | <a href='{{< var room_url >}}'><i class='fa fa-map-marker-alt'></i> {{< var room >}}</a><br><a href='https://www.jhelvy.com'><i class='fas fa-user'></i> Dr. John Paul Helveston</a> | <a href='mailto:{{< var email >}}'><i class='fas fa-envelope'></i> {{< var email >}}</a> | <a href='{{< var repo >}}'><i class='fab fa-github'></i></a>"
 
 format:
   html:

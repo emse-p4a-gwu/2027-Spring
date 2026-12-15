@@ -1,7 +1,7 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-## EMSE 4571: Intro. to Programming for Analytics (Spring 2025) <a href='https://github.com/emse-p4a-gwu/2025-Spring'><img src='images/logo.png' align="right" height="139"/></a>
+## EMSE 4571: Intro. to Programming for Analytics (Spring 2027) <a href='https://github.com/emse-p4a-gwu/2027-Spring'><img src='images/logo.png' align="right" height="139"/></a>
 
 <!-- badges: start -->
 
@@ -30,10 +30,10 @@ course assumes no prior programming experience and is an ideal
 preparation for higher level courses in data analytics.
 
 For more details, please see the [course
-website](https://p4a.seas.gwu.edu/2025-Spring/).
+website](https://p4a.seas.gwu.edu/2027-Spring/).
 
 ### Acknowledgments
 
 This course was inspired by many other courses / resources that cover
 similar material - see the course [about
-page](https://p4a.seas.gwu.edu/2025-Spring/about.html) for more details.
+page](https://p4a.seas.gwu.edu/2027-Spring/about.html) for more details.
