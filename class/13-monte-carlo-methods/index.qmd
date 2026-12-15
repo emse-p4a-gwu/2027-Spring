@@ -38,7 +38,7 @@ agenda_items <- c(
 # Monte Carlo, Monaco
 
 ::: {.col}
-::: {.circleborder}
+::: {.circle}
 ```{r}
 #| echo: false
 #| out-width: "100%"
