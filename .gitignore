@@ -1,6 +1,12 @@
-.DS_Store
+/.quarto/
 .Rproj.user
 .Rhistory
 .RData
 .Ruserdata
+.DS_Store
 .env
+_site
+site_libs
+.positai
+
+**/*.quarto_ipynb
