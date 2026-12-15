@@ -1,0 +1,952 @@
+---
+title: "Creating Functions"
+subtitle: "EMSE 4571 / 6571: Intro to Programming for Analytics"
+author: "John Paul Helveston"
+institute: "The George Washington University | EMSE"
+week: 3
+displaydate: January 28, 2027
+format:
+  lexis-revealjs:
+    code-block-height: "800px"
+    link-external-newwindow: true
+    css: ../p4a.css
+mouse-wheel: true
+progress: false
+execute:
+  echo: true
+  warning: false
+  message: false
+  freeze: false
+---
+
+{{< include ../setup.qmd >}}
+
+```{r}
+#| include: false
+
+agenda_items <- c(
+  "Function syntax",
+  "Local vs global variables",
+  "BREAK",
+  "Top-down design",
+  "Coding style"
+)
+```
+
+---
+
+{{< inverse >}}
+
+# Quiz 2
+
+```{r}
+#| echo: false
+
+countdown(
+  minutes      = 10,
+  warn_when    = 30,
+  update_every = 1,
+  top          = 0,
+  right        = 0,
+  font_size    = '3em'
+)
+```
+
+::: {.col}
+## Write your name on the quiz!
+
+## Rules:
+
+- Work alone; no outside help of any kind is allowed.
+- No calculators, no notes, no books, no computers, no phones.
+:::
+
+::: {.col}
+<br>
+<center>
+<img src="https://github.com/emse-p4a-gwu/2022-Spring/raw/main/images/quiz_doge.png" width="600">
+</center>
+:::
+
+---
+
+```{r}
+#| echo: false
+#| results: asis
+
+agenda(0)
+```
+
+---
+
+```{r}
+#| echo: false
+#| results: asis
+
+agenda(1)
+```
+
+---
+
+# Basic function syntax
+
+::: {.font90}
+```{r}
+#| eval: false
+
+name <- function(arguments) {
+    # Do stuff here
+    return(something)
+}
+```
+:::
+
+---
+
+# Basic function syntax
+
+In English:
+
+> "`name()` is a `function` of `arguments` that does..."
+
+In Code: 
+
+::: {.font90}
+```{r}
+#| eval: false
+
+name <- function(arguments) {}
+
+```
+:::
+
+---
+
+# Basic function syntax
+
+> "`squareRoot()` is a `function` of `n` that...returns the square root of `n`"
+
+::: {.font90}
+```{r}
+squareRoot <- function(n) {
+    return(n^0.5)
+}
+```
+:::
+
+. . .
+
+::: {.font90}
+```{r}
+squareRoot(64)
+```
+:::
+
+---
+
+# `return()` and `cat()` statements
+
+. . .
+
+::: {.col .font90}
+```{r}
+isPositive <- function(n) {
+    return(n > 0)
+}
+```
+:::
+
+::: {.col .fragment .font90}
+```{r}
+isPositive <- function(n) {
+    cat(n > 0)
+}
+```
+:::
+
+---
+
+# `return()` and `cat()` statements
+
+::: {.col .font90}
+```{r}
+isPositive <- function(n) {
+    return(n > 0)
+}
+```
+
+`return()` _returns_ back a value
+
+```{r}
+#| eval: false
+
+test <- isPositive(7)
+test
+```
+```
+TRUE
+```
+:::
+
+::: {.col .font90}
+```{r}
+isPositive <- function(n) {
+    cat(n > 0)
+}
+```
+:::
+
+---
+
+# `return()` and `cat()` statements
+
+::: {.col .font90}
+```{r}
+isPositive <- function(n) {
+    return(n > 0)
+}
+```
+
+`return()` _returns_ back a value
+
+```{r}
+#| eval: false
+
+test <- isPositive(7)
+test
+```
+
+```
+TRUE
+```
+:::
+
+::: {.col .font90}
+```{r}
+isPositive <- function(n) {
+    cat(n > 0)
+}
+```
+
+`cat()` _prints_ a value to the console
+
+```{r}
+#| eval: false
+
+test <- isPositive(7)
+```
+
+```
+TRUE
+```
+
+```{r}
+#| eval: false
+
+test
+```
+
+```
+NULL
+```
+:::
+
+---
+
+## `cat()` is short for "concatenating"
+
+. . .
+
+```{r}
+print_x <- function(x) {
+    cat("The value of x is", x)
+}
+```
+
+. . .
+
+```{r}
+print_x(7)
+```
+
+. . .
+
+```{r}
+print_x_squared <- function(x) {
+    cat("The value of x is", x, "and the value of x^2 is", x^2)
+}
+```
+
+. . .
+
+```{r}
+print_x_squared(7)
+```
+
+---
+
+## `cat()` adds a space between values by default
+
+. . .
+
+```{r}
+print_x <- function(x) {
+    cat("The value of x is", x)
+}
+```
+
+. . .
+
+```{r}
+print_x(7)
+```
+
+. . .
+
+Modify separator with the `sep` argument:
+
+```{r}
+print_x <- function(x) {
+    cat("The value of x is", x, sep = ": ")
+}
+```
+
+. . .
+
+```{r}
+print_x(7)
+```
+
+---
+
+{{< inverse >}}
+
+```{r}
+#| echo: false
+
+countdown(
+  minutes      = 5,
+  warn_when    = 30,
+  update_every = 15,
+  top          = 0,
+  right        = 0,
+  font_size    = '2em'
+)
+```
+
+# Your turn: Code tracing practice
+
+::: {.col .font80}
+```{r}
+f1 <- function(x) {
+    return(x^3)
+}
+
+f2 <- function(x) {
+    cat(x^3)
+}
+
+f3 <- function(x) {
+    cat(x^3)
+    return(x^4)
+}
+
+f4 <- function(x) {
+    return(x^3)
+    cat(x^4)
+}
+```
+:::
+
+::: {.col .font80}
+Considering the functions on the left, what will these lines of code produce?
+
+Write your answer down first, _then_ run the code to check.
+
+```{r}
+#| eval: false
+
+f1(2)
+f2(2)
+f3(2)
+f4(2)
+```
+:::
+
+---
+
+```{r}
+#| echo: false
+#| results: asis
+
+agenda(2)
+```
+
+---
+
+# Local objects
+
+### All objects inside function are **"local"** - they don't exist in the _global_ environment
+
+. . .
+
+::: {.col .font90}
+### Example:
+```{r}
+#| code-line-numbers: "2"
+
+squareOfX <- function(x) {
+  y <- x^2     # y here is "local"
+  return(y)
+}
+```
+:::
+
+::: {.col .fragment}
+```{r}
+squareOfX(3)
+```
+
+If you try to call `y`, you'll get an error:
+
+```{r}
+#| eval: false
+
+y
+```
+
+```
+Error: object 'y' not found
+```
+:::
+
+---
+
+# Global objects
+
+### **Global** objects exist in the main environment.
+
+. . .
+
+### **NEVER, NEVER, NEVER** call global objects inside functions.
+
+. . .
+
+::: {.col}
+```{r}
+#| code-line-numbers: "3"
+
+print_x <- function(x) {
+    cat(x)
+    cat(n)  # n is global!
+}
+
+n <- 7 # Define n in the *global* environment
+
+print_x(5)
+```
+:::
+
+::: {.col .fragment}
+```{r}
+n <- 6
+
+print_x(5)
+```
+
+**Function behavior shouldn't change with the same arguments!**
+:::
+
+---
+
+# Global objects
+
+### All objects inside functions should be **arguments** to that function
+
+. . .
+
+::: {.col}
+```{r}
+#| error: true
+#| code-line-numbers: "3"
+
+print_x <- function(x, n = NULL) {
+    cat(x)
+    cat(n)  # n is local!
+}
+
+n <- 7 # Define n in the *global* environment
+
+print_x(5)
+```
+:::
+
+::: {.col .fragment}
+```{r}
+n <- 6
+
+print_x(5)
+```
+
+Use `n` as argument:
+
+```{r}
+print_x(5, n)
+```
+:::
+
+---
+
+{{< inverse >}}
+
+```{r}
+#| echo: false
+
+countdown(
+  minutes      = 8,
+  warn_when    = 30,
+  top          = 0,
+  right        = 0,
+  font_size    = '2em'
+)
+```
+
+# Your turn: Code tracing practice
+
+::: {.col .font70}
+```{r}
+f1 <- function(x) {
+    cat(x^3)
+    cat(y, x, sep="")
+}
+
+f2 <- function(x, y = 7) {
+    cat(x^3, y)
+}
+
+f3 <- function(x, y) {
+    cat(x^3)
+    cat(y)
+}
+
+f4 <- function(x) {
+    return(x^3)
+    cat(x^4)
+}
+```
+:::
+
+::: {.col .font70}
+Considering the functions on the left, what will these lines of code produce?
+
+Write your answer down first, _then_ run the code to check.
+
+```{r}
+#| eval: false
+
+x <- 7
+y <- NULL
+
+f1(2)
+f2(2)
+f3(2)
+f4(2)
+```
+:::
+
+---
+
+{{< inverse >}}
+{{< center >}}
+
+# [Intermission]{.fancy}
+
+```{r}
+#| echo: false
+
+countdown(
+  minutes      = 5,
+  warn_when    = 30,
+  update_every = 1,
+  left         = 0,
+  right        = 0,
+  top          = 1,
+  bottom       = 0,
+  margin       = "5%",
+  font_size    = "8em"
+)
+```
+
+---
+
+```{r}
+#| echo: false
+#| results: asis
+
+agenda(3)
+```
+
+---
+
+# "Top Down" design
+
+. . .
+
+## 1. Break the problem into pieces
+
+. . .
+
+## 2. Solve the "highest level" problem first
+
+. . .
+
+## 3. Then solve the smaller pieces
+
+---
+
+::: {.col width="40%"}
+**Example**: Given values `a` and `b`, find the value `c` such that the triangle formed by lines of length `a`, `b`, and `c` is a right triangle (in short, find the hypotenuse)
+
+<br>
+<img src="images/right-triangle-hypotenuse.png" width=100%>
+<br>
+:::
+
+---
+
+::: {.col width="40%"}
+**Example**: Given values `a` and `b`, find the value `c` such that the triangle formed by lines of length `a`, `b`, and `c` is a right triangle (in short, find the hypotenuse)
+
+<br>
+<img src="images/right-triangle-hypotenuse.png" width=100%>
+:::
+
+::: {.col width="55%"}
+### Hypotenuse: $c = \sqrt{a^2 + b^2}$
+### Break the problem into two pieces:
+### $c = \sqrt{x}$
+### $x = a^2 + b^2$
+:::
+
+---
+
+::: {.col width="40%"}
+**Example**: Given values `a` and `b`, find the value `c` such that the triangle formed by lines of length `a`, `b`, and `c` is a right triangle (in short, find the hypotenuse)
+
+<br>
+<img src="images/right-triangle-hypotenuse.png" width=100%>
+:::
+
+::: {.col width="55%"}
+### Hypotenuse: $c = \sqrt{a^2 + b^2}$
+### Break the problem into two pieces:
+### $c = \sqrt{x}$
+
+```{r}
+hypotenuse <- function(a, b) {
+    return(sqrt(sumOfSquares(a, b)))
+}
+```
+
+### $x = a^b + b^2$
+
+```{r}
+sumOfSquares <- function(a, b) {
+    return(a^2 + b^2)
+}
+```
+:::
+
+---
+
+{{< inverse >}}
+
+```{r}
+#| echo: false
+
+countdown(
+  minutes   = 10,
+  warn_when = 30,
+  top       = 0,
+  right     = 0,
+  font_size = '2em'
+)
+```
+
+# Your turn
+
+Create a function, `isRightTriangle(a, b, c)` that returns `TRUE` if the triangle formed by the lines of length `a`, `b`, and `c` is a right triangle and `FALSE` otherwise. 
+
+Use the `hypotenuse(a, b)` function below in your solution. 
+
+::: {.col .font80 width="50%"}
+```{r}
+hypotenuse <- function(a, b) {
+    return(sqrt(sumOfSquares(a, b)))
+}
+```
+
+```{r}
+sumOfSquares <- function(a, b) {
+    return(a^2 + b^2)
+}
+```
+:::
+
+```{r}
+#| echo: false
+
+isRightTriangle <- function(a, b, c) {
+    test1 <- (c == hypotenuse(a, b))
+    test2 <- (b == hypotenuse(a, c))
+    test3 <- (a == hypotenuse(b, c))
+    return(test1 | test2 | test3)
+}
+```
+
+---
+
+```{r}
+#| echo: false
+#| results: asis
+
+agenda(4)
+```
+
+---
+
+# Style matters!
+
+. . .
+
+## Which is easier to understand?
+
+::: {.col .font80 width="60%"}
+V1:
+
+```{r}
+sumofsquares<-function(a,b)return(a^2 + b^2)
+```
+
+V2:
+
+```{r}
+sum_of_squares <- function(a, b) {
+    return(a^2 + b^2)
+}
+```
+:::
+
+---
+
+# Style matters!
+
+## Which is easier to understand?
+
+::: {.col .font80 width="60%"}
+V1:
+
+```{r}
+sumofsquares<-function(a,b)return(a^2 + b^2)
+```
+
+V2: <- **This one is _much_ better!**
+
+```{r}
+sum_of_squares <- function(a, b) {
+    return(a^2 + b^2)
+}
+```
+:::
+
+---
+
+# Use the "Advanced R" style guide:
+
+## http://adv-r.had.co.nz/Style.html
+
+<br>
+
+. . .
+
+## Other good style tips on [this blog post](https://www.r-bloggers.com/%F0%9F%96%8A-r-coding-style-guide/)
+
+---
+
+# Style guide: **Objects**
+
+::: {.col}
+<img src="images/assignment.jpg" width="880px">
+:::
+
+::: {.col .fragment}
+- Use ` <- ` for assignment, not ` = `
+- Put spacing around operators<br>(e.g. `x <- 1`, not `x<-1`)
+- Use [meaningful variable names](https://p4a.jhelvy.com/getting-started.html#use-meaningful-variable-names)
+- This applies to file names too<br>(e.g. "`hw1.R`" vs. "`untitled.R`")
+:::
+
+---
+
+# Style guide: **Functions**
+
+Generally, function names should be **verbs** because they **do things**:
+
+```{r}
+#| eval: false
+
+add()      # Good
+addition() # Bad
+```
+
+. . .
+
+Avoid using the "`.`" symbol:
+
+```{r}
+#| eval: false
+
+get_hypotenuse()  # Good
+get.hypotenuse()  # Bad
+```
+
+. . .
+
+Use curly braces, with indented code inside:
+
+```{r}
+#| eval: false
+
+sum_of_squares <- function(a, b) {
+    return(a^2 + b^2)
+}
+```
+
+---
+
+{{< center >}}
+
+Tools -> Global options
+
+::: {.col}
+**Indent by 4 spaces**
+
+<center>
+<img src="images/indent.png" width="970px">
+</center>
+:::
+
+::: {.col}
+**Set line length to 80**
+
+<center>
+<img src="images/length.png" width="970px">
+</center>
+:::
+
+---
+
+{{< inverse >}}
+
+```{r}
+#| echo: false
+
+countdown(
+  minutes      = 15,
+  warn_when    = 30,
+  top          = 0,
+  right        = 0,
+  font_size    = '2em'
+)
+```
+
+# Your turn
+
+::: {.col}
+`onesDigit(x)`: Write a function that takes an integer and returns its ones digit.
+
+Tests:
+- onesDigit(123) == 3
+- onesDigit(7890) == 0
+- onesDigit(6) == 6
+- onesDigit(-54) == 4
+:::
+
+::: {.col}
+`tensDigit(x)`: Write a function that takes an integer and returns its tens digit.
+
+Tests:
+- tensDigit(456) == 5
+- tensDigit(23) == 2
+- tensDigit(1) == 0
+- tensDigit(-7890) == 9
+:::
+
+---
+
+{{< inverse >}}
+
+### Hint #1:
+
+You may want to use `onesDigit(x)` as a helper function for `tensDigit(x)`
+
+### Hint #2:
+
+::: {.col}
+The mod operator (`%%`) "chops" a number and returns everything to the _right_
+
+```{r}
+123456 %% 1
+123456 %% 10
+```
+:::
+
+::: {.col}
+The integer divide operator (`%/%`) "chops" a number and returns everything to the _left_
+
+```{r}
+123456 %/% 1
+123456 %/% 10
+```
+:::
+
+---
+
+{{< inverse >}}
+
+```{r}
+#| echo: false
+
+countdown(
+  minutes      = 15,
+  warn_when    = 30,
+  top          = 0,
+  right        = 0,
+  font_size    = '2em'
+)
+```
+
+# Your turn
+
+::: {.col}
+`eggCartons(eggs)`: Write a function that takes a non-negative number of eggs and returns the number of egg cartons required to hold that many eggs. Each egg carton holds one dozen eggs, and you cannot buy fractional egg cartons.
+
+- eggCartons(0) == 0
+- eggCartons(1) == 1
+- eggCartons(12) == 1
+- eggCartons(25) == 3
+:::
+
+::: {.col}
+`militaryTimeToStandardTime(n)`: Write a function that takes an integer between 0 and 23 (representing the hour in [military time](http://militarytimechart.com/)), and returns the same hour in standard time.
+
+- militaryTimeToStandardTime(0) == 12
+- militaryTimeToStandardTime(3) == 3
+- militaryTimeToStandardTime(12) == 12
+- militaryTimeToStandardTime(13) == 1
+- militaryTimeToStandardTime(23) == 11
+:::
+
+---
+
+# Preview [HW 3](https://p4a.seas.gwu.edu/2027-Spring/hw/3-creating-functions.html)
