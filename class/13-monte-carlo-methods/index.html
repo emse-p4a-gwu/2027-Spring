@@ -956,7 +956,7 @@ Week 13: <span class="fancy">Monte Carlo Methods</span>
 <span id="cb1-3"><a href=""></a>tosses <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="at">x =</span> coin, <span class="at">size =</span> N, <span class="at">replace =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb1-4"><a href=""></a><span class="fu">head</span>(tosses) <span class="co"># Preview first few tosses</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>#&gt; [1] "tails" "tails" "heads" "heads" "tails" "tails"</code></pre>
+<pre><code>#&gt; [1] "tails" "heads" "tails" "heads" "heads" "tails"</code></pre>
 </div>
 </div>
 </div>
@@ -965,7 +965,7 @@ Week 13: <span class="fancy">Monte Carlo Methods</span>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href=""></a><span class="fu">sum</span>(tosses <span class="sc">==</span> <span class="st">"heads"</span>) <span class="sc">/</span> N</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>#&gt; [1] 0.5098</code></pre>
+<pre><code>#&gt; [1] 0.4949</code></pre>
 </div>
 </div>
 </div>
@@ -983,7 +983,7 @@ Week 13: <span class="fancy">Monte Carlo Methods</span>
 <span id="cb5-3"><a href=""></a>tosses <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="at">x =</span> coin, <span class="at">size =</span> N, <span class="at">replace =</span> <span class="cn">TRUE</span>, <span class="at">prob =</span> <span class="fu">c</span>(<span class="fl">0.4</span>, <span class="fl">0.6</span>))</span>
 <span id="cb5-4"><a href=""></a><span class="fu">head</span>(tosses) <span class="co"># Preview first few tosses</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>#&gt; [1] "tails" "tails" "tails" "tails" "heads" "tails"</code></pre>
+<pre><code>#&gt; [1] "tails" "heads" "tails" "heads" "tails" "tails"</code></pre>
 </div>
 </div>
 </div>
@@ -992,7 +992,7 @@ Week 13: <span class="fancy">Monte Carlo Methods</span>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href=""></a><span class="fu">sum</span>(tosses <span class="sc">==</span> <span class="st">"heads"</span>) <span class="sc">/</span> N</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>#&gt; [1] 0.3926</code></pre>
+<pre><code>#&gt; [1] 0.3962</code></pre>
 </div>
 </div>
 </div>
@@ -1022,12 +1022,12 @@ Week 13: <span class="fancy">Monte Carlo Methods</span>
 <pre><code>#&gt; # A tibble: 6 x 3
 #&gt;   roll1 roll2 roll3
 #&gt;   &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;
-#&gt; 1     2     5     3
-#&gt; 2     2     3     3
-#&gt; 3     3     5     6
-#&gt; 4     6     2     5
-#&gt; 5     1     6     3
-#&gt; 6     2     3     3</code></pre>
+#&gt; 1     5     6     4
+#&gt; 2     4     4     6
+#&gt; 3     4     5     3
+#&gt; 4     4     6     4
+#&gt; 5     2     1     6
+#&gt; 6     4     5     1</code></pre>
 </div>
 </div>
 </div>
@@ -1044,7 +1044,7 @@ Week 13: <span class="fancy">Monte Carlo Methods</span>
 <span id="cb12-3"><a href=""></a></span>
 <span id="cb12-4"><a href=""></a><span class="fu">nrow</span>(successes) <span class="sc">/</span> N</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>#&gt; [1] 0.0043</code></pre>
+<pre><code>#&gt; [1] 0.0049</code></pre>
 </div>
 </div>
 <div class="fragment">
@@ -1063,7 +1063,7 @@ Week 13: <span class="fancy">Monte Carlo Methods</span>
 <h1 class="lexis-slide-title"></h1>
 <div class="cell">
 <div class="cell-output-display">
-<countdown-timer class="countdown" id="timer_208cef24" minutes="15" seconds="0" warn-when="30" update-every="15" blink-colon="true" tabindex="0" style="top:0;right:0;--countdown-font-size:2em;"></countdown-timer>
+<countdown-timer class="countdown" id="timer_145b42b0" minutes="15" seconds="0" warn-when="30" update-every="15" blink-colon="true" tabindex="0" style="top:0;right:0;--countdown-font-size:2em;"></countdown-timer>
 </div>
 </div>
 <h2 id="your-turn-coins-dice">Your Turn: Coins &amp; Dice</h2>
@@ -1115,7 +1115,7 @@ Week 13: <span class="fancy">Monte Carlo Methods</span>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18" data-code-line-numbers="1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href=""></a>draw <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="at">x =</span> deck, <span class="at">size =</span> <span class="dv">3</span>, <span class="at">replace =</span> <span class="cn">FALSE</span>)</span>
 <span id="cb18-2"><a href=""></a>draw</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>#&gt; [1] 10 10  6</code></pre>
+<pre><code>#&gt; [1] 9 3 3</code></pre>
 </div>
 </div>
 </div>
@@ -1156,7 +1156,7 @@ Week 13: <span class="fancy">Monte Carlo Methods</span>
 <span id="cb22-9"><a href=""></a></span>
 <span id="cb22-10"><a href=""></a><span class="fu">three_card_sum</span>(deck)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>#&gt; [1] 27</code></pre>
+<pre><code>#&gt; [1] 29</code></pre>
 </div>
 </div>
 </div>
@@ -1174,7 +1174,7 @@ Week 13: <span class="fancy">Monte Carlo Methods</span>
 <span id="cb24-9"><a href=""></a></span>
 <span id="cb24-10"><a href=""></a>count <span class="sc">/</span> N <span class="co"># Compute the probability</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>#&gt; [1] 0.0387</code></pre>
+<pre><code>#&gt; [1] 0.0398</code></pre>
 </div>
 </div>
 </div>
@@ -1201,7 +1201,7 @@ Week 13: <span class="fancy">Monte Carlo Methods</span>
 <span id="cb26-10"><a href=""></a></span>
 <span id="cb26-11"><a href=""></a>count <span class="sc">/</span> N <span class="co"># Compute the probability</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>#&gt; [1] 0.0375</code></pre>
+<pre><code>#&gt; [1] 0.0339</code></pre>
 </div>
 </div>
 </section>
@@ -1212,7 +1212,7 @@ Week 13: <span class="fancy">Monte Carlo Methods</span>
 <div class="font95 autofit">
 <div class="cell">
 <div class="cell-output-display">
-<countdown-timer class="countdown" id="timer_08591a46" minutes="15" seconds="0" warn-when="30" update-every="15" blink-colon="true" tabindex="0" style="top:0;right:0;--countdown-font-size:2em;"></countdown-timer>
+<countdown-timer class="countdown" id="timer_5f0eabf6" minutes="15" seconds="0" warn-when="30" update-every="15" blink-colon="true" tabindex="0" style="top:0;right:0;--countdown-font-size:2em;"></countdown-timer>
 </div>
 </div>
 <div id="your-turn-cards" class="h2">
@@ -1257,7 +1257,7 @@ Your Turn: Cards
 <h1><span class="fancy">Intermission</span></h1>
 <div class="cell">
 <div class="cell-output-display">
-<countdown-timer class="countdown" id="timer_542cde2c" minutes="5" seconds="0" warn-when="30" update-every="1" tabindex="0" style="top:1;right:0;bottom:0;left:0;--countdown-margin:5%;--countdown-font-size:8em;"></countdown-timer>
+<countdown-timer class="countdown" id="timer_6cf60906" minutes="5" seconds="0" warn-when="30" update-every="1" tabindex="0" style="top:1;right:0;bottom:0;left:0;--countdown-margin:5%;--countdown-font-size:8em;"></countdown-timer>
 </div>
 </div>
 </section>
@@ -1299,7 +1299,7 @@ Your Turn: Cards
 <span id="cb29-6"><a href=""></a></span>
 <span id="cb29-7"><a href=""></a>sample_discrete</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>#&gt; [1] "heads" "heads" "tails" "tails" "tails"</code></pre>
+<pre><code>#&gt; [1] "tails" "tails" "tails" "tails" "heads"</code></pre>
 </div>
 </div>
 </div>
@@ -1317,7 +1317,7 @@ Your Turn: Cards
 <span id="cb31-6"><a href=""></a></span>
 <span id="cb31-7"><a href=""></a>sample_continuous</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>#&gt; [1] 0.287972772 0.172845043 0.992830979 0.006550284 0.529911246</code></pre>
+<pre><code>#&gt; [1] 0.39390251 0.37109294 0.42148183 0.05851128 0.35949269</code></pre>
 </div>
 </div>
 </div>
@@ -1433,12 +1433,12 @@ Your Turn: Cards
 <pre><code>#&gt; # A tibble: 6 x 3
 #&gt;       x     y belowCurve
 #&gt;   &lt;dbl&gt; &lt;dbl&gt; &lt;lgl&gt;     
-#&gt; 1  7.78 58.0  TRUE      
-#&gt; 2  6.91 20.3  TRUE      
-#&gt; 3  6.18  7.17 TRUE      
-#&gt; 4  7.43 19.1  TRUE      
-#&gt; 5  4.15 36.7  FALSE     
-#&gt; 6  7.59  9.15 TRUE</code></pre>
+#&gt; 1  7.16 18.7  TRUE      
+#&gt; 2  6.86 35.6  TRUE      
+#&gt; 3  5.97 43.3  FALSE     
+#&gt; 4  5.58  2.58 TRUE      
+#&gt; 5  7.07 52.0  FALSE     
+#&gt; 6  6.72 44.5  TRUE</code></pre>
 </div>
 </div>
 </div>
@@ -1476,14 +1476,14 @@ Your Turn: Cards
 <span id="cb37-7"><a href=""></a>points_ratio <span class="ot">&lt;-</span> <span class="fu">sum</span>(points<span class="sc">$</span>belowCurve) <span class="sc">/</span> N</span>
 <span id="cb37-8"><a href=""></a>points_ratio</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>#&gt; [1] 0.58322</code></pre>
+<pre><code>#&gt; [1] 0.58345</code></pre>
 </div>
 </div>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39" data-code-line-numbers="1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href=""></a>area_under_curve <span class="ot">&lt;-</span> area_rectangle <span class="sc">*</span> points_ratio</span>
 <span id="cb39-2"><a href=""></a>area_under_curve</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>#&gt; [1] 149.3043</code></pre>
+<pre><code>#&gt; [1] 149.3632</code></pre>
 </div>
 </div>
 </div>
@@ -1507,7 +1507,7 @@ Your Turn: Cards
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href=""></a>area_under_curve</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>#&gt; [1] 149.3043</code></pre>
+<pre><code>#&gt; [1] 149.3632</code></pre>
 </div>
 </div>
 <div class="fragment">
@@ -1520,7 +1520,7 @@ Your Turn: Cards
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href=""></a>true_area <span class="ot">&lt;-</span> ((<span class="dv">8</span><span class="sc">^</span><span class="dv">3</span> <span class="sc">/</span> <span class="dv">3</span>) <span class="sc">-</span> (<span class="dv">4</span><span class="sc">^</span><span class="dv">3</span> <span class="sc">/</span> <span class="dv">3</span>))</span>
 <span id="cb43-2"><a href=""></a><span class="dv">100</span><span class="sc">*</span>((area_under_curve <span class="sc">-</span> true_area) <span class="sc">/</span> true_area)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>#&gt; [1] -0.01942857</code></pre>
+<pre><code>#&gt; [1] 0.02</code></pre>
 </div>
 </div>
 </div>
@@ -1607,7 +1607,7 @@ Your Turn: Cards
 <h1 class="lexis-slide-title"></h1>
 <div class="cell">
 <div class="cell-output-display">
-<countdown-timer class="countdown" id="timer_42bb1227" minutes="15" seconds="0" warn-when="30" update-every="15" blink-colon="true" tabindex="0" style="top:0;right:0;--countdown-font-size:2em;"></countdown-timer>
+<countdown-timer class="countdown" id="timer_42ee968a" minutes="15" seconds="0" warn-when="30" update-every="15" blink-colon="true" tabindex="0" style="top:0;right:0;--countdown-font-size:2em;"></countdown-timer>
 </div>
 </div>
 <h2 id="your-turn-estimate-pi">Your Turn: Estimate <span class="math inline">\(\pi\)</span></h2>
@@ -1657,7 +1657,7 @@ Your Turn: Cards
 <h1 class="lexis-slide-title"></h1>
 <div class="cell">
 <div class="cell-output-display">
-<countdown-timer class="countdown" id="timer_150c1c73" minutes="15" seconds="0" warn-when="30" update-every="15" blink-colon="true" tabindex="0" style="top:0;right:0;--countdown-font-size:2em;"></countdown-timer>
+<countdown-timer class="countdown" id="timer_67c4b2fa" minutes="15" seconds="0" warn-when="30" update-every="15" blink-colon="true" tabindex="0" style="top:0;right:0;--countdown-font-size:2em;"></countdown-timer>
 </div>
 </div>
 <h2 id="your-turn-monte-hall-problem">Your Turn: Monte Hall Problem</h2>
@@ -1706,7 +1706,7 @@ Your Turn: Cards
 <h3 id="please-fill-the-gw-course-feedback-see-slack-announcement">1) Please fill the <a href="https://gwu.smartevals.com/">GW course feedback</a> (see slack announcement)</h3>
 </div>
 <div class="fragment">
-<h3 id="final-is-thursday-may-07-300pm-500pm-same-room">2) Final is <a href="https://my.gwu.edu/mod/exam_schedules/?x=E">Thursday, May 07, 3:00pm-5:00pm, same room</a></h3>
+<h3 id="final-is-thursday-may-06-300pm-500pm-same-room">2) Final is <a href="https://my.gwu.edu/mod/exam_schedules/?x=E">Thursday, May 06, 3:00pm-5:00pm, same room</a></h3>
 </div>
 
 </section>

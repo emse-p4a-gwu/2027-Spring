@@ -972,4 +972,4 @@ In this simulation, the prize is always behind door #1:
 
 . . .
 
-### 2) Final is [Thursday, May 07, 3:00pm-5:00pm, same room](https://my.gwu.edu/mod/exam_schedules/?x=E)
+### 2) Final is [Thursday, May 06, 3:00pm-5:00pm, same room](https://my.gwu.edu/mod/exam_schedules/?x=E)
