@@ -1,1106 +1,2609 @@
 <!DOCTYPE html>
-<html lang="" xml:lang="">
-  <head>
-    <title>Monte Carlo Methods</title>
-    <meta charset="utf-8" />
-    <meta name="author" content="John Paul Helveston" />
-    <meta name="date" content="2026-04-23" />
-    <script src="libs/header-attrs/header-attrs.js"></script>
-    <link href="libs/remark-css/default.css" rel="stylesheet" />
-    <link href="libs/tile-view/tile-view.css" rel="stylesheet" />
-    <script src="libs/tile-view/tile-view.js"></script>
-    <link href="libs/panelset/panelset.css" rel="stylesheet" />
-    <script src="libs/panelset/panelset.js"></script>
-    <script src="libs/clipboard/clipboard.min.js"></script>
-    <link href="libs/shareon/shareon.min.css" rel="stylesheet" />
-    <script src="libs/shareon/shareon.min.js"></script>
-    <link href="libs/xaringanExtra-shareagain/shareagain.css" rel="stylesheet" />
-    <script src="libs/xaringanExtra-shareagain/shareagain.js"></script>
-    <link href="libs/xaringanExtra-extra-styles/xaringanExtra-extra-styles.css" rel="stylesheet" />
-    <meta name="description" content="EMSE 4571 / 6571: Intro to Programming for Analytics"/>
-    <meta name="generator" content="xaringan and remark.js"/>
-    <meta name="github-repo" content="emse-p4a-gwu/2026-Spring"/>
-    <meta name="twitter:title" content="Monte Carlo Methods"/>
-    <meta name="twitter:description" content="EMSE 4571 / 6571: Intro to Programming for Analytics"/>
-    <meta name="twitter:url" content="https://p4a.seas.gwu.edu/2026-Spring/"/>
-    <meta name="twitter:card" content="summary_large_image"/>
-    <meta name="twitter:creator" content="@johnhelveston"/>
-    <meta name="twitter:site" content="@johnhelveston"/>
-    <meta property="og:title" content="Monte Carlo Methods"/>
-    <meta property="og:description" content="EMSE 4571 / 6571: Intro to Programming for Analytics"/>
-    <meta property="og:url" content="https://p4a.seas.gwu.edu/2026-Spring/"/>
-    <meta property="og:type" content="website"/>
-    <meta property="og:locale" content="en_US"/>
-    <meta property="article:author" content="John Paul Helveston"/>
-    <link href="libs/countdown/countdown.css" rel="stylesheet" />
-    <script src="libs/countdown/countdown.js"></script>
-    <link rel="stylesheet" href="css/lexis.css" type="text/css" />
-    <link rel="stylesheet" href="css/lexis-fonts.css" type="text/css" />
-  </head>
-  <body>
-    <textarea id="source">
-
-
-
-
-
-class: middle, inverse
-
-.leftcol30[
-
-&lt;center&gt;
-&lt;img src="https://github.com/emse-p4a-gwu/emse-p4a-gwu.github.io/blob/master/images/logo.png?raw=true" width=250&gt;
-&lt;/center&gt;
-
-]
-
-.rightcol70[
-
-# Week 13: .fancy[Monte Carlo Methods]
-
-### <svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:white;overflow:visible;position:relative;"><path d="M243.4 2.6l-224 96c-14 6-21.8 21-18.7 35.8S16.8 160 32 160v8c0 13.3 10.7 24 24 24H456c13.3 0 24-10.7 24-24v-8c15.2 0 28.3-10.7 31.3-25.6s-4.8-29.9-18.7-35.8l-224-96c-8-3.4-17.2-3.4-25.2 0zM128 224H64V420.3c-.6 .3-1.2 .7-1.8 1.1l-48 32c-11.7 7.8-17 22.4-12.9 35.9S17.9 512 32 512H480c14.1 0 26.5-9.2 30.6-22.7s-1.1-28.1-12.9-35.9l-48-32c-.6-.4-1.2-.7-1.8-1.1V224H384V416H344V224H280V416H232V224H168V416H128V224zM256 64a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></svg> EMSE 4571 / 6571: Intro to Programming for Analytics
-### <svg aria-hidden="true" role="img" viewBox="0 0 448 512" style="height:1em;width:0.88em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:white;overflow:visible;position:relative;"><path d="M304 128a80 80 0 1 0 -160 0 80 80 0 1 0 160 0zM96 128a128 128 0 1 1 256 0A128 128 0 1 1 96 128zM49.3 464H398.7c-8.9-63.3-63.3-112-129-112H178.3c-65.7 0-120.1 48.7-129 112zM0 482.3C0 383.8 79.8 304 178.3 304h91.4C368.2 304 448 383.8 448 482.3c0 16.4-13.3 29.7-29.7 29.7H29.7C13.3 512 0 498.7 0 482.3z"/></svg> John Paul Helveston
-### <svg aria-hidden="true" role="img" viewBox="0 0 448 512" style="height:1em;width:0.88em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:white;overflow:visible;position:relative;"><path d="M152 24c0-13.3-10.7-24-24-24s-24 10.7-24 24V64H64C28.7 64 0 92.7 0 128v16 48V448c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V192 144 128c0-35.3-28.7-64-64-64H344V24c0-13.3-10.7-24-24-24s-24 10.7-24 24V64H152V24zM48 192H400V448c0 8.8-7.2 16-16 16H64c-8.8 0-16-7.2-16-16V192z"/></svg> April 23, 2026
-
-]
-
----
-
-class: center
-
-# Monte Carlo, Monaco
-
-.leftcol[.circleborder[
-
-&lt;img src="images/monaco_big.png" width="100%" style="display: block; margin: auto;" /&gt;
-
-]]
-
-.rightcol[.blackborder[
-
-&lt;img src="images/monaco_zoom.png" width="80%" style="display: block; margin: auto;" /&gt;
-
-]]
-
----
-
-class: center
-
-# "Monte Carlo" is associated with 3 things
-
---
-
-.cols3[
-
-### .center[Gambling]
-
-&lt;img src="images/monte_carlo_slots.gif" width="60%" style="display: block; margin: auto;" /&gt;
-
-]
-
---
-
-.cols3[
-
-### .center[Racing]
-
-&lt;img src="images/monte_carlo_f1.gif" width="80%" style="display: block; margin: auto;" /&gt;
-
-]
-
---
-
-.cols3[
-
-### .center[Simulation]
-
-&lt;img src="images/monte_carlo_pi.gif" width="80%" style="display: block; margin: auto;" /&gt;
-
-]
-
----
-
-
-
-class: inverse, middle
-
-# Week 13: .fancy[Monte Carlo Methods]
-
-### 1. Monte Carlo Simulation
-
-### BREAK
-
-### 2. Monte Carlo Integration
-
----
-
-
-
-class: inverse, middle
-
-# Week 13: .fancy[Monte Carlo Methods]
-
-### 1. .orange[Monte Carlo Simulation]
-
-### BREAK
-
-### 2. Monte Carlo Integration
-
----
-
-
-# Monte Carlo Simulation: _Computing Probability_
-
---
-
-### General process:
-
-- Run a series of trials.
-- In each trial, simulate an event (e.g. a coin toss, a dice roll, etc.).
-- Count the number of "successful" trials
-&lt;br&gt;&lt;br&gt;
-
---
-
-### `\(\frac{\text{# Successful Trials}}{\text{# Total Trials}}\)` = Observed Odds `\(\simeq\)` Expected Odds
-
---
-
-### **Law of large numbers**:&lt;br&gt;As _N_ increases, Observed Odds <svg aria-hidden="true" role="img" viewBox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M470.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L402.7 256 265.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160zm-352 160l160-160c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L210.7 256 73.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0z"/></svg> Expected Odds
-
----
-
-# How would you measure if a coin is "fair"?
-
---
-
-Run a series of trials and record outcome: "heads" or "tails"
-
---
-
-
-``` r
-coin &lt;- c("heads", "tails")
-N &lt;- 10000
-*tosses &lt;- sample(x = coin, size = N, replace = TRUE)
-head(tosses) # Preview first few tosses
-```
-
-```
-#&gt; [1] "tails" "tails" "tails" "heads" "heads" "heads"
-```
-
---
-
-Probability of getting "heads":
-
-
-``` r
-sum(tosses == "heads") / N
-```
-
-```
-#&gt; [1] 0.4928
-```
-
----
-
-# Tossing an unfair coin
-
---
-
-Set the `prob` argument to a 40-60 coin
-
---
-
-
-``` r
-coin &lt;- c("heads", "tails")
-N &lt;- 10000
-*tosses &lt;- sample(x = coin, size = N, replace = TRUE, prob = c(0.4, 0.6))
-head(tosses) # Preview first few tosses
-```
-
-```
-#&gt; [1] "heads" "tails" "heads" "heads" "tails" "tails"
-```
-
---
-
-Probability of getting "heads":
-
-
-``` r
-sum(tosses == "heads") / N
-```
-
-```
-#&gt; [1] 0.3959
-```
-
----
-
-# A more complex simulation: _dice rolling_
-
-### What is the probability of rolling a 6-sided dice 3 times&lt;br&gt;and getting the sequence 1, 3, 5?
-
---
-
-.leftcol65[.code80[
-
-
-``` r
-library(tidyverse)
-dice &lt;- c(1, 2, 3, 4, 5, 6)
-N &lt;- 10000
-rolls &lt;- tibble(
-  roll1 = sample(x = dice, size = N, replace = T),
-  roll2 = sample(x = dice, size = N, replace = T),
-  roll3 = sample(x = dice, size = N, replace = T)
-)
-```
-
-]]
-
---
-
-.rightcol35[
-
-
-``` r
-head(rolls)
-```
-
-```
-#&gt; # A tibble: 6 × 3
+<html lang="en"><head>
+<script src="index_files/libs/clipboard/clipboard.min.js"></script>
+<script src="index_files/libs/quarto-html/tabby.min.js"></script>
+<script src="index_files/libs/quarto-html/popper.min.js"></script>
+<script src="index_files/libs/quarto-html/tippy.umd.min.js"></script>
+<link href="index_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-de63f62b328812d8e578a4d74e282472.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="index_files/libs/quarto-contrib/iconify-3.0.0/iconify-icon.min.js"></script>
+<link href="index_files/libs/quarto-contrib/fontawesome6-0.1.0/all.css" rel="stylesheet">
+<link href="index_files/libs/quarto-contrib/fontawesome6-0.1.0/latex-fontsize.css" rel="stylesheet"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.9.38">
+
+  <meta name="author" content="John Paul Helveston">
+  <title>Monte Carlo Methods</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+      }
+    pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+    div.sourceCode
+      { color: #24292e;  }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #24292e; } /* Normal */
+    code span.al { color: #ff5555; font-weight: bold; } /* Alert */
+    code span.an { color: #6a737d; } /* Annotation */
+    code span.at { color: #d73a49; } /* Attribute */
+    code span.bn { color: #005cc5; } /* BaseN */
+    code span.bu { color: #d73a49; } /* BuiltIn */
+    code span.cf { color: #d73a49; } /* ControlFlow */
+    code span.ch { color: #032f62; } /* Char */
+    code span.cn { color: #005cc5; } /* Constant */
+    code span.co { color: #6a737d; } /* Comment */
+    code span.cv { color: #6a737d; } /* CommentVar */
+    code span.do { color: #6a737d; } /* Documentation */
+    code span.dt { color: #d73a49; } /* DataType */
+    code span.dv { color: #005cc5; } /* DecVal */
+    code span.er { color: #ff5555; text-decoration: underline; } /* Error */
+    code span.ex { color: #d73a49; font-weight: bold; } /* Extension */
+    code span.fl { color: #005cc5; } /* Float */
+    code span.fu { color: #6f42c1; } /* Function */
+    code span.im { color: #032f62; } /* Import */
+    code span.in { color: #6a737d; } /* Information */
+    code span.kw { color: #d73a49; } /* Keyword */
+    code span.op { color: #24292e; } /* Operator */
+    code span.ot { color: #6f42c1; } /* Other */
+    code span.pp { color: #d73a49; } /* Preprocessor */
+    code span.re { color: #6a737d; } /* RegionMarker */
+    code span.sc { color: #005cc5; } /* SpecialChar */
+    code span.ss { color: #032f62; } /* SpecialString */
+    code span.st { color: #032f62; } /* String */
+    code span.va { color: #e36209; } /* Variable */
+    code span.vs { color: #032f62; } /* VerbatimString */
+    code span.wa { color: #ff5555; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/theme/quarto-10beb70d95872382af0764590e0be934.css">
+  <link rel="stylesheet" href="../p4a.css">
+  <link href="index_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="index_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="index_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="index_files/libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+  <!--
+  lexis overview (`o`) — the JS half of the xaringan-style tile grid.
+
+  The layout itself is pure CSS (see the "Overview mode" block in lexis.scss):
+  `.slides` becomes a scrolling CSS grid and each <section> is shrunk to a
+  thumbnail with `zoom`. What's left is the handful of jobs CSS alone can't do,
+  which is all this script is for:
+
+    1. Pick the thumbnail scale. The grid's track width has to be an exact
+       multiple of the slide width (1600px * scale) or the tiles won't tile, and
+       CSS can't divide one length by another. So compute cols/scale here and
+       publish `--lexis-ov-scale`; every size in the CSS derives from it.
+    2. Load every slide, because a thumbnail grid shows slides reveal considers
+       far away and has therefore left empty.
+    3. Paint  /  tiles. Those backgrounds live in
+       reveal's separate `.backgrounds` layer, whose tiles reveal positions with
+       inline transforms for ITS row layout — meaningless in our grid, so the CSS
+       hides the layer. Copy each slide's background onto the <section> instead
+       while overview is open, and undo it on the way out.
+    4. Keep the wheel to itself, and scroll the current slide into view — with
+       50+ slides the deck is a long scrolling strip, so opening `o` has to land
+       you where you already are.
+    5. Drive the grid from the keyboard: up/down move a whole ROW (reveal only
+       knows about its one row of slides, so it reads them as prev/next), and
+       Enter opens whichever tile is selected.
+  -->
+  <script>
+  (function () {
+    "use strict";
+
+    // Keep in sync with --lexis-ov-gap / --lexis-ov-pad in lexis.scss.
+    var GAP = 26;       // px between tiles
+    var PAD = 30;       // px around the grid
+    var MIN_TILE = 320; // narrowest thumbnail worth rendering, in px (a laptop
+                        // lands on 4 columns; a wide monitor gets 5)
+    var MAX_COLS = 6;   // past this the slides are unreadable
+
+    function init(Reveal) {
+      var viewportEl = Reveal.getViewportElement();
+      var slidesEl = Reveal.getSlidesElement();
+
+      // "12 / 55" under every tile, like the xaringan tile view. Set once,
+      // always; the CSS only reveals it (as a ::after) inside overview mode. The
+      // attribute goes on the GRID ITEM (the .stack wrapper when reveal built
+      // one, else the section itself), not the leaf slide: the label is drawn
+      // below the tile in the row gap, so it has to hang off an element with
+      // `overflow: visible` — the leaf keeps `overflow: hidden` to clip content.
+      var slides = Reveal.getSlides();
+      slides.forEach(function (slide, i) {
+        var tile = slide.parentElement && slide.parentElement.classList.contains("stack")
+          ? slide.parentElement
+          : slide;
+        tile.setAttribute("data-lexis-ov-num", (i + 1) + " / " + slides.length);
+      });
+
+      // ---- 1. thumbnail scale -------------------------------------------------
+      function fitGrid() {
+        if (!Reveal.isOverview()) return;
+        var avail = slidesEl.clientWidth - 2 * PAD; // clientWidth is scrollbar-aware
+        if (avail <= 0) return;
+        var cols = Math.floor((avail + GAP) / (MIN_TILE + GAP));
+        cols = Math.max(1, Math.min(MAX_COLS, cols));
+        var tile = (avail - GAP * (cols - 1)) / cols;
+        var scale = tile / Reveal.getComputedSlideSize().width;
+        viewportEl.style.setProperty("--lexis-ov-scale", String(scale));
+      }
+
+      // ---- 2. make every tile show its real content ---------------------------
+      // reveal only keeps ~10 slides either side of the current one "loaded", and
+      // Quarto ships slide images as `data-src` — so in a 55-slide deck most of
+      // the grid would be picture frames with nothing in them. (The CSS forces
+      // the sections themselves visible; this is about their contents.) Asking
+      // reveal to load each slide is cheap and idempotent: `loadSlide` drops the
+      // `data-src` attributes as it promotes them, so a second call does nothing.
+      function loadEverySlide() {
+        if (typeof Reveal.loadSlide !== "function") return;
+        slides.forEach(function (slide) { Reveal.loadSlide(slide); });
+      }
+
+      // ---- 3. background slides ----------------------------------------------
+      function paintBackgrounds() {
+        slides.forEach(function (slide) {
+          var color = slide.getAttribute("data-background-color");
+          var image = slide.getAttribute("data-background-image");
+          if (!color && !image) return;
+          if (color) slide.style.backgroundColor = color;
+          if (image) {
+            // Bare paths need url(); gradients and existing url()s go through.
+            slide.style.backgroundImage = /^\s*(url|[a-z-]+-gradient)\s*\(/i.test(image)
+              ? image
+              : 'url("' + image + '")';
+            slide.style.backgroundSize = slide.getAttribute("data-background-size") || "cover";
+            slide.style.backgroundPosition = slide.getAttribute("data-background-position") || "center";
+            slide.style.backgroundRepeat = slide.getAttribute("data-background-repeat") || "no-repeat";
+          }
+          slide.setAttribute("data-lexis-ov-painted", "");
+        });
+      }
+
+      function clearBackgrounds() {
+        slides.forEach(function (slide) {
+          if (!slide.hasAttribute("data-lexis-ov-painted")) return;
+          slide.style.backgroundColor = "";
+          slide.style.backgroundImage = "";
+          slide.style.backgroundSize = "";
+          slide.style.backgroundPosition = "";
+          slide.style.backgroundRepeat = "";
+          slide.removeAttribute("data-lexis-ov-painted");
+        });
+      }
+
+      // ---- 4. let the grid have the wheel ------------------------------------
+      // `mouse-wheel: true` decks navigate from a wheel handler on `document`
+      // (lexis-nav.html, standing in for reveal's throttled one) — so a flick
+      // through the tiles would also move the deck. Swallow those events before
+      // they leave the grid (capture phase, so this runs ahead of the document
+      // listener). Not preventDefault: the scroll itself must go on
+      // happening. Same story for a touch swipe, which reveal treats as a
+      // navigation gesture on the wrapper.
+      ["wheel", "touchstart", "touchmove"].forEach(function (type) {
+        slidesEl.addEventListener(type, function (event) {
+          if (Reveal.isOverview()) event.stopPropagation();
+        }, true);
+      });
+
+      // ---- 5. keyboard ---------------------------------------------------------
+      // reveal's arrow keys walk its own one-dimensional row of slides, so left
+      // and right already read as "previous/next tile" in the grid — but up and
+      // down land on the neighbouring slide too, when what the grid asks for is
+      // the tile a whole ROW away. And there is no key for "open the tile I'm on"
+      // at all; you have to remember that `o` toggles back out onto it.
+      //
+      // Handled on `document` in the CAPTURE phase and swallowed, so reveal's own
+      // keydown listener never sees these three keys while the grid is open.
+      // Deliberately NOT Reveal.addKeyBinding(): that replaces a key's default
+      // action deck-wide, which would mean re-implementing normal up/down
+      // navigation for the other 99% of the time. This way nothing outside
+      // overview mode changes at all.
+
+      // The REAL column count, straight from the laid-out grid — `auto-fill` gets
+      // the last word (a scrollbar can cost a column), so don't trust fitGrid's.
+      function gridColumns() {
+        var tracks = getComputedStyle(slidesEl).gridTemplateColumns;
+        if (!tracks || tracks === "none") return 1;
+        return Math.max(1, tracks.split(" ").length);
+      }
+
+      // One row up or down, in tiles. The grid item is the top-level <section>,
+      // which is what `h` indexes — so a row is exactly `cols` steps of `h`.
+      function rowStep(direction) {
+        var cols = gridColumns();
+        var last = Reveal.getHorizontalSlides().length - 1;
+        var from = Reveal.getIndices().h;
+        var to = from + direction * cols;
+        if (to < 0 || to > last) {
+          // No tile a full row away. Falling off the bottom of a ragged last row
+          // still means "go down", so finish at the end of the deck; falling off
+          // the top means there is nothing above and we stay put.
+          var rowOf = function (i) { return Math.floor(i / cols); };
+          to = direction > 0 && rowOf(last) > rowOf(from) ? last : from;
+        }
+        if (to !== from) Reveal.slide(to, 0);
+      }
+
+      document.addEventListener("keydown", function (event) {
+        if (!Reveal.isOverview()) return;
+        if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        if (event.key === "ArrowDown") rowStep(1);
+        else if (event.key === "ArrowUp") rowStep(-1);
+        else if (event.key === "Enter") Reveal.toggleOverview(false); // lands on the selected tile
+        else return;
+        event.preventDefault();
+        event.stopPropagation();
+      }, true);
+
+      // ---- 6. keep the current slide in view ----------------------------------
+      function scrollCurrentIntoView(smooth) {
+        if (!Reveal.isOverview()) return;
+        var current = Reveal.getCurrentSlide();
+        if (!current) return;
+        // The grid item is the top-level <section> — for a slide carrying a lexis
+        // shortcode that's the .stack wrapper reveal built around it.
+        var tile = current.parentElement && current.parentElement.classList.contains("stack")
+          ? current.parentElement
+          : current;
+        // Measured, not offsetTop: the tiles sit inside a `zoom`ed subtree, and
+        // getBoundingClientRect is the one measurement that reports real px.
+        var box = tile.getBoundingClientRect();
+        var frame = slidesEl.getBoundingClientRect();
+        var delta = (box.top - frame.top) - (frame.height - box.height) / 2;
+        if (Math.abs(delta) < 1) return;
+        slidesEl.scrollTo({
+          top: slidesEl.scrollTop + delta,
+          behavior: smooth ? "smooth" : "auto"
+        });
+      }
+
+      Reveal.on("overviewshown", function () {
+        loadEverySlide();
+        paintBackgrounds();
+        fitGrid();
+        // Two frames: the first lays the grid out (which may add a scrollbar and
+        // so change the width fitGrid just measured), the second measures for the
+        // scroll — by then the tiles are where they will stay.
+        requestAnimationFrame(function () {
+          fitGrid();
+          requestAnimationFrame(function () { scrollCurrentIntoView(false); });
+        });
+      });
+
+      Reveal.on("overviewhidden", function () {
+        clearBackgrounds();
+        slidesEl.scrollTop = 0;
+      });
+
+      // Arrow keys still move the selection while the grid is open; follow it.
+      Reveal.on("slidechanged", function () { scrollCurrentIntoView(true); });
+
+      window.addEventListener("resize", function () {
+        fitGrid();
+        requestAnimationFrame(function () { scrollCurrentIntoView(false); });
+      });
+    }
+
+    // This runs from <head>, so wait for Reveal to exist and finish booting.
+    function whenReady(callback) {
+      if (window.Reveal && window.Reveal.isReady && window.Reveal.isReady()) {
+        callback(window.Reveal);
+        return;
+      }
+      var tries = 0;
+      var timer = setInterval(function () {
+        if (window.Reveal && window.Reveal.isReady && window.Reveal.isReady()) {
+          clearInterval(timer);
+          callback(window.Reveal);
+        } else if (++tries > 600) { // ~30s, then give up quietly
+          clearInterval(timer);
+        }
+      }, 50);
+    }
+
+    whenReady(init);
+  })();
+  </script>
+  <!--
+  lexis navigation — one click of the wheel, one step of the deck.
+
+  reveal's own wheel handler (js/controllers/pointer.js) is throttled to ONE step
+  per second, with a hard-coded 1000ms:
+
+      if( Date.now() - this.lastMouseWheelStep > 1000 ) { ... }
+
+  and every wheel event inside that second is thrown away rather than queued. So
+  scrolling at any normal speed silently drops steps — most obviously on a slide
+  of incremental bullets, where the reveals just refuse to keep up with the hand.
+
+  There's no config for the throttle, so this replaces the handler outright. The
+  whole problem is then telling a wheel click apart from a trackpad, because a
+  trackpad has no clicks: a two-finger swipe fires dozens of events, plus a
+  momentum tail that keeps arriving after your fingers have left, and stepping on
+  each of those would tear through ten slides.
+
+  Magnitude can't make that call. macOS applies scroll acceleration, so ONE click
+  of the same wheel in the same browser reports 4px when you turn it slowly and
+  50px when you spin it — measured, in Brave:
+
+      deltaY=4.000244140625  gap=394ms     deltaY=52.7276611328125  gap=119ms
+      deltaY=4.000244140625  gap=384ms     deltaY=42.8515625        gap=100ms
+
+  Cadence does. Every click above is one isolated event with idle time around it
+  (100-480ms), whereas a trackpad streams events every ~8-16ms without a break.
+  So: an event that arrives after a quiet moment is a deliberate click and steps
+  on arrival; a dense stream of them is a continuous surface and gets accumulated
+  to a threshold and paced instead. Turn `?wheelDebug=1` on (see below) to watch
+  which side of that line a given device falls on.
+  -->
+  <script>
+  (function () {
+    "use strict";
+
+    // Tunable per deck: set window.lexisMouseWheel = { ...these... } from a
+    // <script> before reveal boots.
+    var opts = window.lexisMouseWheel || {};
+    var GAP = num(opts.gap, 45);                 // ms of quiet that marks a discrete click
+    // MIN_DELTA is what keeps a slow trackpad drag from reading as clicks when
+    // the main thread stalls long enough to stretch a gap past GAP. macOS's
+    // smallest unaccelerated wheel event is 4.0002px, and a drag or a momentum
+    // tail sits below that — hence 3. Lower it for a device whose clicks report
+    // less (the readout will say), at the cost of that separation.
+    var MIN_DELTA = num(opts.minDelta, 3);       // px of delta that counts as intent
+    var FINE = num(opts.fineThreshold, 24);      // px of streamed delta per step
+    var FINE_FLOOR = num(opts.fineInterval, 90); // ms between streamed steps
+
+    function num(value, fallback) {
+      return typeof value === "number" && value >= 0 ? value : fallback;
+    }
+
+    // Wheel events come in three flavours of unit; normalize everything to px.
+    function deltaOf(event) {
+      var d = event.deltaY;
+      if (typeof d !== "number" || d === 0) return 0;
+      if (event.deltaMode === 1) return d * 16;                    // lines
+      if (event.deltaMode === 2) return d * window.innerHeight;    // pages
+      return d;
+    }
+
+    // Which side of the line a device falls on is a property of the mouse, the OS
+    // and the browser, so the constants above can only be tuned by watching what
+    // one actually reports. Add `?wheelDebug=1` to the deck's URL (before the
+    // `#`) for that readout on screen, no devtools needed — handy given that
+    // Chromium blocks pasting into the console until you type "allow pasting".
+    // Returns null when it's switched off.
+    function makeReadout() {
+      var on = /[?&]wheel-?[Dd]ebug=(1|true)/.test(window.location.search) ||
+               (window.lexisMouseWheel && window.lexisMouseWheel.debug);
+      if (!on) return null;
+
+      var box = document.createElement("div");
+      box.style.cssText = "position:fixed;left:8px;bottom:8px;z-index:99999;" +
+        "font:12px/1.45 ui-monospace,Menlo,monospace;color:#fff;" +
+        "background:rgba(0,0,0,.82);padding:8px 10px;border-radius:6px;" +
+        "pointer-events:none;white-space:pre;max-height:60vh;overflow:hidden";
+      box.textContent = "wheel debug: scroll to measure";
+      (document.body || document.documentElement).appendChild(box);
+
+      var lines = [];
+      return function (text) {
+        lines.unshift(text);
+        if (lines.length > 16) lines.pop();
+        box.textContent = lines.join("\n");
+      };
+    }
+
+    // ---- scroll view (`r`): one page per SLIDE, increments and all ----------
+    // reveal builds scroll view with one scroll trigger PER FRAGMENT, so a deck
+    // of incremental bullets becomes a very long page you crawl through a bullet
+    // at a time — and every slide starts out with its increments hidden. But
+    // scroll view is for reading the deck back, the same job the `o` grid does,
+    // where a slide is one tile with all of its content on it.
+    //
+    // So once scroll view has built itself, take the fragments out of the DOM it
+    // built. With no `.fragment` left to find, createFragmentTriggersForPage
+    // makes no triggers, every page collapses to exactly one viewport height, and
+    // one wheel click (see below) advances exactly one slide. Safe to mutate:
+    // scrollview.js stashes the slides' innerHTML on the way in and restores it
+    // on the way out, so presenting gets its fragments back untouched.
+    function flattenScrollView(Reveal) {
+      var viewport = Reveal.getViewportElement();
+      var slides = Reveal.getSlidesElement();
+
+      function flatten() {
+        // Quarto's line-highlight plugin implements stepped code highlighting by
+        // CLONING the whole code block once per step, each copy marked
+        // `.fragment` (plugins/line-highlight/line-highlight.js) — and it does
+        // that at runtime, so it's invisible in the rendered .html. Stripping the
+        // class off those would stack every copy of the block on top of the
+        // others, so the clones are removed instead; the original stays, carrying
+        // the first step's highlight.
+        var clones = slides.querySelectorAll("pre code.fragment");
+        var i;
+        for (i = 0; i < clones.length; i++) clones[i].parentNode.removeChild(clones[i]);
+
+        // Queried after the clones are gone, so this is everything else.
+        var fragments = slides.querySelectorAll(".fragment");
+        for (i = 0; i < fragments.length; i++) {
+          fragments[i].classList.remove("fragment", "visible", "current-fragment");
+        }
+
+        return !!(clones.length || fragments.length);
+      }
+
+      function sync() {
+        // Returning false when there's nothing left to flatten is what keeps this
+        // from recursing: Reveal.layout() can itself toggle scroll view (the
+        // responsive activation), which trips the observer again.
+        if (Reveal.isScrollView() && flatten()) Reveal.layout();
+      }
+
+      // scrollview.js dispatches no events of its own, so watch the class it puts
+      // on the viewport. That also covers `view: scroll` at load and the
+      // responsive auto-activation, neither of which goes through a keypress.
+      new MutationObserver(function () {
+        if (viewport.classList.contains("reveal-scroll")) requestAnimationFrame(sync);
+      }).observe(viewport, { attributes: true, attributeFilter: ["class"] });
+
+      if (viewport.classList.contains("reveal-scroll")) requestAnimationFrame(sync);
+    }
+
+    function init(Reveal) {
+      flattenScrollView(Reveal); // independent of mouse-wheel: `r` is a keypress
+
+      if (!Reveal.getConfig().mouseWheel) return; // author didn't ask for wheel nav
+
+      // Hand the wheel over from reveal to us. pointer.js binds and unbinds its
+      // document listener from configure(), so flipping the flag off is what
+      // removes it — after this the handler below is the only one navigating.
+      Reveal.configure({ mouseWheel: false });
+
+      var banked = 0;       // streamed delta counted toward the next step
+      var lastStep = 0;
+      var lastEvent = 0;
+      var readout = makeReadout();
+
+      function step(direction, why) {
+        lastStep = Date.now();
+        banked = 0;
+        if (readout) readout("  → STEP " + (direction > 0 ? "next" : "prev") + "   (" + why + ")");
+        if (direction > 0) Reveal.next(); else Reveal.prev();
+      }
+
+      document.addEventListener("wheel", function (event) {
+        var now = Date.now();
+        var gap = lastEvent ? now - lastEvent : GAP;  // first event of the page counts as discrete
+        lastEvent = now;
+
+        // A quiet moment ends a stream, so whatever it had banked is spent: it
+        // belonged to a gesture that's over. Carrying it forward would let the
+        // dregs of one swipe fire a step at the start of the next.
+        if (gap >= GAP) banked = 0;
+
+        // The overview grid scrolls itself, so the wheel there means "scroll the
+        // tiles", never "next slide". (lexis-overview.html also stops these
+        // events inside the grid, which is what used to keep reveal's handler
+        // out; this guard covers the letterboxed margins too.)
+        if (Reveal.isOverview()) {
+          banked = 0;
+          return;
+        }
+
+        var scrolling = !!(Reveal.isScrollView && Reveal.isScrollView());
+        var delta = deltaOf(event);
+        if (delta === 0) return;
+        var direction = delta > 0 ? 1 : -1;
+        var discrete = gap >= GAP && Math.abs(delta) >= MIN_DELTA;
+
+        if (readout) {
+          readout(
+            "deltaY=" + event.deltaY + " mode=" + event.deltaMode + " gap=" + gap + "ms  " +
+            (discrete ? "CLICK" : "stream, banked " + Math.round(banked + delta) + "/" + FINE) +
+            (scrolling ? "  [scroll view]" : "")
+          );
+        }
+
+        // A click of the wheel, so: one step, right now. No threshold to reach
+        // and nothing to wait out — the quiet gap IS the rate limit.
+        if (discrete) {
+          // Scroll view (`r`) is a scrolling page, so the browser would scroll it
+          // too, on top of our step. Cancel that and let the step be the only
+          // movement: Reveal.next() routes to scrollView.next(), which advances
+          // exactly one scroll trigger — and flattenScrollView above has left one
+          // trigger per slide, so that's one whole slide. Taking the
+          // scroll is also what cures the hang-up there, which is NOT reveal's
+          // throttle but `scrollSnap: 'mandatory'`: each wheel scroll starts a
+          // snap animation, and input arriving mid-animation is swallowed. We
+          // land on trigger boundaries, which are exactly the snap points, so
+          // there is never an animation to fight.
+          if (scrolling) event.preventDefault();
+          step(direction, "gap " + gap + "ms");
+          return;
+        }
+
+        // In scroll view a stream is a trackpad swipe, and gliding through the
+        // deck is the entire point of that mode — leave it to native scrolling.
+        if (scrolling) {
+          banked = 0;
+          return;
+        }
+
+        // A trackpad, a Magic Mouse, or a wheel spun faster than GAP: count the
+        // stream up to a step's worth instead, and pace the steps.
+        if (banked !== 0 && direction !== (banked > 0 ? 1 : -1)) banked = 0; // reversed
+        banked += delta;
+        if (Math.abs(banked) < FINE) return;
+
+        if (now - lastStep < FINE_FLOOR) {
+          // Hold at one step's worth until the floor lifts. Nothing is lost by
+          // waiting for the next event rather than queueing a timer: a stream by
+          // definition has one along within ~16ms. Clamping is what stops a
+          // momentum tail banking hundreds of px and cashing them in at once.
+          banked = banked > 0 ? FINE : -FINE;
+          return;
+        }
+        step(direction, "streamed " + FINE + "px");
+        // `passive: false` because Chromium makes document-level wheel listeners
+        // passive by default, which silently no-ops the preventDefault above.
+      }, { passive: false });
+    }
+
+    // This runs from <head>, so wait for Reveal to exist and finish booting.
+    function whenReady(callback) {
+      if (window.Reveal && window.Reveal.isReady && window.Reveal.isReady()) {
+        callback(window.Reveal);
+        return;
+      }
+      var tries = 0;
+      var timer = setInterval(function () {
+        if (window.Reveal && window.Reveal.isReady && window.Reveal.isReady()) {
+          clearInterval(timer);
+          callback(window.Reveal);
+        } else if (++tries > 600) { // ~30s, then give up quietly
+          clearInterval(timer);
+        }
+      }, 50);
+    }
+
+    whenReady(init);
+  })();
+  </script>
+  <script>
+  // ---- Offline Quarto mark ---------------------------------------------------
+  // `` comes from the mcanouil/iconify extension, which renders an
+  // <iconify-icon> web component. That component has NO icon data of its own: it
+  // fetches `simple-icons:quarto` from api.iconify.design at runtime. On a phone
+  // with no signal, on a plane, on a locked-down conference network, or from a
+  // `file://` copy of the deck, the request fails and the icon-extension's
+  // fallback swaps in a text glyph — which is why the Quarto logo goes missing
+  // while the Font Awesome icons (a local webfont, no network) keep working.
+  //
+  // Fix the one icon lexis decks actually lean on by handing iconify its data
+  // locally, so nothing has to be fetched. `addIcon` lives on the custom element
+  // class (iconify-icon copies its module exports onto it), and
+  // `customElements.whenDefined` means this does not care whether the iconify
+  // script tag lands before or after this one in <head>. If the iconify extension
+  // is not installed at all the element is never defined, the promise never
+  // settles, and this is a no-op — lexis does not depend on that extension.
+  //
+  // Icon body is simple-icons' `quarto` (24x24, CC0), inlined verbatim. Registered
+  // under both the prefixed and bare names because iconify resolves the two
+  // separately.
+  (function () {
+    if (!window.customElements || !customElements.whenDefined) return;
+
+    var QUARTO = {
+      body: '<path fill="currentColor" d="M12.65 12.854V24c6.042-.325 10.923-5.105 11.33-11.125H12.65Zm-1.504 0H.02c.427 5.94 5.166 10.699 11.105 11.105V12.854Zm1.505-1.505H24C23.675 5.247 18.753.325 12.65 0Zm-1.505 0V0C5.106.427.326 5.308 0 11.35Z"/>',
+      width: 24,
+      height: 24
+    };
+
+    customElements.whenDefined('iconify-icon').then(function () {
+      var el = customElements.get('iconify-icon');
+      if (!el || typeof el.addIcon !== 'function') return;
+      try {
+        el.addIcon('simple-icons:quarto', QUARTO);
+        el.addIcon('quarto', QUARTO);
+      } catch (e) { /* a future iconify may rename this; the CDN still works */ }
+    });
+  })();
+  </script>
+  <!--
+    Force MathJax 2 to use its own TeX web fonts.
+
+    Quarto's reveal template hardcodes MathJax 2.7 with the HTML-CSS output
+    (`config: 'TeX-AMS_HTML-full'`), and there is no YAML option to change it.
+    HTML-CSS prefers fonts installed locally (STIX) over its own web fonts, and
+    on macOS the local STIX fonts mis-place accents: \hat and \tilde land beside
+    the letter instead of over it (e.g. \hat{\alpha} renders as "α^").
+
+    MathJax 2 reads a `window.MathJax` object defined before MathJax.js loads as
+    its initial config, so emptying `availableFonts` here makes it skip local
+    fonts and always load the TeX web fonts, which position accents correctly.
+  -->
+  <script>
+    window.MathJax = {
+      "HTML-CSS": { availableFonts: [], preferredFont: null, webFont: "TeX" }
+    };
+  </script>
+  <link href="index_files/libs/countdown/countdown.css" rel="stylesheet">
+  <script src="index_files/libs/countdown/countdown.js"></script>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<!--
+Intentionally empty. Quarto's reveal template calls this partial
+unconditionally whenever `title:` is set in the YAML — there's no metadata
+switch to skip it. Lexis decks author their own title slide as plain content
+(see the top of demo.qmd), so this override exists only to suppress Quarto's
+built-in one.
+-->
+<section class="slide level0">
+
+<section class="lexis-slide-title inverse middle" data-state="no-slide-number">
+<h1 class="lexis-slide-title"></h1>
+<!-- Title slide -->
+<div class="cols-row" style="align-items:center;">
+<div class="col" style="flex:0 1 30%;width:30%">
+<center>
+<img src="https://github.com/emse-p4a-gwu/emse-p4a-gwu.github.io/blob/master/images/logo.png?raw=true" width="100%">
+</center>
+</div>
+<div class="col" style="flex:0 1 70%;width:70%">
+<p> </p>
+<div id="week-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206d657461207765656b203e7d7d-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206d657461207469746c65203e7d7d" class="h1">
+Week 13: <span class="fancy">Monte Carlo Methods</span>
+</div>
+<div id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206275696c64696e672d636f6c756d6e73203e7d7d-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206d657461207375627469746c65203e7d7d" class="h3">
+<i class="fa-solid fa-building-columns" aria-label="building-columns"></i> EMSE 4571 / 6571: Intro to Programming for Analytics
+</div>
+<div id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612075736572203e7d7d-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206d65746120617574686f72203e7d7d" class="h3">
+<i class="fa-solid fa-user" aria-label="user"></i> John Paul Helveston
+</div>
+<div id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612063616c656e6461722d616c74203e7d7d-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206d65746120646973706c617964617465203e7d7d" class="h3">
+<i class="fa-solid fa-calendar-alt" aria-label="calendar-alt"></i> April 22, 2027
+</div>
+</div>
+</div>
+</section>
+</section>
+<section class="slide level0">
+
+<section id="monte-carlo-monaco" class="center">
+<h1>Monte Carlo, Monaco</h1>
+<div class="cols-row">
+<div class="col">
+<div class="circleborder">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/monaco_big.png" class="quarto-figure quarto-figure-center" style="width:100.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="col">
+<div class="blackborder">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/monaco_zoom.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section class="slide level0">
+
+<section id="monte-carlo-is-associated-with-3-things" class="center">
+<h1>“Monte Carlo” is associated with 3 things</h1>
+<div class="fragment">
+<div class="cols-row">
+<div class="col">
+<div id="gambling" class="h3">
+<span class="center">Gambling</span>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/monte_carlo_slots.gif" class="quarto-figure quarto-figure-center" style="width:60.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="col fragment">
+<div id="racing" class="h3">
+<span class="center">Racing</span>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/monte_carlo_f1.gif" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="col fragment">
+<div id="simulation" class="h3">
+<span class="center">Simulation</span>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/monte_carlo_pi.gif" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section class="slide level0">
+
+<section id="week-13-monte-carlo-methods" class="inverse middle">
+<h1>Week 13: <span class="fancy">Monte Carlo Methods</span></h1>
+<div style="height: 1.5em;">
+
+</div>
+<h3 id="monte-carlo-simulation">1. Monte Carlo Simulation</h3>
+<div style="height: 0.5em;">
+
+</div>
+<h3 id="break">BREAK</h3>
+<div style="height: 0.5em;">
+
+</div>
+<h3 id="monte-carlo-integration">2. Monte Carlo Integration</h3>
+</section>
+</section>
+<section class="slide level0">
+
+<section id="week-13-monte-carlo-methods-1" class="inverse middle">
+<h1>Week 13: <span class="fancy">Monte Carlo Methods</span></h1>
+<div style="height: 1.5em;">
+
+</div>
+<h3 id="monte-carlo-simulation-1">1. <span class="orange">Monte Carlo Simulation</span></h3>
+<div style="height: 0.5em;">
+
+</div>
+<h3 id="break-1">BREAK</h3>
+<div style="height: 0.5em;">
+
+</div>
+<h3 id="monte-carlo-integration-1">2. Monte Carlo Integration</h3>
+</section>
+</section>
+<section class="slide level0">
+
+<h1>Monte Carlo Simulation: <em>Computing Probability</em></h1>
+<div class="fragment">
+<h3 id="general-process">General process:</h3>
+<ul>
+<li>Run a series of trials.</li>
+<li>In each trial, simulate an event (e.g.&nbsp;a coin toss, a dice roll, etc.).</li>
+<li>Count the number of “successful” trials <br><br></li>
+</ul>
+</div>
+<div class="fragment">
+<h3 id="fractext-successful-trialstext-total-trials-observed-odds-simeq-expected-odds"><span class="math inline">\(\frac{\text{# Successful Trials}}{\text{# Total Trials}}\)</span> = Observed Odds <span class="math inline">\(\simeq\)</span> Expected Odds</h3>
+</div>
+<div class="fragment">
+<h3 id="law-of-large-numbers-as-n-increases-observed-odds-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c20666120616e676c652d646f75626c652d7269676874203e7d7d-expected-odds"><strong>Law of large numbers</strong>:<br>As <em>N</em> increases, Observed Odds <i class="fa-solid fa-angle-double-right" aria-label="angle-double-right"></i> Expected Odds</h3>
+</div>
+</section>
+<section class="slide level0">
+
+<h1>How would you measure if a coin is “fair”?</h1>
+<div class="fragment">
+<p>Run a series of trials and record outcome: “heads” or “tails”</p>
+</div>
+<div class="fragment">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" data-code-line-numbers="3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href=""></a>coin <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"heads"</span>, <span class="st">"tails"</span>)</span>
+<span id="cb1-2"><a href=""></a>N <span class="ot">&lt;-</span> <span class="dv">10000</span></span>
+<span id="cb1-3"><a href=""></a>tosses <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="at">x =</span> coin, <span class="at">size =</span> N, <span class="at">replace =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb1-4"><a href=""></a><span class="fu">head</span>(tosses) <span class="co"># Preview first few tosses</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1] "tails" "tails" "heads" "tails" "tails" "tails"</code></pre>
+</div>
+</div>
+</div>
+<div class="fragment">
+<p>Probability of getting “heads”:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href=""></a><span class="fu">sum</span>(tosses <span class="sc">==</span> <span class="st">"heads"</span>) <span class="sc">/</span> N</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1] 0.5023</code></pre>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level0">
+
+<h1>Tossing an unfair coin</h1>
+<div class="fragment">
+<p>Set the <code>prob</code> argument to a 40-60 coin</p>
+</div>
+<div class="fragment">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5" data-code-line-numbers="3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href=""></a>coin <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"heads"</span>, <span class="st">"tails"</span>)</span>
+<span id="cb5-2"><a href=""></a>N <span class="ot">&lt;-</span> <span class="dv">10000</span></span>
+<span id="cb5-3"><a href=""></a>tosses <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="at">x =</span> coin, <span class="at">size =</span> N, <span class="at">replace =</span> <span class="cn">TRUE</span>, <span class="at">prob =</span> <span class="fu">c</span>(<span class="fl">0.4</span>, <span class="fl">0.6</span>))</span>
+<span id="cb5-4"><a href=""></a><span class="fu">head</span>(tosses) <span class="co"># Preview first few tosses</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1] "tails" "tails" "heads" "heads" "heads" "heads"</code></pre>
+</div>
+</div>
+</div>
+<div class="fragment">
+<p>Probability of getting “heads”:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href=""></a><span class="fu">sum</span>(tosses <span class="sc">==</span> <span class="st">"heads"</span>) <span class="sc">/</span> N</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1] 0.4037</code></pre>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level0">
+
+<h1>A more complex simulation: <em>dice rolling</em></h1>
+<h3 id="what-is-the-probability-of-rolling-a-6-sided-dice-3-times-and-getting-the-sequence-1-3-5">What is the probability of rolling a 6-sided dice 3 times<br>and getting the sequence 1, 3, 5?</h3>
+<div class="fragment">
+<div class="cols-row">
+<div class="col font80" style="flex:0 1 65%;width:65%">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href=""></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb9-2"><a href=""></a>dice <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>)</span>
+<span id="cb9-3"><a href=""></a>N <span class="ot">&lt;-</span> <span class="dv">10000</span></span>
+<span id="cb9-4"><a href=""></a>rolls <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb9-5"><a href=""></a>  <span class="at">roll1 =</span> <span class="fu">sample</span>(<span class="at">x =</span> dice, <span class="at">size =</span> N, <span class="at">replace =</span> T),</span>
+<span id="cb9-6"><a href=""></a>  <span class="at">roll2 =</span> <span class="fu">sample</span>(<span class="at">x =</span> dice, <span class="at">size =</span> N, <span class="at">replace =</span> T),</span>
+<span id="cb9-7"><a href=""></a>  <span class="at">roll3 =</span> <span class="fu">sample</span>(<span class="at">x =</span> dice, <span class="at">size =</span> N, <span class="at">replace =</span> T)</span>
+<span id="cb9-8"><a href=""></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<div class="col fragment" style="flex:0 1 35%;width:35%">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href=""></a><span class="fu">head</span>(rolls)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; # A tibble: 6 x 3
 #&gt;   roll1 roll2 roll3
 #&gt;   &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;
-#&gt; 1     1     2     1
-#&gt; 2     3     6     2
-#&gt; 3     5     6     6
-#&gt; 4     6     5     5
-#&gt; 5     2     3     4
-#&gt; 6     4     2     1
-```
-
-]
-
----
-
-# A more complex simulation: _dice rolling_
-
-Simulated probability of getting sequence 1, 3, 5:
-
-
-``` r
-successes &lt;- rolls %&gt;%
-  filter(roll1 == 1 &amp; roll2 == 3 &amp; roll3 == 5)
-
-nrow(successes) / N
-```
-
-```
-#&gt; [1] 0.0042
-```
-
---
-
-_Actual_ probability of getting sequence 1, 3, 5:
-
-
-``` r
-(1/6)^3
-```
-
-```
-#&gt; [1] 0.00462963
-```
-
----
-
-name: tps1
-class: inverse
-
-<div class="countdown" id="timer_9d94db77" data-warn-when="30" data-update-every="15" data-blink-colon="true" tabindex="0" style="top:0;right:0;font-size:2em;">
-<div class="countdown-controls"><button class="countdown-bump-down">&minus;</button><button class="countdown-bump-up">&plus;</button></div>
-<code class="countdown-time"><span class="countdown-digits minutes">15</span><span class="countdown-digits colon">:</span><span class="countdown-digits seconds">00</span></code>
+#&gt; 1     2     1     3
+#&gt; 2     4     2     3
+#&gt; 3     3     3     3
+#&gt; 4     1     1     6
+#&gt; 5     4     4     1
+#&gt; 6     3     3     3</code></pre>
 </div>
-
-## Your Turn: Coins &amp; Dice
-
-.leftcol70[
-
-Using the `sample()` function, conduct a monte carlo simulation to estimate the answers to these questions:
-
-- If you flipped a coin 3 times in a row, what is the probability that you'll get three "tails" in a row?
-- If you rolled 2 dice, what is the probability that you'll get "snake-eyes" (two 1's)?
-- If you rolled 2 dice, what is the probability that you'll get an outcome that sums to 8?
-
-]
-
----
-
-.font150[When `replace = FALSE`]
-
-Sometimes events cannot be independently simulated
-
-&lt;br&gt;
-
---
-
-What are the odds that 3 cards drawn from a 52-card deck will sum to 13?
-
-- Aces = 1
-- Jack = 10
-- Queen = 10
-- King = 10
-
----
-
-.font150[When `replace = FALSE`]
-
-Sometimes events cannot be independently simulated
-
-&lt;br&gt;
-
-
-``` r
-cards &lt;- c(seq(1, 10), 10, 10, 10)
-deck &lt;- rep(cards, 4) # Rep because there are 4 suits
-length(deck)
-```
-
-```
-#&gt; [1] 52
-```
-
---
-
-Draw 3 cards from the deck _without replacement_:
-
-
-``` r
-*draw &lt;- sample(x = deck, size = 3, replace = FALSE)
-draw
-```
-
-```
-#&gt; [1]  3  6 10
-```
-
----
-
-.font150[When `replace = FALSE`]
-
-&lt;br&gt;
-
-**Note**: You can't draw more than 52 cards _without replacement_:
-
-
-``` r
-draw &lt;- sample(x = deck, size = 53, replace = FALSE)
-```
-
-```
-#&gt; Error in sample.int(length(x), size, replace, prob): cannot take a sample larger than the population when 'replace = FALSE'
-```
-
----
-
-## Using `map` to take draws _without_ replacement
-
-What are the odds that 3 cards drawn from a 52-card deck will sum to 13?
-
---
-
-.leftcol[
-
-Make a function that returns 3 cards in a data frame:
-
-
-``` r
-three_card_sum &lt;- function(deck) {
-  cards &lt;- sample(
-    x = deck, 
-    size = 3, 
-    replace = FALSE
-  )
-  return(sum(cards))
-}
-
-three_card_sum(deck)
-```
-
-```
-#&gt; [1] 18
-```
-
-]
-
---
-
-.rightcol[
-
-Repeat the 3-card draw _N_ times:
-
-
-``` r
-N &lt;- 10000
-
-three_card_sums &lt;- map_int(
-  1:N, 
-  function(x) three_card_sum(deck)
-)
-
-count &lt;- sum(three_card_sums == 13)
-
-count / N # Compute the probability
-```
-
-```
-#&gt; [1] 0.0367
-```
-
-]
-
----
-
-## Using `for` loop to take draws _without_ replacement
-
-What are the odds that 3 cards drawn from a 52-card deck will sum to 13?
-
-&lt;br&gt;
-
-Repeat the 3-card draw _N_ times:
-
-
-``` r
-N &lt;- 10000
-count &lt;- 0
-
-for (i in 1:N) {
-*  draw &lt;- sample(x = deck, size = 3, replace = FALSE)
-   if (sum(draw) == 13) {
-      count &lt;- count + 1
-   }
-}
-
-count / N # Compute the probability
-```
-
-```
-#&gt; [1] 0.0391
-```
-
----
-
-name: tps2
-class: inverse
-
-<div class="countdown" id="timer_ac34c7c5" data-warn-when="30" data-update-every="15" data-blink-colon="true" tabindex="0" style="top:0;right:0;font-size:2em;">
-<div class="countdown-controls"><button class="countdown-bump-down">&minus;</button><button class="countdown-bump-up">&plus;</button></div>
-<code class="countdown-time"><span class="countdown-digits minutes">15</span><span class="countdown-digits colon">:</span><span class="countdown-digits seconds">00</span></code>
 </div>
-
-## Your Turn: Cards
-
-Use the `sample()` function and a monte carlo simulation to estimate the answers to these questions:
-
-.leftcol[
-
-- What are the odds that four cards drawn from a 52-card deck will have the same suit?
-- What are the odds that five cards drawn from a 52-card deck will sum to a prime number?
-
-For face cards, assign numbers like this:
-
-- Aces = 1
-- Jack = 10
-- Queen = 10
-- King = 10
-
-]
-
-.rightcol[
-
-**Hint**: use `isPrime()` to help:
-
-
-``` r
-isPrime &lt;- function(n) {
-    if (n == 2) { return(TRUE) }
-    for (i in seq(2, n-1)) {
-        if (n %% i == 0) {
-            return(FALSE)
-        }
-    }
-    return(TRUE)
-}
-```
-
-]
-
----
-
-class: inverse, center
-
-# .fancy[Intermission]
-
-<div class="countdown" id="timer_520ade61" data-warn-when="30" data-update-every="1" tabindex="0" style="top:1;right:0;bottom:0;left:0;margin:5%;font-size:8em;">
-<div class="countdown-controls"><button class="countdown-bump-down">&minus;</button><button class="countdown-bump-up">&plus;</button></div>
-<code class="countdown-time"><span class="countdown-digits minutes">05</span><span class="countdown-digits colon">:</span><span class="countdown-digits seconds">00</span></code>
 </div>
-
----
-
-
-
-class: inverse, middle
-
-# Week 13: .fancy[Monte Carlo Methods]
-
-### 1. Monte Carlo Simulation
-
-### BREAK
-
-### 2. .orange[Monte Carlo Integration]
-
----
-
-# .center[Discrete vs. continuous random numbers]
-
---
-
-.leftcol[
-
-### .center[Discrete]
-
-`sample()`&lt;br&gt;Takes random samples from vector `x`
-
-
-``` r
-sample_discrete &lt;- sample(
-  x       = c("heads", "tails"),
-  size    = 5,
-  replace = TRUE
-)
-
-sample_discrete
-```
-
-```
-#&gt; [1] "heads" "tails" "tails" "heads" "tails"
-```
-]
-
---
-
-.rightcol[
-
-### .center[Continuous]
-
-`runif()`&lt;br&gt;Takes random samples between bounds
-
-
-``` r
-sample_continuous &lt;- runif(
-  n   = 5,
-  min = 0,
-  max = 1
-)
-
-sample_continuous
-```
-
-```
-#&gt; [1] 0.26053556 0.77522196 0.02003059 0.79451214 0.50433068
-```
-
-]
-
----
-
-class: center
-
-# Monte Carlo Integration
-
-Integration = compute the area "under the curve"
-
---
-
-.leftcol[.left[
-
-Find the area of `\(y = x^2\)` between `\(4 &lt; x &lt; 8\)`
-
-&lt;img src="figs/quadratic-area-1.png" width="432" style="display: block; margin: auto;" /&gt;
-
-]]
-
---
-
-.rightcol[
-
-`\(\frac{\text{Area Under Curve}}{\text{Area of Rectangle}} = \frac{\text{# Points Under Curve}}{\text{# Total Points}}\)`
-&lt;br&gt;
-
-
-
-&lt;img src="figs/unnamed-chunk-30-1.png" width="576" style="display: block; margin: auto;" /&gt;
-
-]
-
----
-
-class: center
-
-.fira[.font150[Monte Carlo Integration]]
-
-`\(\frac{\text{Area Under Curve}}{\text{Area of Rectangle}} = \frac{\text{# Points Under Curve}}{\text{# Total Points}}\)`
-
-&lt;img src="figs/unnamed-chunk-31-1.png" width="576" style="display: block; margin: auto;" /&gt;
-
-`\(\text{Area Under Curve} = \text{Area of Rectangle} \left( \frac{\text{# Points Under Curve}}{\text{# Total Points}} \right)\)`
-
----
-
-.center[.fira[.font150[Monte Carlo Integration]]]
-
-.leftcol60[
-
-**Step 1**: Compute area of rectangle
-
-
-``` r
-area_rectangle &lt;- (8 - 4) * (8^2 - 0)
-area_rectangle
-```
-
-```
-#&gt; [1] 256
-```
-]
-
-.rightcol40[
-
-&lt;img src="figs/unnamed-chunk-33-1.png" width="576" style="display: block; margin: auto;" /&gt;
-
-]
-
----
-
-.center[.fira[.font150[Monte Carlo Integration]]]
-
-.leftcol60[
-
-**Step 2**: Simulate points
-
-
-``` r
-N &lt;- 100000
-points &lt;- tibble(
-*   x = runif(N, min = 4, max = 8),
-*   y = runif(N, min = 0, max = 8^2)) %&gt;%
-    mutate(belowCurve = y &lt; x^2)
-
-head(points)
-```
-
-```
-#&gt; # A tibble: 6 × 3
+</div>
+</div>
+</section>
+<section class="slide level0">
+
+<h1>A more complex simulation: <em>dice rolling</em></h1>
+<p>Simulated probability of getting sequence 1, 3, 5:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href=""></a>successes <span class="ot">&lt;-</span> rolls <span class="sc">%&gt;%</span></span>
+<span id="cb12-2"><a href=""></a>  <span class="fu">filter</span>(roll1 <span class="sc">==</span> <span class="dv">1</span> <span class="sc">&amp;</span> roll2 <span class="sc">==</span> <span class="dv">3</span> <span class="sc">&amp;</span> roll3 <span class="sc">==</span> <span class="dv">5</span>)</span>
+<span id="cb12-3"><a href=""></a></span>
+<span id="cb12-4"><a href=""></a><span class="fu">nrow</span>(successes) <span class="sc">/</span> N</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1] 0.0042</code></pre>
+</div>
+</div>
+<div class="fragment">
+<p><em>Actual</em> probability of getting sequence 1, 3, 5:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href=""></a>(<span class="dv">1</span><span class="sc">/</span><span class="dv">6</span>)<span class="sc">^</span><span class="dv">3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1] 0.00462963</code></pre>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level0">
+
+<section class="lexis-slide-title inverse">
+<h1 class="lexis-slide-title"></h1>
+<div class="cell">
+<div class="cell-output-display">
+<countdown-timer class="countdown" id="timer_40324380" minutes="15" seconds="0" warn-when="30" update-every="15" blink-colon="true" tabindex="0" style="top:0;right:0;--countdown-font-size:2em;"></countdown-timer>
+</div>
+</div>
+<h2 id="your-turn-coins-dice">Your Turn: Coins &amp; Dice</h2>
+<div class="col" style="flex:0 1 70%;width:70%">
+<p>Using the <code>sample()</code> function, conduct a monte carlo simulation to estimate the answers to these questions:</p>
+<ul>
+<li>If you flipped a coin 3 times in a row, what is the probability that you’ll get three “tails” in a row?</li>
+<li>If you rolled 2 dice, what is the probability that you’ll get “snake-eyes” (two 1’s)?</li>
+<li>If you rolled 2 dice, what is the probability that you’ll get an outcome that sums to 8?</li>
+</ul>
+</div>
+</section>
+</section>
+<section class="slide level0">
+
+<div class="font150">
+<p>When <code>replace = FALSE</code></p>
+</div>
+<p>Sometimes events cannot be independently simulated</p>
+<p><br></p>
+<div class="fragment">
+<p>What are the odds that 3 cards drawn from a 52-card deck will sum to 13?</p>
+<ul>
+<li>Aces = 1</li>
+<li>Jack = 10</li>
+<li>Queen = 10</li>
+<li>King = 10</li>
+</ul>
+</div>
+</section>
+<section class="slide level0">
+
+<div class="font150">
+<p>When <code>replace = FALSE</code></p>
+</div>
+<p>Sometimes events cannot be independently simulated</p>
+<p><br></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href=""></a>cards <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">seq</span>(<span class="dv">1</span>, <span class="dv">10</span>), <span class="dv">10</span>, <span class="dv">10</span>, <span class="dv">10</span>)</span>
+<span id="cb16-2"><a href=""></a>deck <span class="ot">&lt;-</span> <span class="fu">rep</span>(cards, <span class="dv">4</span>) <span class="co"># Rep because there are 4 suits</span></span>
+<span id="cb16-3"><a href=""></a><span class="fu">length</span>(deck)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1] 52</code></pre>
+</div>
+</div>
+<div class="fragment">
+<p>Draw 3 cards from the deck <em>without replacement</em>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18" data-code-line-numbers="1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href=""></a>draw <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="at">x =</span> deck, <span class="at">size =</span> <span class="dv">3</span>, <span class="at">replace =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb18-2"><a href=""></a>draw</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1]  1 10  2</code></pre>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level0">
+
+<div class="font150">
+<p>When <code>replace = FALSE</code></p>
+</div>
+<p><br></p>
+<p><strong>Note</strong>: You can’t draw more than 52 cards <em>without replacement</em>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href=""></a>draw <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="at">x =</span> deck, <span class="at">size =</span> <span class="dv">53</span>, <span class="at">replace =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-error">
+<pre><code>#&gt; Error in `sample.int()`:
+#&gt; ! cannot take a sample larger than the population when 'replace = FALSE'</code></pre>
+</div>
+</div>
+</section>
+<section class="slide level0">
+
+<h2>Using <code>map</code> to take draws <em>without</em> replacement</h2>
+<div class="font95 autofit">
+<p>What are the odds that 3 cards drawn from a 52-card deck will sum to 13?</p>
+<div class="fragment">
+<div class="cols-row">
+<div class="col">
+<p>Make a function that returns 3 cards in a data frame:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href=""></a>three_card_sum <span class="ot">&lt;-</span> <span class="cf">function</span>(deck) {</span>
+<span id="cb22-2"><a href=""></a>  cards <span class="ot">&lt;-</span> <span class="fu">sample</span>(</span>
+<span id="cb22-3"><a href=""></a>    <span class="at">x =</span> deck, </span>
+<span id="cb22-4"><a href=""></a>    <span class="at">size =</span> <span class="dv">3</span>, </span>
+<span id="cb22-5"><a href=""></a>    <span class="at">replace =</span> <span class="cn">FALSE</span></span>
+<span id="cb22-6"><a href=""></a>  )</span>
+<span id="cb22-7"><a href=""></a>  <span class="fu">return</span>(<span class="fu">sum</span>(cards))</span>
+<span id="cb22-8"><a href=""></a>}</span>
+<span id="cb22-9"><a href=""></a></span>
+<span id="cb22-10"><a href=""></a><span class="fu">three_card_sum</span>(deck)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1] 20</code></pre>
+</div>
+</div>
+</div>
+<div class="col fragment">
+<p>Repeat the 3-card draw <em>N</em> times:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href=""></a>N <span class="ot">&lt;-</span> <span class="dv">10000</span></span>
+<span id="cb24-2"><a href=""></a></span>
+<span id="cb24-3"><a href=""></a>three_card_sums <span class="ot">&lt;-</span> <span class="fu">map_int</span>(</span>
+<span id="cb24-4"><a href=""></a>  <span class="dv">1</span><span class="sc">:</span>N, </span>
+<span id="cb24-5"><a href=""></a>  <span class="cf">function</span>(x) <span class="fu">three_card_sum</span>(deck)</span>
+<span id="cb24-6"><a href=""></a>)</span>
+<span id="cb24-7"><a href=""></a></span>
+<span id="cb24-8"><a href=""></a>count <span class="ot">&lt;-</span> <span class="fu">sum</span>(three_card_sums <span class="sc">==</span> <span class="dv">13</span>)</span>
+<span id="cb24-9"><a href=""></a></span>
+<span id="cb24-10"><a href=""></a>count <span class="sc">/</span> N <span class="co"># Compute the probability</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1] 0.0367</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level0">
+
+<h2>Using <code>for</code> loop to take draws <em>without</em> replacement</h2>
+<p>What are the odds that 3 cards drawn from a 52-card deck will sum to 13?</p>
+<p><br></p>
+<p>Repeat the 3-card draw <em>N</em> times:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26" data-code-line-numbers="5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href=""></a>N <span class="ot">&lt;-</span> <span class="dv">10000</span></span>
+<span id="cb26-2"><a href=""></a>count <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb26-3"><a href=""></a></span>
+<span id="cb26-4"><a href=""></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>N) {</span>
+<span id="cb26-5"><a href=""></a>   draw <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="at">x =</span> deck, <span class="at">size =</span> <span class="dv">3</span>, <span class="at">replace =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb26-6"><a href=""></a>   <span class="cf">if</span> (<span class="fu">sum</span>(draw) <span class="sc">==</span> <span class="dv">13</span>) {</span>
+<span id="cb26-7"><a href=""></a>      count <span class="ot">&lt;-</span> count <span class="sc">+</span> <span class="dv">1</span></span>
+<span id="cb26-8"><a href=""></a>   }</span>
+<span id="cb26-9"><a href=""></a>}</span>
+<span id="cb26-10"><a href=""></a></span>
+<span id="cb26-11"><a href=""></a>count <span class="sc">/</span> N <span class="co"># Compute the probability</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1] 0.0359</code></pre>
+</div>
+</div>
+</section>
+<section class="slide level0">
+
+<section class="lexis-slide-title inverse">
+<h1 class="lexis-slide-title"></h1>
+<div class="font95 autofit">
+<div class="cell">
+<div class="cell-output-display">
+<countdown-timer class="countdown" id="timer_ff002497" minutes="15" seconds="0" warn-when="30" update-every="15" blink-colon="true" tabindex="0" style="top:0;right:0;--countdown-font-size:2em;"></countdown-timer>
+</div>
+</div>
+<div id="your-turn-cards" class="h2">
+Your Turn: Cards
+</div>
+<p>Use the <code>sample()</code> function and a monte carlo simulation to estimate the answers to these questions:</p>
+<div class="cols-row">
+<div class="col">
+<ul>
+<li>What are the odds that four cards drawn from a 52-card deck will have the same suit?</li>
+<li>What are the odds that five cards drawn from a 52-card deck will sum to a prime number?</li>
+</ul>
+<p>For face cards, assign numbers like this:</p>
+<ul>
+<li>Aces = 1</li>
+<li>Jack = 10</li>
+<li>Queen = 10</li>
+<li>King = 10</li>
+</ul>
+</div>
+<div class="col">
+<p><strong>Hint</strong>: use <code>isPrime()</code> to help:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href=""></a>isPrime <span class="ot">&lt;-</span> <span class="cf">function</span>(n) {</span>
+<span id="cb28-2"><a href=""></a>    <span class="cf">if</span> (n <span class="sc">==</span> <span class="dv">2</span>) { <span class="fu">return</span>(<span class="cn">TRUE</span>) }</span>
+<span id="cb28-3"><a href=""></a>    <span class="cf">for</span> (i <span class="cf">in</span> <span class="fu">seq</span>(<span class="dv">2</span>, n<span class="dv">-1</span>)) {</span>
+<span id="cb28-4"><a href=""></a>        <span class="cf">if</span> (n <span class="sc">%%</span> i <span class="sc">==</span> <span class="dv">0</span>) {</span>
+<span id="cb28-5"><a href=""></a>            <span class="fu">return</span>(<span class="cn">FALSE</span>)</span>
+<span id="cb28-6"><a href=""></a>        }</span>
+<span id="cb28-7"><a href=""></a>    }</span>
+<span id="cb28-8"><a href=""></a>    <span class="fu">return</span>(<span class="cn">TRUE</span>)</span>
+<span id="cb28-9"><a href=""></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section class="slide level0">
+
+<section id="intermission" class="inverse center">
+<h1><span class="fancy">Intermission</span></h1>
+<div class="cell">
+<div class="cell-output-display">
+<countdown-timer class="countdown" id="timer_72e83c84" minutes="5" seconds="0" warn-when="30" update-every="1" tabindex="0" style="top:1;right:0;bottom:0;left:0;--countdown-margin:5%;--countdown-font-size:8em;"></countdown-timer>
+</div>
+</div>
+</section>
+</section>
+<section class="slide level0">
+
+<section id="week-13-monte-carlo-methods-2" class="inverse middle">
+<h1>Week 13: <span class="fancy">Monte Carlo Methods</span></h1>
+<div style="height: 1.5em;">
+
+</div>
+<h3 id="monte-carlo-simulation-2">1. Monte Carlo Simulation</h3>
+<div style="height: 0.5em;">
+
+</div>
+<h3 id="break-2">BREAK</h3>
+<div style="height: 0.5em;">
+
+</div>
+<h3 id="monte-carlo-integration-2">2. <span class="orange">Monte Carlo Integration</span></h3>
+</section>
+</section>
+<section class="slide level0">
+
+<h1><span class="center">Discrete vs.&nbsp;continuous random numbers</span></h1>
+<div class="fragment">
+<div class="cols-row">
+<div class="col">
+<div id="discrete" class="h3">
+<span class="center">Discrete</span>
+</div>
+<p><code>sample()</code><br>Takes random samples from vector <code>x</code></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href=""></a>sample_discrete <span class="ot">&lt;-</span> <span class="fu">sample</span>(</span>
+<span id="cb29-2"><a href=""></a>  <span class="at">x       =</span> <span class="fu">c</span>(<span class="st">"heads"</span>, <span class="st">"tails"</span>),</span>
+<span id="cb29-3"><a href=""></a>  <span class="at">size    =</span> <span class="dv">5</span>,</span>
+<span id="cb29-4"><a href=""></a>  <span class="at">replace =</span> <span class="cn">TRUE</span></span>
+<span id="cb29-5"><a href=""></a>)</span>
+<span id="cb29-6"><a href=""></a></span>
+<span id="cb29-7"><a href=""></a>sample_discrete</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1] "tails" "heads" "heads" "tails" "tails"</code></pre>
+</div>
+</div>
+</div>
+<div class="col fragment">
+<div id="continuous" class="h3">
+<span class="center">Continuous</span>
+</div>
+<p><code>runif()</code><br>Takes random samples between bounds</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href=""></a>sample_continuous <span class="ot">&lt;-</span> <span class="fu">runif</span>(</span>
+<span id="cb31-2"><a href=""></a>  <span class="at">n   =</span> <span class="dv">5</span>,</span>
+<span id="cb31-3"><a href=""></a>  <span class="at">min =</span> <span class="dv">0</span>,</span>
+<span id="cb31-4"><a href=""></a>  <span class="at">max =</span> <span class="dv">1</span></span>
+<span id="cb31-5"><a href=""></a>)</span>
+<span id="cb31-6"><a href=""></a></span>
+<span id="cb31-7"><a href=""></a>sample_continuous</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1] 0.30659140 0.76993648 0.09866314 0.10585877 0.49514153</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level0">
+
+<section id="monte-carlo-integration-3" class="center">
+<h1>Monte Carlo Integration</h1>
+<p>Integration = compute the area “under the curve”</p>
+<div class="fragment">
+<div class="cols-row">
+<div class="col left">
+<p>Find the area of <span class="math inline">\(y = x^2\)</span> between <span class="math inline">\(4 &lt; x &lt; 8\)</span></p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="figs/quadratic-area-1.png" class="quarto-figure quarto-figure-center" width="576"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="col fragment">
+<p><span class="math inline">\(\frac{\text{Area Under Curve}}{\text{Area of Rectangle}} = \frac{\text{# Points Under Curve}}{\text{# Total Points}}\)</span> <br></p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="figs/unnamed-chunk-30-1.png" class="quarto-figure quarto-figure-center" width="768"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section class="slide level0">
+
+<section class="lexis-slide-title center">
+<h1 class="lexis-slide-title"></h1>
+<div class="fira font150">
+<p>Monte Carlo Integration</p>
+</div>
+<p><span class="math inline">\(\frac{\text{Area Under Curve}}{\text{Area of Rectangle}} = \frac{\text{# Points Under Curve}}{\text{# Total Points}}\)</span></p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="figs/unnamed-chunk-31-1.png" class="quarto-figure quarto-figure-center" width="768"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="math inline">\(\text{Area Under Curve} = \text{Area of Rectangle} \left( \frac{\text{# Points Under Curve}}{\text{# Total Points}} \right)\)</span></p>
+</section>
+</section>
+<section class="slide level0">
+
+<div class="center">
+<div class="fira font150">
+<p>Monte Carlo Integration</p>
+</div>
+</div>
+<div class="cols-row">
+<div class="col" style="flex:0 1 60%;width:60%">
+<p><strong>Step 1</strong>: Compute area of rectangle</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href=""></a>area_rectangle <span class="ot">&lt;-</span> (<span class="dv">8</span> <span class="sc">-</span> <span class="dv">4</span>) <span class="sc">*</span> (<span class="dv">8</span><span class="sc">^</span><span class="dv">2</span> <span class="sc">-</span> <span class="dv">0</span>)</span>
+<span id="cb33-2"><a href=""></a>area_rectangle</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1] 256</code></pre>
+</div>
+</div>
+</div>
+<div class="col" style="flex:0 1 40%;width:40%">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="figs/unnamed-chunk-33-1.png" class="quarto-figure quarto-figure-center" width="768"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level0">
+
+<div class="font90 autofit">
+<div class="center">
+<div class="fira font150">
+<p>Monte Carlo Integration</p>
+</div>
+</div>
+<div class="cols-row">
+<div class="col" style="flex:0 1 60%;width:60%">
+<p><strong>Step 2</strong>: Simulate points</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35" data-code-line-numbers="3,4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href=""></a>N <span class="ot">&lt;-</span> <span class="dv">100000</span></span>
+<span id="cb35-2"><a href=""></a>points <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb35-3"><a href=""></a>    <span class="at">x =</span> <span class="fu">runif</span>(N, <span class="at">min =</span> <span class="dv">4</span>, <span class="at">max =</span> <span class="dv">8</span>),</span>
+<span id="cb35-4"><a href=""></a>    <span class="at">y =</span> <span class="fu">runif</span>(N, <span class="at">min =</span> <span class="dv">0</span>, <span class="at">max =</span> <span class="dv">8</span><span class="sc">^</span><span class="dv">2</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb35-5"><a href=""></a>    <span class="fu">mutate</span>(<span class="at">belowCurve =</span> y <span class="sc">&lt;</span> x<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb35-6"><a href=""></a></span>
+<span id="cb35-7"><a href=""></a><span class="fu">head</span>(points)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; # A tibble: 6 x 3
 #&gt;       x     y belowCurve
 #&gt;   &lt;dbl&gt; &lt;dbl&gt; &lt;lgl&gt;     
-#&gt; 1  5.18  6.03 TRUE      
-#&gt; 2  7.61 62.2  FALSE     
-#&gt; 3  4.34 56.1  FALSE     
-#&gt; 4  5.35  3.65 TRUE      
-#&gt; 5  7.58 42.3  TRUE      
-#&gt; 6  4.13 44.2  FALSE
-```
-
-]
-
-.rightcol40[
-
-&lt;img src="figs/unnamed-chunk-35-1.png" width="576" style="display: block; margin: auto;" /&gt;
-
-]
-
----
-
-.center[.fira[.font150[Monte Carlo Integration]]]
-
-.leftcol70[
-
-**Step 3**: Compute area under curve
-
-
-``` r
-N &lt;- 100000
-points &lt;- tibble(
-    x = runif(N, min = 4, max = 8),
-    y = runif(N, min = 0, max = 8^2)) %&gt;%
-    mutate(belowCurve = y &lt; x^2)
-
-*points_ratio &lt;- sum(points$belowCurve) / N
-points_ratio
-```
-
-```
-#&gt; [1] 0.58226
-```
-
-``` r
-*area_under_curve &lt;- area_rectangle * points_ratio
-area_under_curve
-```
-
-```
-#&gt; [1] 149.0586
-```
-]
-
-.rightcol30[
-
-&lt;img src="figs/unnamed-chunk-37-1.png" width="576" style="display: block; margin: auto;" /&gt;
-
-]
-
----
-
-### How did we do?
-
-Simulated area under curve:
-
-
-``` r
-area_under_curve
-```
-
-```
-#&gt; [1] 149.0586
-```
-
---
-
-Actual area under curve:
-
-`\(\int_{4}^{8} x^2 \mathrm{dx} = \left ( \frac{x^3}{3} \right ) \Big|_4^8 = \frac{8^3}{3} - \frac{4^3}{3} = 149.33\bar{3}\)`
-
---
-
-% Error:
-
-
-``` r
-true_area &lt;- ((8^3 / 3) - (4^3 / 3))
-100*((area_under_curve - true_area) / true_area)
-```
-
-```
-#&gt; [1] -0.184
-```
-
----
-
-# Monte Carlo `\(\pi\)`
-
---
-
-.leftcol[
-&lt;img src="images/pi.png" width="90%" /&gt;
-
-]
-
---
-
-.rightcol45[
-
-Area of a circle:
-
-`\(\quad\quad A_{circle} = \pi r^2\)`
-
-Area of square containing circle:
-
-`\(\quad\quad A_{square} = 4r^2\)`
-
-]
-
----
-
-# Monte Carlo `\(\pi\)`
-
-.leftcol[
-
-&lt;img src="images/pi.png" width="90%" /&gt;
-
-]
-
-.rightcol45[
-
-Area of a circle:
-
-`\(\quad\quad A_{circle} = \pi r^2\)`
-
-Area of square containing circle:
-
-`\(\quad\quad A_{square} = 4r^2\)`
-
-Ratio of areas = `\(\pi / 4\)`:
-
-`\(\quad\quad \frac{A_{circle}}{A_{square}} = \dfrac{\pi r^2}{4r^2} = \dfrac{\pi}{4}\)`
-
-]
-
----
-
-# Monte Carlo `\(\pi\)`
-
-.leftcol[
-
-&lt;img src="images/pi.png" width="90%" /&gt;
-
-]
-
-.rightcol45[
-
-Area of a circle:
-
-`\(\quad\quad A_{circle} = \pi r^2\)`
-
-Area of square containing circle:
-
-`\(\quad\quad A_{square} = 4r^2\)`
-
-Ratio of areas = `\(\pi / 4\)`:
-
-`\(\quad\quad \frac{A_{circle}}{A_{square}} = \dfrac{\pi r^2}{4r^2} = \dfrac{\pi}{4}\)`
-
-`\(\pi = 4 \left( \frac{A_{circle}}{A_{square}} \right)\)`
-
-]
-
----
-
-name: tps3
-class: inverse
-
-<div class="countdown" id="timer_33f3dd8f" data-warn-when="30" data-update-every="15" data-blink-colon="true" tabindex="0" style="top:0;right:0;font-size:2em;">
-<div class="countdown-controls"><button class="countdown-bump-down">&minus;</button><button class="countdown-bump-up">&plus;</button></div>
-<code class="countdown-time"><span class="countdown-digits minutes">15</span><span class="countdown-digits colon">:</span><span class="countdown-digits seconds">00</span></code>
+#&gt; 1  6.96  15.0 TRUE      
+#&gt; 2  6.68  60.6 FALSE     
+#&gt; 3  5.71  32.4 TRUE      
+#&gt; 4  5.32  62.5 FALSE     
+#&gt; 5  4.31  27.3 FALSE     
+#&gt; 6  7.40  10.6 TRUE</code></pre>
+</div>
+</div>
+</div>
+<div class="col" style="flex:0 1 40%;width:40%">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="figs/unnamed-chunk-35-1.png" class="quarto-figure quarto-figure-center" width="768"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level0">
+
+<div class="center">
+<div class="fira font150">
+<p>Monte Carlo Integration</p>
+</div>
+</div>
+<div class="cols-row">
+<div class="col" style="flex:0 1 70%;width:70%">
+<p><strong>Step 3</strong>: Compute area under curve</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37" data-code-line-numbers="7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href=""></a>N <span class="ot">&lt;-</span> <span class="dv">100000</span></span>
+<span id="cb37-2"><a href=""></a>points <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb37-3"><a href=""></a>    <span class="at">x =</span> <span class="fu">runif</span>(N, <span class="at">min =</span> <span class="dv">4</span>, <span class="at">max =</span> <span class="dv">8</span>),</span>
+<span id="cb37-4"><a href=""></a>    <span class="at">y =</span> <span class="fu">runif</span>(N, <span class="at">min =</span> <span class="dv">0</span>, <span class="at">max =</span> <span class="dv">8</span><span class="sc">^</span><span class="dv">2</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb37-5"><a href=""></a>    <span class="fu">mutate</span>(<span class="at">belowCurve =</span> y <span class="sc">&lt;</span> x<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb37-6"><a href=""></a></span>
+<span id="cb37-7"><a href=""></a>points_ratio <span class="ot">&lt;-</span> <span class="fu">sum</span>(points<span class="sc">$</span>belowCurve) <span class="sc">/</span> N</span>
+<span id="cb37-8"><a href=""></a>points_ratio</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1] 0.58252</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39" data-code-line-numbers="1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href=""></a>area_under_curve <span class="ot">&lt;-</span> area_rectangle <span class="sc">*</span> points_ratio</span>
+<span id="cb39-2"><a href=""></a>area_under_curve</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1] 149.1251</code></pre>
+</div>
+</div>
+</div>
+<div class="col" style="flex:0 1 30%;width:30%">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="figs/unnamed-chunk-38-1.png" class="quarto-figure quarto-figure-center" width="768"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level0">
+
+<h3 id="how-did-we-do">How did we do?</h3>
+<p>Simulated area under curve:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href=""></a>area_under_curve</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1] 149.1251</code></pre>
+</div>
+</div>
+<div class="fragment">
+<p>Actual area under curve:</p>
+<p><span class="math inline">\(\int_{4}^{8} x^2 \mathrm{dx} = \left ( \frac{x^3}{3} \right ) \Big|_4^8 = \frac{8^3}{3} - \frac{4^3}{3} = 149.33\bar{3}\)</span></p>
+</div>
+<div class="fragment">
+<p>% Error:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href=""></a>true_area <span class="ot">&lt;-</span> ((<span class="dv">8</span><span class="sc">^</span><span class="dv">3</span> <span class="sc">/</span> <span class="dv">3</span>) <span class="sc">-</span> (<span class="dv">4</span><span class="sc">^</span><span class="dv">3</span> <span class="sc">/</span> <span class="dv">3</span>))</span>
+<span id="cb43-2"><a href=""></a><span class="dv">100</span><span class="sc">*</span>((area_under_curve <span class="sc">-</span> true_area) <span class="sc">/</span> true_area)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1] -0.1394286</code></pre>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level0">
+
+<h1>Monte Carlo <span class="math inline">\(\pi\)</span></h1>
+<div class="fragment">
+<div class="cols-row">
+<div class="col">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="images/pi.png" style="width:90.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="col fragment" style="flex:0 1 45%;width:45%">
+<p>Area of a circle:</p>
+<p><span class="math inline">\(\quad\quad A_{circle} = \pi r^2\)</span></p>
+<p>Area of square containing circle:</p>
+<p><span class="math inline">\(\quad\quad A_{square} = 4r^2\)</span></p>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level0">
+
+<h1>Monte Carlo <span class="math inline">\(\pi\)</span></h1>
+<div class="cols-row">
+<div class="col">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="images/pi.png" style="width:90.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="col" style="flex:0 1 45%;width:45%">
+<p>Area of a circle:</p>
+<p><span class="math inline">\(\quad\quad A_{circle} = \pi r^2\)</span></p>
+<p>Area of square containing circle:</p>
+<p><span class="math inline">\(\quad\quad A_{square} = 4r^2\)</span></p>
+<p>Ratio of areas = <span class="math inline">\(\pi / 4\)</span>:</p>
+<p><span class="math inline">\(\quad\quad \frac{A_{circle}}{A_{square}} = \dfrac{\pi r^2}{4r^2} = \dfrac{\pi}{4}\)</span></p>
+</div>
+</div>
+</section>
+<section class="slide level0">
+
+<h1>Monte Carlo <span class="math inline">\(\pi\)</span></h1>
+<div class="cols-row">
+<div class="col">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="images/pi.png" style="width:90.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="col" style="flex:0 1 45%;width:45%">
+<p>Area of a circle:</p>
+<p><span class="math inline">\(\quad\quad A_{circle} = \pi r^2\)</span></p>
+<p>Area of square containing circle:</p>
+<p><span class="math inline">\(\quad\quad A_{square} = 4r^2\)</span></p>
+<p>Ratio of areas = <span class="math inline">\(\pi / 4\)</span>:</p>
+<p><span class="math inline">\(\quad\quad \frac{A_{circle}}{A_{square}} = \dfrac{\pi r^2}{4r^2} = \dfrac{\pi}{4}\)</span></p>
+<p><span class="math inline">\(\pi = 4 \left( \frac{A_{circle}}{A_{square}} \right)\)</span></p>
+</div>
+</div>
+</section>
+<section class="slide level0">
+
+<section class="lexis-slide-title inverse">
+<h1 class="lexis-slide-title"></h1>
+<div class="cell">
+<div class="cell-output-display">
+<countdown-timer class="countdown" id="timer_13fbdff6" minutes="15" seconds="0" warn-when="30" update-every="15" blink-colon="true" tabindex="0" style="top:0;right:0;--countdown-font-size:2em;"></countdown-timer>
+</div>
+</div>
+<h2 id="your-turn-estimate-pi">Your Turn: Estimate <span class="math inline">\(\pi\)</span></h2>
+<div class="cols-row">
+<div class="col" style="flex:0 1 30%;width:30%">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="figs/cirle-points-1.png" width="480"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="math inline">\(\pi = 4 \left( \frac{A_{circle}}{A_{square}} \right)\)</span></p>
+</div>
+<div class="col font90" style="flex:0 1 70%;width:70%">
+<ol type="1">
+<li><p>Create a tibble with variables <code>x</code> and <code>y</code> that each contain 10,000 random points between -1 and 1, representing the (x, y) coordinates to a random point inside a square of side length 2 centered at <code>(x, y) = (0, 0)</code>. <strong>Hint</strong>: use <code>runif()</code></p></li>
+<li><p>Create a new column, <code>radius</code>, that is equal to the distance to each <code>(x, y)</code> point from the center of the square.</p></li>
+<li><p>Create a new column, <code>pointInCircle</code>, that is <code>TRUE</code> if the point lies <em>within</em> the circle inscribed in the square, and <code>FALSE</code> otherwise.</p></li>
+<li><p>Create the scatterplot on the left (don’t worry about the precise colors, dimensions, etc.).</p></li>
+<li><p>Estimate <span class="math inline">\(\pi\)</span> by multiplying 4 times the ratio of points inside the circle to the total number of points</p></li>
+</ol>
+</div>
+</div>
+</section>
+</section>
+<section class="slide level0">
+
+<section class="lexis-slide-title center middle inverse">
+<h1 class="lexis-slide-title"></h1>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/monte_hall.jpg" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section class="slide level0">
+
+<section class="lexis-slide-title inverse">
+<h1 class="lexis-slide-title"></h1>
+<div class="cell">
+<div class="cell-output-display">
+<countdown-timer class="countdown" id="timer_f7a9d7f5" minutes="15" seconds="0" warn-when="30" update-every="15" blink-colon="true" tabindex="0" style="top:0;right:0;--countdown-font-size:2em;"></countdown-timer>
+</div>
+</div>
+<h2 id="your-turn-monte-hall-problem">Your Turn: Monte Hall Problem</h2>
+<div class="cols-row">
+<div class="col" style="flex:0 1 40%;width:40%">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="images/monte_hall.jpg" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<ol type="1">
+<li>You choose door 1, 2, or 3</li>
+<li>One door is removed</li>
+<li>Should you swap doors?</li>
+</ol>
+</div>
+<div class="col font90" style="flex:0 1 60%;width:60%">
+<p>In this simulation, the prize is always behind door #1:</p>
+<ul>
+<li>If you choose door #1, you must KEEP it to win.</li>
+<li>If you choose door #2 or #3, you must SWAP to win.</li>
+</ul>
+<ol type="1">
+<li>Create the tibble, <code>choices</code>, with two variables:</li>
+</ol>
+<ul>
+<li><code>door</code> contains the first door chosen (<code>1</code>, <code>2</code>, or <code>3</code>)</li>
+<li><code>swap</code> contains a logical (<code>TRUE</code> or <code>FALSE</code>) for whether the contestant swaps doors. <strong>Hint</strong>: use <code>sample()</code></li>
+</ul>
+<ol start="2" type="1">
+<li><p>Create a new tibble, <code>wins</code>, which contains only the rows from <code>choices</code> that resulted in a win.</p></li>
+<li><p>Compute the percentage of times the contestant won after swapping doors.</p></li>
+</ol>
+</div>
+</div>
+</section>
+</section>
+<section class="slide level0">
+
+<h1>Reminders</h1>
+<div class="fragment">
+<h3 id="please-fill-the-gw-course-feedback-see-slack-announcement">1) Please fill the <a href="https://gwu.smartevals.com/">GW course feedback</a> (see slack announcement)</h3>
+</div>
+<div class="fragment">
+<h3 id="final-is-thursday-may-07-300pm-500pm-same-room">2) Final is <a href="https://my.gwu.edu/mod/exam_schedules/?x=E">Thursday, May 07, 3:00pm-5:00pm, same room</a></h3>
 </div>
 
-## Your Turn: Estimate `\(\pi\)`
+</section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
 
-.leftcol30[
+</div></div>
 
-&lt;img src="figs/cirle-points-1.png" width="360" /&gt;
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="index_files/libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="index_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="index_files/libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="index_files/libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="index_files/libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="index_files/libs/revealjs/plugin/quarto-support/support.js"></script>
+  
 
-`\(\pi = 4 \left( \frac{A_{circle}}{A_{square}} \right)\)`
+  <script src="index_files/libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="index_files/libs/revealjs/plugin/search/search.js"></script>
+  <script src="index_files/libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="index_files/libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
 
-]
-.rightcol70[.font90[
+  <script>
 
-1. Create a tibble with variables `x` and `y` that each contain 10,000 random points between -1 and 1, representing the (x, y) coordinates to a random point inside a square of side length 2 centered at `(x, y) = (0, 0)`. **Hint**: use `runif()`
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': false,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'pdfMaxPagesPerSlide': 1,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: true,
 
-2. Create a new column, `radius`, that is equal to the distance to each `(x, y)` point from the center of the square.
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
 
-3. Create a new column, `pointInCircle`, that is `TRUE` if the point lies _within_ the circle inscribed in the square, and `FALSE` otherwise.
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
 
-4. Create the scatterplot on the left (don't worry about the precise colors, dimensions, etc.).
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
 
-5. Estimate `\(\pi\)` by multiplying 4 times the ratio of points inside the circle to the total number of points
+        // Display a presentation progress bar
+        progress: false,
 
-]]
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
 
----
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
 
-class: center, middle, inverse
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
 
-&lt;img src="images/monte_hall.jpg" width="80%" style="display: block; margin: auto;" /&gt;
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
 
----
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
 
-name: tps4
-class: inverse
+        // Push each slide change to the browser history
+        history: true,
 
-<div class="countdown" id="timer_d939591e" data-warn-when="30" data-update-every="15" data-blink-colon="true" tabindex="0" style="top:0;right:0;font-size:2em;">
-<div class="countdown-controls"><button class="countdown-bump-down">&minus;</button><button class="countdown-bump-up">&plus;</button></div>
-<code class="countdown-time"><span class="countdown-digits minutes">15</span><span class="countdown-digits colon">:</span><span class="countdown-digits seconds">00</span></code>
-</div>
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
 
-## Your Turn: Monte Hall Problem
+        // Enable the slide overview mode
+        overview: true,
 
-.leftcol40[
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
 
-&lt;img src="images/monte_hall.jpg" width="80%" /&gt;
+        // Vertical centering of slides
+        center: false,
 
-1. You choose door 1, 2, or 3
-2. One door is removed
-3. Should you swap doors?
+        // Enables touch navigation on devices with touch input
+        touch: true,
 
-]
+        // Loop the presentation
+        loop: false,
 
-.rightcol60[.font90[
+        // Change the presentation direction to be RTL
+        rtl: false,
 
-In this simulation, the prize is always behind door #1:
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
 
-- If you choose door #1, you must KEEP it to win.
-- If you choose door #2 or #3, you must SWAP to win.
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
 
-1) Create the tibble, `choices`, with two variables:
-- `door` contains the first door chosen (`1`, `2`, or `3`)
-- `swap` contains a logical (`TRUE` or `FALSE`) for whether the contestant swaps doors. **Hint**: use `sample()`
+        // Turns fragments on and off globally
+        fragments: true,
 
-2) Create a new tibble, `wins`, which contains only the rows from `choices` that resulted in a win.
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: true,
 
-3) Compute the percentage of times the contestant won after swapping doors.
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
 
-]]
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
 
----
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
 
-# Reminders
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
 
---
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
 
-### 1) Please fill the [GW course feedback](https://gwu.smartevals.com/) (see slack announcement)
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
 
---
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
 
-### 2) Final is [Thursday, May 07, 3:00pm-5:00pm, same room](https://my.gwu.edu/mod/exam_schedules/?x=E)
-    </textarea>
-<style data-target="print-only">@media screen {.remark-slide-container{display:block;}.remark-slide-scaler{box-shadow:none;}}</style>
-<script src="https://remarkjs.com/downloads/remark-latest.min.js"></script>
-<script>var slideshow = remark.create({
-  "highlightStyle": "github",
-  "highlightLines": true,
-  "countIncrementalSlides": false,
-  "ratio": "16:9"
-});
-if (window.HTMLWidgets) slideshow.on('afterShowSlide', function (slide) {
-  window.dispatchEvent(new Event('resize'));
-});
-(function(d) {
-  var s = d.createElement("style"), r = d.querySelector(".remark-slide-scaler");
-  if (!r) return;
-  s.type = "text/css"; s.innerHTML = "@page {size: " + r.style.width + " " + r.style.height +"; }";
-  d.head.appendChild(s);
-})(document);
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
 
-(function(d) {
-  var el = d.getElementsByClassName("remark-slides-area");
-  if (!el) return;
-  var slide, slides = slideshow.getSlides(), els = el[0].children;
-  for (var i = 1; i < slides.length; i++) {
-    slide = slides[i];
-    if (slide.properties.continued === "true" || slide.properties.count === "false") {
-      els[i - 1].className += ' has-continuation';
-    }
-  }
-  var s = d.createElement("style");
-  s.type = "text/css"; s.innerHTML = "@media print { .has-continuation { display: none; } }";
-  d.head.appendChild(s);
-})(document);
-// delete the temporary CSS (for displaying all slides initially) when the user
-// starts to view slides
-(function() {
-  var deleted = false;
-  slideshow.on('beforeShowSlide', function(slide) {
-    if (deleted) return;
-    var sheets = document.styleSheets, node;
-    for (var i = 0; i < sheets.length; i++) {
-      node = sheets[i].ownerNode;
-      if (node.dataset["target"] !== "print-only") continue;
-      node.parentNode.removeChild(node);
-    }
-    deleted = true;
-  });
-})();
-// add `data-at-shortcutkeys` attribute to <body> to resolve conflicts with JAWS
-// screen reader (see PR #262)
-(function(d) {
-  let res = {};
-  d.querySelectorAll('.remark-help-content table tr').forEach(tr => {
-    const t = tr.querySelector('td:nth-child(2)').innerText;
-    tr.querySelectorAll('td:first-child .key').forEach(key => {
-      const k = key.innerText;
-      if (/^[a-z]$/.test(k)) res[k] = t;  // must be a single letter (key)
-    });
-  });
-  d.body.setAttribute('data-at-shortcutkeys', JSON.stringify(res));
-})(document);
-(function() {
-  "use strict"
-  // Replace <script> tags in slides area to make them executable
-  var scripts = document.querySelectorAll(
-    '.remark-slides-area .remark-slide-container script'
-  );
-  if (!scripts.length) return;
-  for (var i = 0; i < scripts.length; i++) {
-    var s = document.createElement('script');
-    var code = document.createTextNode(scripts[i].textContent);
-    s.appendChild(code);
-    var scriptAttrs = scripts[i].attributes;
-    for (var j = 0; j < scriptAttrs.length; j++) {
-      s.setAttribute(scriptAttrs[j].name, scriptAttrs[j].value);
-    }
-    scripts[i].parentElement.replaceChild(s, scripts[i]);
-  }
-})();
-(function() {
-  var links = document.getElementsByTagName('a');
-  for (var i = 0; i < links.length; i++) {
-    if (/^(https?:)?\/\//.test(links[i].getAttribute('href'))) {
-      links[i].target = '_blank';
-    }
-  }
-})();
-// adds .remark-code-has-line-highlighted class to <pre> parent elements
-// of code chunks containing highlighted lines with class .remark-code-line-highlighted
-(function(d) {
-  const hlines = d.querySelectorAll('.remark-code-line-highlighted');
-  const preParents = [];
-  const findPreParent = function(line, p = 0) {
-    if (p > 1) return null; // traverse up no further than grandparent
-    const el = line.parentElement;
-    return el.tagName === "PRE" ? el : findPreParent(el, ++p);
-  };
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
 
-  for (let line of hlines) {
-    let pre = findPreParent(line);
-    if (pre && !preParents.includes(pre)) preParents.push(pre);
-  }
-  preParents.forEach(p => p.classList.add("remark-code-has-line-highlighted"));
-})(document);</script>
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
 
-<script>
-slideshow._releaseMath = function(el) {
-  var i, text, code, codes = el.getElementsByTagName('code');
-  for (i = 0; i < codes.length;) {
-    code = codes[i];
-    if (code.parentNode.tagName !== 'PRE' && code.childElementCount === 0) {
-      text = code.textContent;
-      if (/^\\\((.|\s)+\\\)$/.test(text) || /^\\\[(.|\s)+\\\]$/.test(text) ||
-          /^\$\$(.|\s)+\$\$$/.test(text) ||
-          /^\\begin\{([^}]+)\}(.|\s)+\\end\{[^}]+\}$/.test(text)) {
-        code.outerHTML = code.innerHTML;  // remove <code></code>
-        continue;
+        // Enable slide navigation via mouse wheel
+        mouseWheel: true,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1600,
+
+        height: 900,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script>
+    // ---- Handheld portrait support (touch devices only) ------------------------
+    // lexis.scss rotates <body> 90deg clockwise on a portrait viewport whose primary
+    // pointer is a finger, so the landscape stage uses the screen's long side (see
+    // "Handheld portrait" there). Desktops stay upright at any window size, so
+    // nothing in this file does anything there.
+    //
+    // The CSS handles what the deck LOOKS like. This file handles the two things CSS
+    // cannot: keeping reveal's scale correct across a flip, and making swipes follow
+    // the rotated picture instead of the raw screen axes.
+    (function () {
+      // Must state the SAME condition as the SCSS media query, `pointer: coarse`
+      // included. Testing orientation alone would report "rotated" on a desktop
+      // window dragged narrow, where the CSS deliberately leaves the deck upright,
+      // and the swipe remap below would then fight input that was never rotated.
+      var mq = window.matchMedia('(orientation: portrait) and (pointer: coarse)');
+      var rotated = function () { return mq.matches; };
+
+      // ---- 1. Relayout after a flip ----
+      // Reveal reads its scale from `.reveal`'s pre-transform box, so the rotation
+      // alone is usually enough. What is not reliable is the TIMING on a real
+      // device: turning a phone fires resize while the media query, the visual
+      // viewport and the URL bar are all still settling, so reveal can measure a
+      // stale box and leave the deck mis-scaled until the next interaction — and
+      // since lexis derives its letterbox from `--slide-scale`, a stale scale also
+      // means a stale gray band. Re-run layout after the flip, once on the following
+      // frame, and once more after the toolbar animation.
+      var relayout = function () {
+        if (!window.Reveal || !Reveal.layout) return;
+        Reveal.layout();
+        requestAnimationFrame(function () { Reveal.layout(); });
+        setTimeout(function () { Reveal.layout(); }, 300);
+      };
+      if (mq.addEventListener) mq.addEventListener('change', relayout);
+      else if (mq.addListener) mq.addListener(relayout); // Safari < 14
+      window.addEventListener('orientationchange', relayout);
+
+      // ---- 2. Swipe remap ----
+      // Pointer/touch events report SCREEN coordinates; a CSS transform does not
+      // rotate them. Reveal navigates on screen deltaX, so once the page is rotated
+      // the viewer has to swipe along the axis they SEE as vertical.
+      //
+      // The page is rotated 90deg clockwise: page +x is drawn along screen +y, and
+      // page +y along screen -x. Reading the slide means turning the device 90deg
+      // counter-clockwise, after which, from the viewer's point of view:
+      //
+      //   swipe left   -> screen dy < 0   -> Reveal.right()  (advance)
+      //   swipe right  -> screen dy > 0   -> Reveal.left()
+      //   swipe up     -> screen dx > 0   -> Reveal.down()
+      //   swipe down   -> screen dx < 0   -> Reveal.up()
+      //
+      // Directions mirror reveal's own convention, where swiping left advances.
+      //
+      // Reveal binds its touch controller ONCE at init, so
+      // `Reveal.configure({touch: false})` afterwards does nothing. Its events are
+      // instead caught on window in the CAPTURE phase and stopped there, so they
+      // never reach the `.reveal` element's listener. Suppression only happens while
+      // rotated, leaving reveal's normal handling untouched in landscape.
+      //
+      // Bind the SAME event family reveal picked, using reveal's own test
+      // (`'onpointerdown' in window`). Reveal prefers Pointer Events wherever they
+      // exist, which includes iOS Safari, and only falls back to touch events on old
+      // browsers. Listening to touch alone would suppress nothing on a modern phone
+      // and would leave both handlers firing at once.
+      var POINTER = 'onpointerdown' in window;
+      var EVENTS = POINTER
+        ? { down: 'pointerdown', move: 'pointermove', up: 'pointerup', cancel: 'pointercancel' }
+        : { down: 'touchstart', move: 'touchmove', up: 'touchend', cancel: 'touchcancel' };
+
+      var THRESHOLD = 40; // px, same as reveal's swipe threshold
+      var startX = 0, startY = 0, tracking = false;
+
+      // Ignore anything that is not a finger: a mouse drag must not page the deck.
+      var isFinger = function (e) {
+        return POINTER ? (e.pointerType === 'touch' || e.pointerType === 'pen') : e.touches.length === 1;
+      };
+      var point = function (e) {
+        var p = POINTER ? e : (e.touches[0] || e.changedTouches[0]);
+        return { x: p.clientX, y: p.clientY };
+      };
+
+      // Never swallow gestures meant for a control, a link, the menu, or an
+      // interactive htmlwidget (a plotly tap must reach the widget), and stay out of
+      // the way in overview, where a swipe scrolls the tile grid.
+      var passThrough = function (target) {
+        if (window.Reveal && Reveal.isOverview && Reveal.isOverview()) return true;
+        return !!(target && target.closest && target.closest(
+          'a, button, input, select, textarea, .controls, .slide-menu-button, ' +
+          '.slide-menu, .slide-menu-overlay, .panel-tabset, .html-widget, iframe, ' +
+          '[data-prevent-swipe]'
+        ));
+      };
+
+      window.addEventListener(EVENTS.down, function (e) {
+        tracking = false;
+        if (!rotated() || !isFinger(e) || passThrough(e.target)) return;
+        e.stopPropagation();
+        tracking = true;
+        var p = point(e);
+        startX = p.x;
+        startY = p.y;
+      }, { capture: true, passive: true });
+
+      window.addEventListener(EVENTS.move, function (e) {
+        if (tracking) e.stopPropagation();
+      }, { capture: true, passive: true });
+
+      window.addEventListener(EVENTS.up, function (e) {
+        if (!tracking) return;
+        tracking = false;
+        e.stopPropagation();
+        if (!window.Reveal) return;
+        var p = point(e);
+        var dx = p.x - startX;
+        var dy = p.y - startY;
+        if (Math.abs(dx) < THRESHOLD && Math.abs(dy) < THRESHOLD) return; // a tap
+        if (Math.abs(dy) >= Math.abs(dx)) {
+          if (dy < 0) Reveal.right(); else Reveal.left();
+        } else {
+          if (dx > 0) Reveal.down(); else Reveal.up();
+        }
+      }, { capture: true, passive: true });
+
+      window.addEventListener(EVENTS.cancel, function () { tracking = false; }, { capture: true, passive: true });
+    })();
+    </script>
+    <!--
+    lexis corner controls — the bottom-left button group.
+
+    Builds one fixed `.lexis-controls` wrapper in the card's bottom-left corner
+    holding, bottom to top:
+
+      * the reveal.js-menu hamburger, ADOPTED out of the plugin's own corner spot
+        so it sits in the group and is always visible;
+      * an up-arrow handle;
+      * a collapsible tray above the arrow carrying, top to bottom, Home,
+        Slide overview (`o`), and Full screen (`f`).
+
+    Collapsed, only the hamburger and the arrow show. Hovering the arrow or the
+    tray expands it, leaving closes it, and clicking the arrow toggles it either
+    way; `:focus-within` in the CSS covers keyboard users. Hovering the HAMBURGER
+    expands nothing — it lives in the wrapper (for the shared tile look and the
+    shared hiding) but outside the flyout that triggers expansion.
+
+    The look is `.lexis-controls` / `.lexis-ctrl` in lexis.scss; the only state
+    this script owns is `.is-open` on the flyout and `.is-hidden` on the wrapper
+    (set while overview mode is active, since the tile grid is its own full-window
+    UI and the group would float on top of it).
+
+    Full screen is skipped entirely on devices with no Fullscreen API — iPhone
+    Safari has none, prefixed or not — rather than shipping a dead button. iPads
+    and Android browsers do have it and keep it.
+
+    Nothing here touches overview behaviour itself: loading every slide, painting
+    background tiles, the wheel and the keyboard grid all belong to
+    lexis-overview.html, which runs independently.
+    -->
+    <script>
+    (function () {
+      "use strict";
+
+      // Inline Lucide-style SVG paths, so nothing depends on an icon font or a
+      // library having finished booting.
+      var ICONS = {
+        house:
+          '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>' +
+          '<polyline points="9 22 9 12 15 12 15 22"/>',
+        grid:
+          '<rect width="7" height="7" x="3" y="3" rx="1"/>' +
+          '<rect width="7" height="7" x="14" y="3" rx="1"/>' +
+          '<rect width="7" height="7" x="14" y="14" rx="1"/>' +
+          '<rect width="7" height="7" x="3" y="14" rx="1"/>',
+        maximize:
+          '<path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/>' +
+          '<path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/>',
+        minimize:
+          '<path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/>' +
+          '<path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/>',
+        chevronUp: '<path d="m18 15-6-6-6 6"/>',
+        redo:
+          '<path d="m15 14 5-5-5-5"/>' +
+          '<path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5v0A5.5 5.5 0 0 0 9.5 20H13"/>'
+      };
+      function svg(icon) {
+        return '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22"' +
+          ' viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"' +
+          ' stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          ICONS[icon] + '</svg>';
       }
-    }
-    i++;
-  }
-};
-slideshow._releaseMath(document);
-</script>
-<!-- dynamically load mathjax for compatibility with self-contained -->
-<script>
-(function () {
-  var script = document.createElement('script');
-  script.type = 'text/javascript';
-  script.src  = 'https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-MML-AM_CHTML';
-  if (location.protocol !== 'file:' && /^https?:/.test(script.src))
-    script.src  = script.src.replace(/^https?:/, '');
-  document.getElementsByTagName('head')[0].appendChild(script);
-})();
-</script>
-  </body>
-</html>
+      function mkBtn(icon, label, onClick) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "lexis-ctrl";
+        b.setAttribute("aria-label", label);
+        b.title = label;
+        b.innerHTML = svg(icon);
+        b.addEventListener("click", function () {
+          onClick();
+          b.blur(); // drop the focus ring after a mouse click
+        });
+        return b;
+      }
+
+      var wrap = document.createElement("div");
+      wrap.className = "lexis-controls";
+      var tray = document.createElement("div");
+      tray.className = "lexis-controls-tray";
+      var stack = document.createElement("div");
+      stack.className = "lexis-controls-stack";
+      tray.appendChild(stack);
+
+      // ---- Home / resume toggle ------------------------------------------------
+      // Jumping home from anywhere else remembers the slide you left and flips the
+      // button into a resume button; clicking again jumps back and flips it home.
+      // Clicking home while already home stores nothing. The state lives in
+      // sessionStorage keyed on the deck's path, so it survives a reload and dies
+      // with the tab — a fresh window never opens with a resume pending. Moving
+      // off the home slide by hand discards it (you've moved on, and it keeps the
+      // stored slide from going stale).
+      var RESUME_KEY = "lexisresume:" + location.pathname;
+      function loadResume() {
+        try { return JSON.parse(sessionStorage.getItem(RESUME_KEY) || "null"); }
+        catch (e) { return null; }
+      }
+      function saveResume(indices) {
+        try { sessionStorage.setItem(RESUME_KEY, JSON.stringify(indices)); }
+        catch (e) { /* storage blocked (private mode): resume just won't persist */ }
+      }
+      function clearResume() {
+        try { sessionStorage.removeItem(RESUME_KEY); }
+        catch (e) { /* ignore */ }
+      }
+
+      var suppressResumeClear = false;
+      var homeBtn = mkBtn("house", "First slide", function () {
+        if (!(window.Reveal && Reveal.slide)) return;
+        var pending = loadResume();
+        if (pending && typeof pending.h === "number") {
+          // The jump below fires slidechanged onto a non-home slide; without the
+          // flag the manual-navigation listener would read that as "moved on".
+          suppressResumeClear = true;
+          Reveal.slide(pending.h, pending.v || 0, pending.f);
+          clearResume();
+          setHomeState(false);
+        } else {
+          var idx = Reveal.getIndices ? Reveal.getIndices() : { h: 0, v: 0 };
+          if (idx.h !== 0 || (idx.v || 0) !== 0) {
+            saveResume(idx);
+            setHomeState(true);
+          }
+          Reveal.slide(0, 0, 0);
+        }
+      });
+      function setHomeState(resume) {
+        var label = resume ? "Resume where you left off" : "First slide";
+        homeBtn.innerHTML = svg(resume ? "redo" : "house");
+        homeBtn.title = label;
+        homeBtn.setAttribute("aria-label", label);
+      }
+      setHomeState(!!loadResume()); // restore a pending resume across reloads
+      stack.appendChild(homeBtn);
+
+      stack.appendChild(mkBtn("grid", "Slide overview (O)", function () {
+        if (window.Reveal && Reveal.toggleOverview) Reveal.toggleOverview();
+      }));
+
+      // ---- Full screen / exit toggle -------------------------------------------
+      // Pure UI state: the click is always the same one toggle, and the icon and
+      // label follow the browser's fullscreenchange event, so entering or leaving
+      // via the `f` key or Esc keeps the button honest too.
+      var fsSupported = !!(document.documentElement.requestFullscreen ||
+        document.documentElement.webkitRequestFullscreen);
+      if (fsSupported) {
+        var isFullscreen = function () {
+          return !!(document.fullscreenElement || document.webkitFullscreenElement);
+        };
+        var fsBtn = mkBtn("maximize", "Full screen (F)", function () {
+          var d = document, el = d.documentElement;
+          if (isFullscreen()) {
+            (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+          } else {
+            (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+          }
+        });
+        var setFsState = function (active) {
+          var label = active ? "Exit full screen (F)" : "Full screen (F)";
+          fsBtn.innerHTML = svg(active ? "minimize" : "maximize");
+          fsBtn.title = label;
+          fsBtn.setAttribute("aria-label", label);
+        };
+        var syncFs = function () { setFsState(isFullscreen()); };
+        document.addEventListener("fullscreenchange", syncFs);
+        document.addEventListener("webkitfullscreenchange", syncFs);
+        stack.appendChild(fsBtn);
+      }
+
+      // ---- The flyout ----------------------------------------------------------
+      // The arrow is a hover handle; the click toggle is for touch and keyboard,
+      // where hover never fires. Collapse follows the cursor leaving the FLYOUT
+      // (arrow plus tray, not any single button), so moving from the arrow onto
+      // the tray keeps it open.
+      var arrow = document.createElement("button");
+      arrow.type = "button";
+      arrow.className = "lexis-ctrl lexis-controls-arrow";
+      arrow.setAttribute("aria-label", "Deck controls");
+      arrow.title = "Deck controls";
+      arrow.innerHTML = svg("chevronUp");
+      var flyout = document.createElement("div");
+      flyout.className = "lexis-controls-flyout";
+      // One shared open state: hover opens, leaving closes, and a click on the
+      // arrow toggles it either way — including closing while still hovered, which
+      // is why hover is wired here and not as a CSS `:hover` rule (CSS would force
+      // the tray back open under the cursor and eat the click-to-close).
+      //
+      // Hover goes through POINTER events filtered to real mice: a touch tap
+      // emulates mouseenter right before click, so with plain mouseenter a tap
+      // opened the tray (fake hover) and the click instantly toggled it shut —
+      // mobile needed two taps. Filtering on pointerType makes one tap one toggle.
+      arrow.addEventListener("click", function () {
+        flyout.classList.toggle("is-open");
+        arrow.blur();
+      });
+      flyout.addEventListener("pointerenter", function (e) {
+        if (e.pointerType === "mouse") flyout.classList.add("is-open");
+      });
+      flyout.addEventListener("pointerleave", function (e) {
+        if (e.pointerType === "mouse") flyout.classList.remove("is-open");
+      });
+      // Touch never runs the leave path above, so mirror mouse leave-to-close: a
+      // tap landing anywhere outside the flyout closes the tray.
+      document.addEventListener("pointerdown", function (e) {
+        if (e.pointerType !== "mouse" && !flyout.contains(e.target)) {
+          flyout.classList.remove("is-open");
+        }
+      });
+
+      flyout.appendChild(tray);
+      flyout.appendChild(arrow);
+      wrap.appendChild(flyout);
+      // Appended to <body>, which is reveal's viewport element in a Quarto deck —
+      // so the wrapper inherits `--lexis-lb-x` / `--lexis-lb-y` (the letterbox band
+      // it insets itself by) and sits as a SIBLING of `.reveal`, which is what the
+      // `.reveal.has-dark-background ~ .lexis-controls` flip in lexis.scss keys on.
+      document.body.appendChild(wrap);
+
+      // The reveal.js-menu plugin creates its button asynchronously inside
+      // `.reveal`; adopt it into the group once it exists, below the flyout so it
+      // keeps the corner spot. Moving the node preserves the plugin's own click
+      // listener; `.lexis-ctrl` gives it the shared tile look, and the plugin's
+      // positioning rules (all scoped under `.reveal`) stop matching once it is
+      // out of there.
+      function adoptMenuButton() {
+        var mb = document.querySelector(".reveal .slide-menu-button");
+        if (!mb) return false;
+        mb.classList.add("lexis-ctrl");
+        wrap.appendChild(mb);
+        return true;
+      }
+
+      // ---- Jump-to-slide input (`g`) hardening ---------------------------------
+      // Reveal builds that box lazily, on the first `g` press, as a bare text
+      // input — so the browser happily offers form-history and contact autofill
+      // over a field that only ever takes a slide number, and a name-and-address
+      // dropdown lands on the slide mid-talk. `type="number"` is the decisive
+      // stroke: Safari-family autofill IGNORES `autocomplete="off"` but never
+      // attaches to a numeric field. The rest closes the remaining doors —
+      // `inputmode` also brings up a numeric keypad on touch, and the two data-
+      // attributes tell 1Password and LastPass to stay away. (The spinner arrows
+      // `type="number"` drags in are hidden in lexis.scss.)
+      function armJumpInput() {
+        var apply = function (input) {
+          input.type = "number";
+          input.min = "1";
+          input.setAttribute("autocomplete", "off");
+          input.setAttribute("autocorrect", "off");
+          input.setAttribute("autocapitalize", "off");
+          input.setAttribute("spellcheck", "false");
+          input.setAttribute("inputmode", "numeric");
+          input.setAttribute("data-lpignore", "true");
+          input.setAttribute("data-1p-ignore", "");
+        };
+        var existing = document.querySelector(".jump-to-slide-input");
+        if (existing) { apply(existing); return; }
+        // Not built yet: catch it the moment reveal inserts it.
+        var observer = new MutationObserver(function () {
+          var found = document.querySelector(".jump-to-slide-input");
+          if (found) { apply(found); observer.disconnect(); }
+        });
+        observer.observe(document.querySelector(".reveal") || document.body,
+          { childList: true, subtree: true });
+      }
+
+      function wire() {
+        if (!(window.Reveal && Reveal.isReady && Reveal.isReady())) return false;
+        armJumpInput();
+        // Manually navigating off the home slide discards a pending resume. The
+        // resume click itself raises suppressResumeClear before jumping, and the
+        // jump home lands ON the home slide, so neither trips this.
+        Reveal.on("slidechanged", function (e) {
+          if (suppressResumeClear) { suppressResumeClear = false; return; }
+          if (((e.indexh || 0) !== 0 || (e.indexv || 0) !== 0) && loadResume()) {
+            clearResume();
+            setHomeState(false);
+          }
+        });
+        var sync = function () {
+          var over = Reveal.isOverview();
+          wrap.classList.toggle("is-hidden", over);
+          // `display: none` swallows the pointerleave that would clear a
+          // tap-opened tray, so drop that state by hand while hidden.
+          if (over) flyout.classList.remove("is-open");
+        };
+        Reveal.on("overviewshown", sync);
+        Reveal.on("overviewhidden", sync);
+        sync(); // in case overview is somehow already active
+        return true;
+      }
+
+      // Reveal and the menu plugin each initialize on their own schedule, so each
+      // gets its own poll rather than one waiting on the other.
+      function pollMenu(budget) {
+        if (adoptMenuButton() || budget <= 0) return;
+        setTimeout(function () { pollMenu(budget - 1); }, 100);
+      }
+      function poll(budget) {
+        if (wire() || budget <= 0) return;
+        setTimeout(function () { poll(budget - 1); }, 100);
+      }
+      pollMenu(120); // ~12s
+      poll(120);     // ~12s
+    })();
+    </script>
+    <!--
+    lexis print footer — the deck's footer text, once per exported page.
+
+    The live footer is a single `position: fixed` bar. The PDF export is a block
+    flow of `.pdf-page` boxes, so that one bar belongs to no page and lands on at
+    most one of them. lexis.scss stamps every page with its own copy instead, as a
+    `::after` on the page box (see "The footer, once per page" in the print
+    section) — but CSS cannot read another element's text, so the `content:` has
+    to be injected. That is this file's whole job.
+
+    It reads whatever `footer:` in the deck's YAML rendered, flattens it to plain
+    text (a footer with links prints as their text, since a link on paper is just
+    text anyway), and writes one rule. `JSON.stringify` does the quoting, so an
+    apostrophe or a quote in the footer cannot break out of the CSS string.
+
+    Deliberately NOT event- or timing-based: the footer markup precedes this
+    script in the document, so the read is synchronous at parse time, and the
+    injected rule applies declaratively whenever reveal later builds the
+    `.pdf-page` boxes. There is nothing to wait for and nothing to race.
+
+    The `lexis-print-footer` class on <html> is what tells the stylesheet a bar
+    will actually be there, so it can lift the printed slide number clear of it —
+    set only when there was text, so a footerless deck is untouched.
+    -->
+    <script>
+    (function () {
+      var footer = document.querySelector(".reveal > .footer");
+      var text = footer ? footer.textContent.replace(/\s+/g, " ").trim() : "";
+      if (!text) return;
+      document.documentElement.classList.add("lexis-print-footer");
+      var style = document.createElement("style");
+      style.textContent =
+        "html.print-pdf .reveal .slides .pdf-page::after{content:" +
+        JSON.stringify(text) + ";}";
+      document.head.appendChild(style);
+    })();
+    </script>
+    
+    <script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
+    </script>
+
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+                // target, if specified
+                link.setAttribute("target", "_blank");
+                if (link.getAttribute("rel") === null) {
+                  link.setAttribute("rel", "noopener");
+                }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>
