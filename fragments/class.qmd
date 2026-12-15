@@ -3,6 +3,9 @@
 path_slides <- file.path(params$class, "index.html")
 path_pdf <- file.path(params$class, paste0(params$class, ".pdf"))
 path_notes <- file.path(params$class, paste0(params$class, ".zip"))
+
+# Lecture-only weeks ship no practice files, so there's no zip to link to.
+has_notes <- file.exists(here::here("class", path_notes))
 ```
 
 ::: {.grid}
@@ -38,7 +41,17 @@ path_notes <- file.path(params$class, paste0(params$class, ".zip"))
 
 **CLASS PRACTICE**
 
-<a href=`r path_notes` class="btn-notes"><i class="fas fa-download"></i> Notes zip file</a>
+```{r}
+#| echo: false
+#| results: asis
+
+if (has_notes) {
+  cat(
+    '<a href=', path_notes,
+    ' class="btn-notes"><i class="fas fa-download"></i> Notes zip file</a>\n'
+  )
+}
+```
 
 :::
 
