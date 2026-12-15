@@ -64,7 +64,7 @@ agenda_items <- c(
 # Overview
 
 ::: {.font90 .autofit}
-- May 7, Tompkins 201 (our normal room), 3-5pm
+- May 6, Tompkins 201 (our normal room), 3-5pm
 - Hand-written exam (like midterm).
 - You may use two 8.5 x 11 sheets of notes.
 - No calculators, no books, no computers, no phones, no internet.

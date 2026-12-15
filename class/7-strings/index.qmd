@@ -1110,7 +1110,7 @@ countdown(
 
 ### [Homework 7](https://p4a.seas.gwu.edu/2027-Spring/hw/7-strings.html)
 
-- Deadline is _after_ the midterm: **March 17**
+- Deadline is _after_ the midterm: **March 16**
 
 . . .
 
